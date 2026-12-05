@@ -704,7 +704,7 @@ const Sync=(function(){
     token=h.get("access_token");exp=Date.now()+(+h.get("expires_in")||3600)*1000;
     ls.set(TK,token);ls.set(TE,String(exp));ls.set(WANT,"1");fromRedirect=true;
   })();
-  if(location.hash.includes("error=")){history.replaceState(null,"",location.pathname);setTimeout(()=>toast("Google no autorizó la conexión"),300)}
+  if(location.hash.includes("error=")){history.replaceState(null,"",location.pathname);ls.set("ci_ask",String(Date.now()));setTimeout(()=>toast("Google no autorizó la conexión"),300)}
 
   function show(s,msg){
     st=s;
@@ -749,7 +749,18 @@ const Sync=(function(){
     try{if(token&&window.google&&google.accounts)google.accounts.oauth2.revoke(token,()=>{})}catch(e){}
     token=null;exp=0;fid=null;[TK,TE,WANT,FID,MODE].forEach(ls.del);show("off");toast("Drive desconectado en este teléfono");
   }
-  function expire(){token=null;ls.del(TK);show("expired","La sesión de Google venció")}
+  function expire(){token=null;ls.del(TK);show("expired","La sesión de Google venció");ask()}
+  // Al abrir o volver a la app sin conexión, pide conectar. "Ahora no" pausa el aviso 10 minutos.
+  function ask(){
+    if(valid())return;
+    if(!$("sheet").classList.contains("hidden"))return;
+    if(Date.now()-(+ls.get("ci_ask")||0)<10*60000)return;
+    const again=!!ls.get(WANT);
+    sheet(again?"Reconecta Google Drive":"Conecta Google Drive",
+      again?"La sesión de Google venció. Reconecta para ver los cambios del otro teléfono y subir los tuyos.":"Conecta Drive para que el avance se comparta entre teléfonos. Lo que marques sin conexión se queda en este teléfono.",
+      [{label:again?"Reconectar":"Conectar Drive",cls:"btn-1",fn:connect},
+       {label:"Ahora no",cls:"btn-3",fn:()=>ls.set("ci_ask",String(Date.now()))}]);
+  }
 
   async function api(url,o){
     o=o||{};o.headers=Object.assign({Authorization:"Bearer "+token},o.headers||{});
@@ -834,10 +845,10 @@ const Sync=(function(){
 
   $("sBtn").onclick=()=>valid()?(fid||ls.get(MODE)?sync():firstChoice()):connect();
   $("outBtn").onclick=()=>sheet("¿Desconectar Drive?","El avance sigue guardado en Drive y en este teléfono. Podrás reconectar cuando quieras.",[{label:"Desconectar",cls:"btn-danger",fn:disconnect},{label:"Cancelar",cls:"btn-3"}]);
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&valid())sync()});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;if(valid())sync();else if(ls.get(WANT)){show("expired","La sesión de Google venció");ask()}else ask()});
   setInterval(()=>{if(document.visibilityState==="visible"&&valid()&&!busy)sync()},20000);
   load();
-  if(valid()){sync();if(fromRedirect)toast("Drive conectado")}else if(ls.get(WANT))expire();else show("off");
+  if(valid()){sync();if(fromRedirect)toast("Drive conectado")}else if(ls.get(WANT))setTimeout(expire,400);else{show("off");setTimeout(ask,400)}
   return{changed,share,valid,sync};
 })();
 
@@ -877,7 +888,7 @@ go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resume
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261205140456";
+const BUILD="20261205140605";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
