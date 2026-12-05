@@ -110,6 +110,55 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
 .card{background:var(--surface);border-radius:var(--r);padding:var(--s4)}
 .meta{color:var(--faint);font-size:var(--t-xs)}
 
+/* ---------- Resumen ---------- */
+.hero{display:flex;align-items:center;gap:var(--s5)}
+.ring{position:relative;flex:none;width:148px;height:148px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .trk{stroke:var(--accent-soft)}
+.ring .val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 700ms var(--ease)}
+.ring .ctr{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .pct{font:600 48px/1 var(--f-body);letter-spacing:-.02em}
+.ring .pct small{font-size:22px;font-weight:600;color:var(--muted)}
+.facts{flex:1;display:grid;gap:var(--s3)}
+.fact b{display:block;font-size:var(--t-lg);font-weight:700;line-height:1.2}
+.fact span{font-size:var(--t-xs);color:var(--muted)}
+.pace{margin:var(--s5) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r);background:var(--surface);font-size:var(--t-sm);color:var(--muted)}
+.pace b{color:var(--fg)}
+.chart-card{margin-top:var(--s3);padding:var(--s4) var(--s3) var(--s3);background:var(--surface);border-radius:var(--r)}
+.chart-card h4{margin:0 var(--s1) var(--s1);font-size:var(--t-md);font-weight:700}
+.chart-card .cap{margin:0 var(--s1) var(--s3);font-size:var(--t-xs);color:var(--muted)}
+.legend{display:flex;gap:var(--s4);margin:0 var(--s1) var(--s2);font-size:var(--t-xs);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:2px;border-radius:1px;background:var(--accent)}
+.legend i.ref{background:var(--faint)}
+.fig{position:relative;height:236px;touch-action:pan-y}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 11px var(--f-body);fill:var(--faint);font-variant-numeric:tabular-nums}
+.tip{position:absolute;top:4px;pointer-events:none;padding:6px 10px;border-radius:8px;background:var(--surface-2);font-size:var(--t-xs);white-space:nowrap;opacity:0;transition:opacity var(--d-fast) var(--ease)}
+.tip.on{opacity:1}
+.tip b{display:block;font-size:var(--t-sm);color:var(--fg)}
+.tip .r{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.tip .r i{width:10px;height:2px;border-radius:1px;background:var(--accent)}
+.tip .r i.ref{background:var(--faint)}
+.tip .r strong{color:var(--fg);font-variant-numeric:tabular-nums}
+.pbars{display:grid;gap:2px}
+.pb{display:grid;grid-template-columns:96px minmax(0,1fr) 48px;align-items:center;gap:var(--s3);min-height:48px;padding:0 var(--s1);text-align:left;border-radius:8px}
+.pb:active,.pb:focus-visible{background:var(--surface-2)}
+.pb .nm{font-size:var(--t-sm);font-weight:600;line-height:1.2}
+.pb .nm span{display:block;font-size:11px;font-weight:600;color:var(--faint)}
+.pb .nm span[data-c=b-now]{color:var(--accent)}
+.pb .nm span[data-c=b-late]{color:var(--error)}
+.pb .tr{height:12px;border-radius:0 4px 4px 0;background:var(--accent-soft);overflow:hidden}
+.pb .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--accent);transition:width 600ms var(--ease)}
+.pb .v{font-size:var(--t-xs);font-weight:600;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+details.tbl{margin-top:var(--s3);font-size:var(--t-sm);color:var(--muted)}
+details.tbl summary{min-height:44px;display:flex;align-items:center;padding:0 var(--s1);cursor:pointer;font-weight:600;color:var(--accent)}
+details.tbl table{width:100%;border-collapse:collapse;margin-top:var(--s2)}
+details.tbl th,details.tbl td{padding:8px 6px;border-top:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
+details.tbl th:first-child,details.tbl td:first-child{text-align:left}
+details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
+
 /* ---------- Tareas ---------- */
 .list{background:var(--surface);border-radius:var(--r);overflow:hidden}
 .it{display:flex;gap:var(--s3);align-items:flex-start;width:100%;text-align:left;padding:var(--s3) var(--s4);min-height:52px;border-top:1px solid var(--border);transition:background var(--d-fast) var(--ease)}
@@ -170,7 +219,7 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
 .stack>*+*{margin-top:var(--s2)}
 
 /* ---------- Barra de pestañas ---------- */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:oklch(0.21 0.08 270 / .96);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + var(--bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:oklch(0.21 0.08 270 / .96);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + var(--bottom))}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:var(--r);color:var(--faint);font-size:11px;font-weight:600;transition:color var(--d-fast) var(--ease)}
 .tab svg{width:24px;height:24px}
 .tab[aria-current=page]{color:var(--accent)}
@@ -198,7 +247,34 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
 </header>
 
 <main>
-  <section class="view" id="v-plan" aria-labelledby="h-plan">
+  <section class="view" id="v-resumen" aria-labelledby="h-res">
+    <h2 id="h-res" class="sr">Resumen</h2>
+    <div class="hero">
+      <div class="ring" role="img" id="ringBox"><svg viewBox="0 0 148 148" aria-hidden="true"><circle class="trk" cx="74" cy="74" r="62"/><circle class="val" id="ringVal" cx="74" cy="74" r="62"/></svg><div class="ctr"><div class="pct" id="pct">0<small>%</small></div></div></div>
+      <div class="facts">
+        <div class="fact"><b id="fDone">0</b><span>tareas listas de <span id="fTotal">0</span></span></div>
+        <div class="fact"><b id="fDays">0</b><span id="fDaysL">días para el ingreso</span></div>
+        <div class="fact"><b id="fPhase"></b><span id="fPhaseL">fase en curso</span></div>
+      </div>
+    </div>
+    <p class="pace" id="pace"></p>
+
+    <div class="chart-card">
+      <h4>Ritmo</h4>
+      <p class="cap">Tareas acumuladas contra el plan sugerido, del 2 de diciembre al ingreso</p>
+      <div class="legend"><span><i></i>Avance real</span><span><i class="ref"></i>Plan sugerido</span></div>
+      <div class="fig" id="burn"><svg id="burnSvg" role="img" aria-label="Gráfica de ritmo"></svg><div class="tip" id="tip" aria-hidden="true"></div></div>
+    </div>
+
+    <div class="chart-card">
+      <h4>Por fase</h4>
+      <p class="cap">Toca una fase para abrirla</p>
+      <div class="pbars" id="pbars"></div>
+      <details class="tbl"><summary>Ver los datos como tabla</summary><table><thead><tr><th>Fase</th><th>Listas</th><th>Total</th><th>Plan a hoy</th></tr></thead><tbody id="tblBody"></tbody></table></details>
+    </div>
+  </section>
+
+  <section class="view hidden" id="v-plan" aria-labelledby="h-plan">
     <div class="ph-head"><h2 id="h-plan"></h2><span class="badge" id="phBadge"></span></div>
     <p class="lede" id="phDates"></p>
     <button class="toggle" id="hideDone" role="switch" aria-checked="false"><span>Ocultar las completadas</span><span class="sw" aria-hidden="true"></span></button>
@@ -251,7 +327,8 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
 </main>
 
 <nav class="tabs" aria-label="Secciones">
-  <button class="tab" data-v="plan" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4M8 13.5h3M8 16.5h6"/></svg>Plan</button>
+  <button class="tab" data-v="resumen" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5 15.5l4.5-4.5 3.5 3 6-7"/><path d="M15.5 7H19v3.5"/></svg>Resumen</button>
+  <button class="tab" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4M8 13.5h3M8 16.5h6"/></svg>Plan</button>
   <button class="tab" data-v="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Buscar</button>
   <button class="tab" data-v="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</button>
 </nav>
@@ -476,7 +553,7 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 
 /* ---------- Estado: cada tarea guarda {d, t}; "_start" guarda la fecha de ingreso ---------- */
 const KEY="checklist-ingreso-v1";
-let state={items:{},pend:false,view:"plan",phase:null};
+let state={items:{},pend:false,view:"resumen",phase:null};
 try{state=Object.assign(state,JSON.parse(ls.get(KEY)||"{}"))}catch(e){}
 if(state.done){for(const k in state.done)state.items[k]={d:1,t:state.done[k]||Date.now()};delete state.done}
 delete state.closed;
@@ -532,8 +609,91 @@ function renderRail(){
 }
 function renderSub(){
   const total=ALL.length,done=ALL.filter(i=>isDone(i.id)).length,days=Math.round((D(startDate())-today)/864e5);
-  $("sub").innerHTML=(days>0?`<b>${days}</b> ${days===1?"día":"días"} para el ${fmt(startDate())} · `:"")+`${done} de ${total} listas`;
+  $("sub").innerHTML=(days>0?`<b>${days}</b> ${days===1?"día":"días"} · `:"")+`${done}/${total} listas`;
 }
+/* ---------- Resumen y gráficas ---------- */
+const DAY=864e5;
+function planAt(date){ // tareas que el plan sugerido esperaría listas al cierre de "date"
+  return DATA.reduce((acc,ph)=>{
+    const n=ph.groups.reduce((a,g)=>a+g.items.length,0),s0=D(ph.start).getTime(),e1=D(ph.end).getTime()+DAY;
+    return acc+n*Math.min(1,Math.max(0,(date.getTime()+DAY-s0)/(e1-s0)));
+  },0);
+}
+function series(){
+  const x0=D(DATA[0].start),x1=D(startDate()),days=Math.max(1,Math.round((x1-x0)/DAY));
+  const doneTs=ALL.filter(i=>isDone(i.id)).map(i=>+state.items[i.id].t||0).sort((a,b)=>a-b);
+  const pts=[];
+  for(let k=0;k<=days;k++){
+    const d=new Date(x0.getTime()+k*DAY);
+    const plan=planAt(d);
+    let real=null;
+    if(d<=today){const lim=d.getTime()+DAY;real=doneTs.filter(t=>t<lim).length}
+    pts.push({k,d,plan,real});
+  }
+  return{pts,days};
+}
+function renderResumen(){
+  const total=ALL.length,done=ALL.filter(i=>isDone(i.id)).length,pct=Math.round(done/total*100);
+  const C=2*Math.PI*62,rv=$("ringVal");rv.style.strokeDasharray=C;rv.style.strokeDashoffset=C*(1-done/total);
+  $("pct").innerHTML=`${pct}<small>%</small>`;
+  $("ringBox").setAttribute("aria-label",`${pct}% completado, ${done} de ${total} tareas`);
+  $("fDone").textContent=done;$("fTotal").textContent=total;
+  const days=Math.round((D(startDate())-today)/DAY);
+  $("fDays").textContent=Math.max(days,0);$("fDaysL").textContent=days===1?"día para el ingreso":days>0?"días para el ingreso":"ya empezó el ingreso";
+  const cp=currentPhase();$("fPhase").textContent=`${DATA.indexOf(cp)+1} · ${SHORT[cp.id]}`;$("fPhaseL").textContent=status(cp)[0].toLowerCase();
+  const exp=Math.round(planAt(today<D(DATA[0].start)?new Date(D(DATA[0].start).getTime()-DAY):today)),diff=done-exp;
+  $("pace").innerHTML=diff>0?`Van <b>${diff} ${diff===1?"tarea":"tareas"} adelante</b> del plan sugerido. El plan esperaba ${exp} para hoy.`:diff<0?`Van <b>${-diff} ${diff===-1?"tarea":"tareas"} atrás</b> del plan sugerido. El plan esperaba ${exp} para hoy.`:`Van <b>al día</b> con el plan sugerido: ${exp} tareas para hoy.`;
+  $("pbars").innerHTML=DATA.map((ph,i)=>{
+    const its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length,[lbl,c]=status(ph);
+    return `<button class="pb" data-ph="${ph.id}" aria-label="Fase ${i+1}, ${esc(ph.title)}: ${dn} de ${its.length}, ${lbl}"><span class="nm">${i+1} · ${SHORT[ph.id]}<span data-c="${c}">${lbl}</span></span><span class="tr" aria-hidden="true"><i style="width:${dn/its.length*100}%"></i></span><span class="v">${dn}/${its.length}</span></button>`;
+  }).join("");
+  $("tblBody").innerHTML=DATA.map((ph,i)=>{
+    const its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length;
+    const s0=D(ph.start).getTime(),e1=D(ph.end).getTime()+DAY,pl=Math.round(its.length*Math.min(1,Math.max(0,(today.getTime()+DAY-s0)/(e1-s0))));
+    return `<tr><td>${i+1} · ${SHORT[ph.id]}</td><td>${dn}</td><td>${its.length}</td><td>${pl}</td></tr>`;
+  }).join("")+`<tr><td><b>Total</b></td><td><b>${done}</b></td><td><b>${total}</b></td><td><b>${exp}</b></td></tr>`;
+  drawBurn();
+}
+let burnData=null;
+function drawBurn(){
+  const svg=$("burnSvg"),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const {pts,days}=series();burnData={pts,days};
+  const total=ALL.length,ml=30,mr=34,mt=16,mb=24,pw=W-ml-mr,ph=H-mt-mb;
+  const X=k=>ml+k/days*pw,Y=v=>mt+ph-(v/total)*ph;
+  let g="";
+  [0,50,100].concat([total]).forEach(v=>{g+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-width="1"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+  const ticks=[0,Math.round(days/3),Math.round(2*days/3),days];
+  ticks.forEach((k,j)=>{const d=pts[k].d;g+=`<text x="${X(k)}" y="${H-6}" text-anchor="${j===0?"start":j===ticks.length-1?"end":"middle"}">${fmt(iso(d))}</text>`});
+  const tk=Math.round((today-D(DATA[0].start))/DAY);
+  if(tk>=0&&tk<=days)g+=`<line x1="${X(tk)}" x2="${X(tk)}" y1="${mt}" y2="${mt+ph}" stroke="var(--muted)" stroke-width="1"/><text x="${X(tk)}" y="${mt-1}" text-anchor="middle" style="fill:var(--muted)">hoy</text>`;
+  const pl=pts.map(p=>`${X(p.k)},${Y(p.plan)}`).join(" ");
+  g+=`<polyline points="${pl}" fill="none" stroke="var(--faint)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const last=pts[pts.length-1];g+=`<text x="${X(last.k)+4}" y="${Y(last.plan)+4}" style="fill:var(--muted)">Plan</text>`;
+  const rp=pts.filter(p=>p.real!==null);
+  if(rp.length){
+    const line=rp.map(p=>`${X(p.k)},${Y(p.real)}`).join(" ");
+    g+=`<polygon points="${X(rp[0].k)},${Y(0)} ${line} ${X(rp[rp.length-1].k)},${Y(0)}" fill="var(--accent)" fill-opacity=".1"/>`;
+    g+=`<polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const e=rp[rp.length-1];
+    g+=`<circle cx="${X(e.k)}" cy="${Y(e.real)}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/><text x="${X(e.k)+8}" y="${Y(e.real)-8}" style="fill:var(--fg);font-weight:700">${e.real}</text>`;
+  }
+  g+=`<line id="xh" x1="0" x2="0" y1="${mt}" y2="${mt+ph}" stroke="var(--fg)" stroke-opacity=".5" stroke-width="1" visibility="hidden"/><circle id="xd" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/><circle id="xp" r="4" fill="var(--faint)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`;
+  svg.innerHTML=g;
+  svg.setAttribute("aria-label",`Ritmo: ${rp.length?rp[rp.length-1].real:0} tareas listas; el plan sugerido llega a ${total} el ${fmt(startDate())}`);
+  burnData.geo={ml,pw,X,Y};
+}
+function burnHover(e){
+  if(!burnData||!burnData.geo)return;
+  const r=$("burnSvg").getBoundingClientRect(),{ml,pw,X,Y}=burnData.geo,{pts,days}=burnData;
+  const k=Math.max(0,Math.min(days,Math.round((e.clientX-r.left-ml)/pw*days))),p=pts[k];
+  const xh=$("xh"),xd=$("xd"),xp=$("xp");if(!xh)return;
+  xh.setAttribute("x1",X(k));xh.setAttribute("x2",X(k));xh.setAttribute("visibility","visible");
+  xp.setAttribute("cx",X(k));xp.setAttribute("cy",Y(p.plan));xp.setAttribute("visibility","visible");
+  if(p.real!==null){xd.setAttribute("cx",X(k));xd.setAttribute("cy",Y(p.real));xd.setAttribute("visibility","visible")}else xd.setAttribute("visibility","hidden");
+  const t=$("tip");t.innerHTML=`<b>${p.d.toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"})}</b>`+(p.real!==null?`<div class="r"><i></i><strong>${p.real}</strong> listas</div>`:"")+`<div class="r"><i class="ref"></i><strong>${Math.round(p.plan)}</strong> según el plan</div>`;
+  t.classList.add("on");const tw=t.offsetWidth,x=X(k);t.style.left=Math.max(0,Math.min(r.width-tw,x+10>r.width-tw?x-tw-10:x+10))+"px";
+}
+function burnLeave(){["xh","xd","xp"].forEach(i=>$(i)&&$(i).setAttribute("visibility","hidden"));$("tip").classList.remove("on")}
 function renderPlan(){
   const ph=DATA.find(p=>p.id===state.phase)||currentPhase();
   const [lbl,cls]=status(ph),its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length;
@@ -564,6 +724,7 @@ function render(){
   layoutPhases();
   if(!DATA.some(p=>p.id===state.phase))state.phase=currentPhase().id;
   renderRail();renderSub();
+  if(state.view==="resumen")renderResumen();
   if(state.view==="plan")renderPlan();
   if(state.view==="buscar")renderBuscar();
   $("startIn").value=startDate();
@@ -756,6 +917,12 @@ const Sync=(function(){
 
 /* ---------- Eventos ---------- */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
+$("burn").addEventListener("pointermove",burnHover);
+$("burn").addEventListener("pointerdown",burnHover);
+$("burn").addEventListener("pointerleave",burnLeave);
+$("burn").addEventListener("pointercancel",burnLeave);
+const burnRO=new ResizeObserver(()=>{if(state.view==="resumen")drawBurn()});burnRO.observe($("burn"));
+$("pbars").onclick=e=>{const b=e.target.closest(".pb");if(b)go("plan",b.dataset.ph)};
 $("rail").onclick=e=>{const s=e.target.closest(".seg");if(s)go("plan",s.dataset.ph)};
 $("syncChip").onclick=()=>go("ajustes");
 $("groups").addEventListener("click",e=>{
@@ -784,7 +951,7 @@ $("exp").onclick=async()=>{
 $("imp").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);let inc=o.items||{};if(o.done){inc={};for(const k in o.done)inc[k]={d:1,t:o.done[k]}}state.items=merge(state.items,inc);save();Sync.changed();render();toast("Respaldo importado")}catch(err){toast("Archivo no válido")}});e.target.value=""};
 
-go(["plan","buscar","ajustes"].includes(state.view)?state.view:"plan");
+go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resumen");
 }
 </script>
 </body>

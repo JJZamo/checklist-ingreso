@@ -45,7 +45,7 @@ El azul cae en la banda índigo que el skill pide evitar; aquí se usa porque es
 
 ## Craft layer
 
-- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Plan, Buscar, Ajustes), sin sección "Hoy" por decisión del usuario; días restantes y avance total en el subtítulo de la barra superior dentro de la zona del pulgar, respetando las áreas seguras.
+- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Resumen, Plan, Buscar, Ajustes); días restantes y avance total en el subtítulo de la barra superior dentro de la zona del pulgar, respetando las áreas seguras.
 - **Components:** filas de tarea como `role=checkbox` de 52 px mínimo; botones jerarquizados (primario ámbar, secundario superficie, terciario texto, destructivo rojo suave); hojas inferiores para confirmar y para la primera conexión; avisos breves.
 - **Motion:** check con escala y opacidad; entrada de vista con 6 px de desplazamiento; respeta `prefers-reduced-motion`.
 - **Icons:** trazo 1.8, extremos redondos, retícula de 24 px, `currentColor`.
@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.3.0: pantalla Resumen al inicio con anillo de avance, gráfica de ritmo contra el plan sugerido (crosshair y ventanita al tocar), barras por fase y vista de tabla. El ritmo real es la única serie de color; el plan va en gris neutro porque el amarillo de marca queda fuera de la banda de luminosidad para dos series categóricas en modo oscuro.
 - 1.2.0: secciones contraíbles con estado recordado y botón Contraer o Expandir todo.
 - 1.1.0: colores y tipografías institucionales, sin sección Hoy, riel como selector de fase, campo de fecha corregido en iOS.
 
