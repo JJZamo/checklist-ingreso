@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.4.0: se quita la gráfica de ritmo; título en Montserrat con suavizado; riel de fases con línea de avance inferior y punto en la fase en curso; pistas en lila tenue.
 - 1.3.0: pantalla Resumen al inicio con anillo de avance, gráfica de ritmo contra el plan sugerido (crosshair y ventanita al tocar), barras por fase y vista de tabla. El ritmo real es la única serie de color; el plan va en gris neutro porque el amarillo de marca queda fuera de la banda de luminosidad para dos series categóricas en modo oscuro.
 - 1.2.0: secciones contraíbles con estado recordado y botón Contraer o Expandir todo.
 - 1.1.0: colores y tipografías institucionales, sin sección Hoy, riel como selector de fase, campo de fecha corregido en iOS.

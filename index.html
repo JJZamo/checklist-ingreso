@@ -47,7 +47,7 @@
   --top:env(safe-area-inset-top);--bottom:env(safe-area-inset-bottom);
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-md)/1.5 var(--f-body);-webkit-text-size-adjust:100%}
+html,body{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;background:var(--bg);color:var(--fg);font:400 var(--t-md)/1.5 var(--f-body);-webkit-text-size-adjust:100%}
 body{overflow-x:clip;min-height:100dvh}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -59,7 +59,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 /* ---------- Barra superior + riel de fases (movimiento firma) ---------- */
 .appbar{position:sticky;top:0;z-index:10;background:var(--brand);padding:calc(var(--top) + var(--s3)) var(--s4) var(--s3);border-bottom:1px solid var(--border)}
 .appbar-row{display:flex;align-items:center;gap:var(--s3)}
-.appbar h1{flex:1;margin:0;font:800 var(--t-lg)/1.2 var(--f-display);letter-spacing:-.005em}
+.appbar h1{flex:1;margin:0;font:700 var(--t-lg)/1.2 var(--f-body);letter-spacing:-.01em}
 .appbar .sub{margin:2px 0 0;color:var(--muted);font-size:var(--t-xs);font-variant-numeric:tabular-nums}
 .appbar .sub b{color:var(--accent);font-weight:700}
 .sync{display:inline-flex;align-items:center;gap:var(--s2);min-height:36px;padding:0 var(--s3);border-radius:var(--r-pill);background:oklch(0.21 0.1 268 / .55);color:var(--muted);font-size:var(--t-xs);font-weight:600}
@@ -70,19 +70,20 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .dot[data-s=expired]{background:var(--warning)}
 .dot[data-s=error]{background:var(--error)}
 .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);margin-top:var(--s3)}
-.seg{position:relative;height:40px;border-radius:8px;background:oklch(0.21 0.1 268 / .55);overflow:hidden;text-align:left;padding:0 var(--s2);display:flex;align-items:center}
-.seg i{position:absolute;inset:0 auto 0 0;background:oklch(0.89 0.18 96 / .2);transform-origin:left;transition:width var(--d) var(--ease)}
-.seg{justify-content:space-between}
-.seg b{position:relative;font-size:12.5px;font-weight:700;color:var(--muted)}
-.seg em{position:relative;font-style:normal;font-size:10.5px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
-@media (max-width:360px){.seg em{display:none}}
-.seg::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:2px}
-.seg[data-now]::after{background:var(--accent)}
-.seg[data-late]::after{background:var(--error)}
+.seg{position:relative;height:44px;border-radius:8px;background:oklch(0.21 0.1 268 / .55);text-align:left;padding:0 var(--s2) 6px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.seg b{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
+.seg em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+.seg .pg{position:absolute;left:8px;right:8px;bottom:6px;height:3px;border-radius:2px;background:oklch(0.95 0.025 275 / .14);overflow:hidden}
+.seg .pg i{display:block;height:100%;border-radius:2px;background:var(--accent);transition:width var(--d) var(--ease)}
+.seg .st{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.seg[data-late] .st{background:var(--error)}
 .seg[aria-selected=true]{background:var(--brand-light)}
 .seg[aria-selected=true] b,.seg[aria-selected=true] em{color:var(--accent-fg)}
-.seg[aria-selected=true] i{background:oklch(0.89 0.18 96 / .55)}
-.seg[data-done] b{color:var(--accent)}
+.seg[aria-selected=true] .pg{background:oklch(0.21 0.11 268 / .15)}
+.seg[aria-selected=true] .pg i{background:oklch(0.72 0.16 85)}
+.seg[data-done] em{color:var(--accent)}
+.seg[aria-selected=true][data-done] em{color:var(--accent-fg)}
+@media (max-width:360px){.seg em{display:none}}
 
 /* ---------- Estructura de vistas ---------- */
 main{padding:var(--s5) var(--s4) calc(84px + var(--bottom) + var(--s5));max-width:640px;margin:0 auto}
@@ -115,7 +116,7 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
 .ring{position:relative;flex:none;width:148px;height:148px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:12}
-.ring .trk{stroke:var(--accent-soft)}
+.ring .trk{stroke:oklch(0.95 0.025 275 / .12)}
 .ring .val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 700ms var(--ease)}
 .ring .ctr{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .ring .pct{font:600 48px/1 var(--f-body);letter-spacing:-.02em}
@@ -128,20 +129,6 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
 .chart-card{margin-top:var(--s3);padding:var(--s4) var(--s3) var(--s3);background:var(--surface);border-radius:var(--r)}
 .chart-card h4{margin:0 var(--s1) var(--s1);font-size:var(--t-md);font-weight:700}
 .chart-card .cap{margin:0 var(--s1) var(--s3);font-size:var(--t-xs);color:var(--muted)}
-.legend{display:flex;gap:var(--s4);margin:0 var(--s1) var(--s2);font-size:var(--t-xs);color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:14px;height:2px;border-radius:1px;background:var(--accent)}
-.legend i.ref{background:var(--faint)}
-.fig{position:relative;height:236px;touch-action:pan-y}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig text{font:500 11px var(--f-body);fill:var(--faint);font-variant-numeric:tabular-nums}
-.tip{position:absolute;top:4px;pointer-events:none;padding:6px 10px;border-radius:8px;background:var(--surface-2);font-size:var(--t-xs);white-space:nowrap;opacity:0;transition:opacity var(--d-fast) var(--ease)}
-.tip.on{opacity:1}
-.tip b{display:block;font-size:var(--t-sm);color:var(--fg)}
-.tip .r{display:flex;align-items:center;gap:6px;color:var(--muted)}
-.tip .r i{width:10px;height:2px;border-radius:1px;background:var(--accent)}
-.tip .r i.ref{background:var(--faint)}
-.tip .r strong{color:var(--fg);font-variant-numeric:tabular-nums}
 .pbars{display:grid;gap:2px}
 .pb{display:grid;grid-template-columns:96px minmax(0,1fr) 48px;align-items:center;gap:var(--s3);min-height:48px;padding:0 var(--s1);text-align:left;border-radius:8px}
 .pb:active,.pb:focus-visible{background:var(--surface-2)}
@@ -149,7 +136,7 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
 .pb .nm span{display:block;font-size:11px;font-weight:600;color:var(--faint)}
 .pb .nm span[data-c=b-now]{color:var(--accent)}
 .pb .nm span[data-c=b-late]{color:var(--error)}
-.pb .tr{height:12px;border-radius:0 4px 4px 0;background:var(--accent-soft);overflow:hidden}
+.pb .tr{height:12px;border-radius:0 4px 4px 0;background:oklch(0.95 0.025 275 / .12);overflow:hidden}
 .pb .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--accent);transition:width 600ms var(--ease)}
 .pb .v{font-size:var(--t-xs);font-weight:600;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 details.tbl{margin-top:var(--s3);font-size:var(--t-sm);color:var(--muted)}
@@ -258,13 +245,6 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
       </div>
     </div>
     <p class="pace" id="pace"></p>
-
-    <div class="chart-card">
-      <h4>Ritmo</h4>
-      <p class="cap">Tareas acumuladas contra el plan sugerido, del 2 de diciembre al ingreso</p>
-      <div class="legend"><span><i></i>Avance real</span><span><i class="ref"></i>Plan sugerido</span></div>
-      <div class="fig" id="burn"><svg id="burnSvg" role="img" aria-label="Gráfica de ritmo"></svg><div class="tip" id="tip" aria-hidden="true"></div></div>
-    </div>
 
     <div class="chart-card">
       <h4>Por fase</h4>
@@ -604,7 +584,7 @@ document.addEventListener("click",e=>{
 function renderRail(){
   $("rail").innerHTML=DATA.map((ph,i)=>{
     const its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length,[,c]=status(ph);
-    return `<button class="seg" role="tab" aria-selected="${ph.id===state.phase}" data-ph="${ph.id}" ${c==="b-now"?"data-now":""} ${c==="b-done"?"data-done":""} ${c==="b-late"?"data-late":""} aria-label="Fase ${i+1}, ${esc(ph.title)}: ${dn} de ${its.length}"><i style="width:${dn/its.length*100}%"></i><b>${i+1}</b><em>${dn}/${its.length}</em></button>`;
+    return `<button class="seg" role="tab" aria-selected="${ph.id===state.phase}" data-ph="${ph.id}" ${c==="b-now"?"data-now":""} ${c==="b-done"?"data-done":""} ${c==="b-late"?"data-late":""} aria-label="Fase ${i+1}, ${esc(ph.title)}: ${dn} de ${its.length}"><b>${i+1}${c==="b-now"||c==="b-late"?'<span class="st" aria-hidden="true"></span>':""}</b><em>${dn}/${its.length}</em><span class="pg" aria-hidden="true"><i style="width:${dn/its.length*100}%"></i></span></button>`;
   }).join("");
 }
 function renderSub(){
@@ -618,19 +598,6 @@ function planAt(date){ // tareas que el plan sugerido esperaría listas al cierr
     const n=ph.groups.reduce((a,g)=>a+g.items.length,0),s0=D(ph.start).getTime(),e1=D(ph.end).getTime()+DAY;
     return acc+n*Math.min(1,Math.max(0,(date.getTime()+DAY-s0)/(e1-s0)));
   },0);
-}
-function series(){
-  const x0=D(DATA[0].start),x1=D(startDate()),days=Math.max(1,Math.round((x1-x0)/DAY));
-  const doneTs=ALL.filter(i=>isDone(i.id)).map(i=>+state.items[i.id].t||0).sort((a,b)=>a-b);
-  const pts=[];
-  for(let k=0;k<=days;k++){
-    const d=new Date(x0.getTime()+k*DAY);
-    const plan=planAt(d);
-    let real=null;
-    if(d<=today){const lim=d.getTime()+DAY;real=doneTs.filter(t=>t<lim).length}
-    pts.push({k,d,plan,real});
-  }
-  return{pts,days};
 }
 function renderResumen(){
   const total=ALL.length,done=ALL.filter(i=>isDone(i.id)).length,pct=Math.round(done/total*100);
@@ -652,48 +619,7 @@ function renderResumen(){
     const s0=D(ph.start).getTime(),e1=D(ph.end).getTime()+DAY,pl=Math.round(its.length*Math.min(1,Math.max(0,(today.getTime()+DAY-s0)/(e1-s0))));
     return `<tr><td>${i+1} · ${SHORT[ph.id]}</td><td>${dn}</td><td>${its.length}</td><td>${pl}</td></tr>`;
   }).join("")+`<tr><td><b>Total</b></td><td><b>${done}</b></td><td><b>${total}</b></td><td><b>${exp}</b></td></tr>`;
-  drawBurn();
 }
-let burnData=null;
-function drawBurn(){
-  const svg=$("burnSvg"),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-  const {pts,days}=series();burnData={pts,days};
-  const total=ALL.length,ml=30,mr=34,mt=16,mb=24,pw=W-ml-mr,ph=H-mt-mb;
-  const X=k=>ml+k/days*pw,Y=v=>mt+ph-(v/total)*ph;
-  let g="";
-  [0,50,100].concat([total]).forEach(v=>{g+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-width="1"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
-  const ticks=[0,Math.round(days/3),Math.round(2*days/3),days];
-  ticks.forEach((k,j)=>{const d=pts[k].d;g+=`<text x="${X(k)}" y="${H-6}" text-anchor="${j===0?"start":j===ticks.length-1?"end":"middle"}">${fmt(iso(d))}</text>`});
-  const tk=Math.round((today-D(DATA[0].start))/DAY);
-  if(tk>=0&&tk<=days)g+=`<line x1="${X(tk)}" x2="${X(tk)}" y1="${mt}" y2="${mt+ph}" stroke="var(--muted)" stroke-width="1"/><text x="${X(tk)}" y="${mt-1}" text-anchor="middle" style="fill:var(--muted)">hoy</text>`;
-  const pl=pts.map(p=>`${X(p.k)},${Y(p.plan)}`).join(" ");
-  g+=`<polyline points="${pl}" fill="none" stroke="var(--faint)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const last=pts[pts.length-1];g+=`<text x="${X(last.k)+4}" y="${Y(last.plan)+4}" style="fill:var(--muted)">Plan</text>`;
-  const rp=pts.filter(p=>p.real!==null);
-  if(rp.length){
-    const line=rp.map(p=>`${X(p.k)},${Y(p.real)}`).join(" ");
-    g+=`<polygon points="${X(rp[0].k)},${Y(0)} ${line} ${X(rp[rp.length-1].k)},${Y(0)}" fill="var(--accent)" fill-opacity=".1"/>`;
-    g+=`<polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const e=rp[rp.length-1];
-    g+=`<circle cx="${X(e.k)}" cy="${Y(e.real)}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/><text x="${X(e.k)+8}" y="${Y(e.real)-8}" style="fill:var(--fg);font-weight:700">${e.real}</text>`;
-  }
-  g+=`<line id="xh" x1="0" x2="0" y1="${mt}" y2="${mt+ph}" stroke="var(--fg)" stroke-opacity=".5" stroke-width="1" visibility="hidden"/><circle id="xd" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/><circle id="xp" r="4" fill="var(--faint)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`;
-  svg.innerHTML=g;
-  svg.setAttribute("aria-label",`Ritmo: ${rp.length?rp[rp.length-1].real:0} tareas listas; el plan sugerido llega a ${total} el ${fmt(startDate())}`);
-  burnData.geo={ml,pw,X,Y};
-}
-function burnHover(e){
-  if(!burnData||!burnData.geo)return;
-  const r=$("burnSvg").getBoundingClientRect(),{ml,pw,X,Y}=burnData.geo,{pts,days}=burnData;
-  const k=Math.max(0,Math.min(days,Math.round((e.clientX-r.left-ml)/pw*days))),p=pts[k];
-  const xh=$("xh"),xd=$("xd"),xp=$("xp");if(!xh)return;
-  xh.setAttribute("x1",X(k));xh.setAttribute("x2",X(k));xh.setAttribute("visibility","visible");
-  xp.setAttribute("cx",X(k));xp.setAttribute("cy",Y(p.plan));xp.setAttribute("visibility","visible");
-  if(p.real!==null){xd.setAttribute("cx",X(k));xd.setAttribute("cy",Y(p.real));xd.setAttribute("visibility","visible")}else xd.setAttribute("visibility","hidden");
-  const t=$("tip");t.innerHTML=`<b>${p.d.toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"})}</b>`+(p.real!==null?`<div class="r"><i></i><strong>${p.real}</strong> listas</div>`:"")+`<div class="r"><i class="ref"></i><strong>${Math.round(p.plan)}</strong> según el plan</div>`;
-  t.classList.add("on");const tw=t.offsetWidth,x=X(k);t.style.left=Math.max(0,Math.min(r.width-tw,x+10>r.width-tw?x-tw-10:x+10))+"px";
-}
-function burnLeave(){["xh","xd","xp"].forEach(i=>$(i)&&$(i).setAttribute("visibility","hidden"));$("tip").classList.remove("on")}
 function renderPlan(){
   const ph=DATA.find(p=>p.id===state.phase)||currentPhase();
   const [lbl,cls]=status(ph),its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length;
@@ -917,11 +843,6 @@ const Sync=(function(){
 
 /* ---------- Eventos ---------- */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
-$("burn").addEventListener("pointermove",burnHover);
-$("burn").addEventListener("pointerdown",burnHover);
-$("burn").addEventListener("pointerleave",burnLeave);
-$("burn").addEventListener("pointercancel",burnLeave);
-const burnRO=new ResizeObserver(()=>{if(state.view==="resumen")drawBurn()});burnRO.observe($("burn"));
 $("pbars").onclick=e=>{const b=e.target.closest(".pb");if(b)go("plan",b.dataset.ph)};
 $("rail").onclick=e=>{const s=e.target.closest(".seg");if(s)go("plan",s.dataset.ph)};
 $("syncChip").onclick=()=>go("ajustes");
