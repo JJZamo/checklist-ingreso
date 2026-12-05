@@ -57,7 +57,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
 
 /* ---------- Barra superior + riel de fases (movimiento firma) ---------- */
-.appbar{position:sticky;top:0;z-index:10;background:var(--brand);padding:calc(var(--top) + var(--s3)) var(--s4) var(--s3);border-bottom:1px solid var(--border)}
+.appbar{position:sticky;top:0;z-index:10;background:var(--brand);padding:calc(var(--top) + var(--s3)) var(--s4) var(--s3);}
+@media (display-mode: standalone){.appbar{padding-top:calc(var(--top) + 40px)}}
+.is-standalone .appbar{padding-top:calc(var(--top) + 40px)}
+.appbar{border-bottom:1px solid var(--border)}
 .appbar-row{display:flex;align-items:center;gap:var(--s3)}
 .appbar h1{flex:1;margin:0;font:700 var(--t-lg)/1.2 var(--f-body);letter-spacing:-.01em}
 .appbar .sub{margin:2px 0 0;color:var(--muted);font-size:var(--t-xs);font-variant-numeric:tabular-nums}
@@ -224,6 +227,7 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
 </style>
 </head>
 <body>
+<script>if(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("is-standalone")</script>
 
 <header class="appbar">
   <div class="appbar-row">
@@ -888,7 +892,7 @@ go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resume
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261205140605";
+const BUILD="20261205140932";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
