@@ -9,32 +9,32 @@
 
 ## Aesthetic and signature move
 
-- **Aesthetic:** modo oscuro cálido (casi negro con tinte ámbar), una sola acción de color, tipografía editorial suave en títulos y sans amigable en el cuerpo. Sin tarjetas decorativas ni sombras.
-- **Signature move:** el **riel de fases**: cinco segmentos fijos bajo la barra superior que se llenan conforme avanzan las tareas de cada fase. La fase en curso lleva borde ámbar y una atrasada, borde rojo. Tocar un segmento abre esa fase.
+- **Aesthetic:** colores institucionales de la escuela sobre un modo oscuro azul marino. Barra superior en azul de marca (#253081); amarillo (#FFD500) solo para la acción principal, lo completado y la fase en curso. Sin el nombre de la escuela.
+- **Signature move:** el **riel de fases**: cinco segmentos en la barra superior que se llenan de amarillo conforme avanzan las tareas. Una línea amarilla marca la fase en curso y una roja la atrasada. El riel también sirve para elegir la fase; la seleccionada se pinta en lila (#E5E9FF).
 
 ## Typography
 
-- Display: **Fraunces** (SOFT 100, opsz óptico) para títulos y la cuenta regresiva.
-- Body: **Figtree** 400–700.
-- Escala 1.25, base 16 px: 12.8 · 16 · 20 · 25 · 31.25 · 48.8.
+- Display: **Raleway** 800 (tipografía de títulos de la escuela).
+- Body: **Montserrat** 400–700 (tipografía de texto de la escuela).
+- Escala 1.25, base 16 px: 12.8 · 16 · 20 · 25 · 31.25.
 
 ## Color (OKLCH)
 
 | Rol | Valor |
 | --- | --- |
-| bg | `oklch(0.17 0.012 60)` |
-| surface | `oklch(0.215 0.013 60)` |
-| surface-2 | `oklch(0.255 0.014 60)` |
-| border | `oklch(0.32 0.014 60)` |
-| fg | `oklch(0.94 0.012 80)` |
-| muted | `oklch(0.72 0.016 70)` |
-| accent (caléndula) | `oklch(0.80 0.135 68)` |
-| accent-fg | `oklch(0.22 0.035 60)` |
-| success (salvia) | `oklch(0.77 0.085 160)` |
-| warning | `oklch(0.83 0.12 90)` |
-| error | `oklch(0.71 0.14 28)` |
+| bg | `oklch(0.19 0.075 270)` |
+| surface | `oklch(0.24 0.09 270)` |
+| surface-2 | `oklch(0.29 0.1 270)` |
+| border | `oklch(0.36 0.1 270)` |
+| brand (#253081) | `oklch(0.36 0.14 270)` |
+| brand-light (#E5E9FF) | `oklch(0.94 0.035 275)` |
+| fg | `oklch(0.95 0.025 275)` |
+| muted | `oklch(0.80 0.04 275)` |
+| accent (#FFD500) | `oklch(0.89 0.18 96)` |
+| accent-fg (#00094D) | `oklch(0.21 0.11 268)` |
+| error | `oklch(0.72 0.15 25)` |
 
-Distribución 60-30-10: neutros cálidos, salvia para progreso y ámbar solo para la acción principal, la fase en curso y la etiqueta "Prioridad".
+El azul cae en la banda índigo que el skill pide evitar; aquí se usa porque es el color de marca solicitado.
 
 ## Tokens
 
@@ -45,7 +45,7 @@ Distribución 60-30-10: neutros cálidos, salvia para progreso y ámbar solo par
 
 ## Craft layer
 
-- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Hoy, Plan, Buscar, Ajustes) dentro de la zona del pulgar, respetando las áreas seguras.
+- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Plan, Buscar, Ajustes), sin sección "Hoy" por decisión del usuario; días restantes y avance total en el subtítulo de la barra superior dentro de la zona del pulgar, respetando las áreas seguras.
 - **Components:** filas de tarea como `role=checkbox` de 52 px mínimo; botones jerarquizados (primario ámbar, secundario superficie, terciario texto, destructivo rojo suave); hojas inferiores para confirmar y para la primera conexión; avisos breves.
 - **Motion:** check con escala y opacidad; entrada de vista con 6 px de desplazamiento; respeta `prefers-reduced-motion`.
 - **Icons:** trazo 1.8, extremos redondos, retícula de 24 px, `currentColor`.
@@ -59,8 +59,10 @@ Sin nombre de la escuela ni del niño. El avance vive en `checklist-ingreso.json
 
 ## Slop audit
 
-Pasa: sin Inter ni morados, sin gradientes, sin bordes laterales de acento, sin sombra más borde en el mismo elemento, radios de 10 px o menos en superficies, jerarquía de botones por importancia, estados vacíos diseñados y sin errores de script en carga.
+Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de acento, sin sombra más borde en el mismo elemento, radios de 10 px o menos en superficies, jerarquía de botones por importancia, estados vacíos diseñados y sin errores de script en carga.
 
 ## Changelog
+
+- 1.1.0: colores y tipografías institucionales, sin sección Hoy, riel como selector de fase, campo de fecha corregido en iOS.
 
 - 1.0.0: rebuild como app móvil con pestañas, riel de fases, fecha de ingreso editable e inicio de sesión por redirección en modo pantalla de inicio.
