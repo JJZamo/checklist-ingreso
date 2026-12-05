@@ -91,6 +91,21 @@ main{padding:var(--s5) var(--s4) calc(84px + var(--bottom) + var(--s5));max-widt
 h2{margin:0 0 var(--s3);font:800 var(--t-xl)/1.15 var(--f-display)}
 h3{margin:var(--s6) 0 var(--s2);font-size:var(--t-sm);font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
 h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+.gh{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:52px;margin-top:var(--s2);padding:var(--s2) var(--s3);text-align:left;border-radius:var(--r);background:var(--surface)}
+.gh[aria-expanded=true]{background:none;margin-top:var(--s4);padding-left:var(--s1)}
+.gh:active{background:var(--surface)}
+.gh .nm{flex:1;font-size:var(--t-sm);font-weight:700;color:var(--muted)}
+.gh .ct{font-size:var(--t-xs);font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+.gh[data-full] .ct{color:var(--accent)}
+.gh .cv{flex:none;width:20px;height:20px;color:var(--faint);transition:transform var(--d) var(--ease)}
+.gh[aria-expanded=false] .cv{transform:rotate(-90deg)}
+.gh[aria-expanded=false]+.list{display:none}
+.gbar{flex:none;width:44px;height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--accent)}
+.plan-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2)}
+.plan-tools .toggle{margin-top:0;width:auto;flex:1}
+.linkbtn{min-height:44px;padding:0 var(--s2);color:var(--accent);font-size:var(--t-sm);font-weight:700;border-radius:var(--r)}
+.linkbtn:active{background:var(--surface)}
 .lede{margin:0 0 var(--s5);color:var(--muted);font-size:var(--t-sm)}
 .card{background:var(--surface);border-radius:var(--r);padding:var(--s4)}
 .meta{color:var(--faint);font-size:var(--t-xs)}
@@ -187,6 +202,7 @@ h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
     <div class="ph-head"><h2 id="h-plan"></h2><span class="badge" id="phBadge"></span></div>
     <p class="lede" id="phDates"></p>
     <button class="toggle" id="hideDone" role="switch" aria-checked="false"><span>Ocultar las completadas</span><span class="sw" aria-hidden="true"></span></button>
+    <div class="plan-tools"><span class="meta" id="grpInfo"></span><button class="linkbtn" id="colAll">Contraer todo</button></div>
     <div id="groups"></div>
   </section>
 
@@ -525,14 +541,19 @@ function renderPlan(){
   $("phBadge").textContent=lbl;$("phBadge").className="badge "+cls;
   $("phDates").textContent=`${fmt(ph.start)} – ${fmt(ph.end)} · ${dn} de ${its.length} completadas`;
   $("hideDone").setAttribute("aria-checked",state.pend);
-  let html="";
-  ph.groups.forEach(g=>{
+  let html="",open=0,shown=0;
+  ph.groups.forEach((g,gi)=>{
     const gd=g.items.filter(i=>isDone(i.id)).length,show=g.items.filter(i=>!(state.pend&&isDone(i.id)));
     if(!show.length)return;
-    html+=`<h3>${esc(g.name)} <span>${gd}/${g.items.length}</span></h3><div class="list">${show.map(i=>itemHTML(i)).join("")}</div>`;
+    const k=ph.id+"-"+gi,exp=isOpen(k,gd===g.items.length);shown++;if(exp)open++;
+    html+=`<button class="gh" data-g="${k}" aria-expanded="${exp}" aria-controls="gl-${k}" ${gd===g.items.length?"data-full":""}><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="nm">${esc(g.name)}</span><span class="gbar" aria-hidden="true"><i style="width:${gd/g.items.length*100}%"></i></span><span class="ct">${gd}/${g.items.length}</span></button><div class="list" id="gl-${k}">${show.map(i=>itemHTML(i)).join("")}</div>`;
   });
+  $("grpInfo").textContent=shown?`${shown} ${shown===1?"sección":"secciones"}`:"";
+  $("colAll").classList.toggle("hidden",!shown);
+  $("colAll").textContent=open?"Contraer todo":"Expandir todo";
   $("groups").innerHTML=html||`<div class="list"><div class="empty"><b>Fase completa</b>Desactiva el filtro para ver lo hecho.</div></div>`;
 }
+function isOpen(k,full){const c=state.col||{};return k in c?!c[k]:!full}
 function renderBuscar(){
   const q=$("q").value.trim().toLowerCase();
   if(!q){$("results").innerHTML=`<div class="list"><div class="empty">Escribe para buscar entre las ${ALL.length} tareas.</div></div>`;return}
@@ -737,6 +758,17 @@ const Sync=(function(){
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
 $("rail").onclick=e=>{const s=e.target.closest(".seg");if(s)go("plan",s.dataset.ph)};
 $("syncChip").onclick=()=>go("ajustes");
+$("groups").addEventListener("click",e=>{
+  const h=e.target.closest(".gh");if(!h)return;
+  state.col=state.col||{};const exp=h.getAttribute("aria-expanded")==="true";
+  state.col[h.dataset.g]=exp;h.setAttribute("aria-expanded",!exp);save();
+  const any=[...document.querySelectorAll(".gh")].some(x=>x.getAttribute("aria-expanded")==="true");
+  $("colAll").textContent=any?"Contraer todo":"Expandir todo";
+});
+$("colAll").onclick=()=>{
+  state.col=state.col||{};const any=[...document.querySelectorAll(".gh")].some(x=>x.getAttribute("aria-expanded")==="true");
+  document.querySelectorAll(".gh").forEach(h=>state.col[h.dataset.g]=any);save();renderPlan();
+};
 $("hideDone").onclick=()=>{state.pend=!state.pend;save();renderPlan()};
 $("q").oninput=renderBuscar;
 $("startIn").onchange=e=>{if(!e.target.value)return;state.items._start={d:0,t:Date.now(),v:e.target.value};save();Sync.changed();render();toast("Fecha de ingreso actualizada")};

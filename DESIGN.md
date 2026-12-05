@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.2.0: secciones contraíbles con estado recordado y botón Contraer o Expandir todo.
 - 1.1.0: colores y tipografías institucionales, sin sección Hoy, riel como selector de fase, campo de fecha corregido en iOS.
 
 - 1.0.0: rebuild como app móvil con pestañas, riel de fases, fecha de ingreso editable e inicio de sesión por redirección en modo pantalla de inicio.
