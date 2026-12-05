@@ -873,6 +873,20 @@ $("imp").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);let inc=o.items||{};if(o.done){inc={};for(const k in o.done)inc[k]={d:1,t:o.done[k]}}state.items=merge(state.items,inc);save();Sync.changed();render();toast("Respaldo importado")}catch(err){toast("Archivo no válido")}});e.target.value=""};
 
 go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resumen");
+
+/* ---------- Actualización automática ----------
+   La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
+   se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
+const BUILD="20261205140456";
+async function checkUpdate(){
+  try{
+    const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+    const {v}=await r.json();
+    if(v&&v!==BUILD&&ls.get("ci_reloaded")!==v){ls.set("ci_reloaded",v);location.replace(location.pathname+"?v="+v)}
+  }catch(e){}
+}
+checkUpdate();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
 }
 </script>
 </body>
