@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Checklist de ingreso</title>
+<style>
+:root{
+  --bg:#0f1115;--card:#171a21;--card2:#1e222b;--line:#2a2f3a;--txt:#e7e9ee;--mut:#8b93a3;
+  --acc:#6ea8fe;--ok:#4cc38a;--warn:#f2b84b;--bad:#ef6b6b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
+h1{font-size:18px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:13px}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));width:0;transition:width .3s}
+.stats{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font-size:14px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--acc);color:#0b1020;border-color:var(--acc);font-weight:600}
+main{padding:12px 12px 90px;max-width:760px;margin:0 auto}
+.next{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.next h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
+.next ol{margin:0;padding-left:20px}
+.next li{margin:3px 0;font-size:14px}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.ph-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
+.num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--card2);border:1px solid var(--line)}
+.ph-title{flex:1;min-width:0}
+.ph-title b{display:block;font-size:15px}
+.ph-title span{font-size:12px;color:var(--mut)}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.b-now{background:rgba(242,184,75,.15);color:var(--warn)}
+.b-late{background:rgba(239,107,107,.15);color:var(--bad)}
+.b-done{background:rgba(76,195,138,.15);color:var(--ok)}
+.b-next{background:var(--card2);color:var(--mut)}
+.cnt{font-size:12px;color:var(--mut);white-space:nowrap}
+.caret{color:var(--mut);transition:transform .2s}
+.phase.closed .caret{transform:rotate(-90deg)}
+.phase.closed .ph-body{display:none}
+.ph-body{border-top:1px solid var(--line);padding:4px 0 8px}
+.grp{padding:8px 14px 0}
+.grp h4{margin:6px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);display:flex;justify-content:space-between}
+.grp h4 em{font-style:normal;color:var(--mut);font-weight:400}
+.it{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(42,47,58,.6);cursor:pointer}
+.it:last-child{border-bottom:0}
+.box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);margin-top:1px;display:grid;place-items:center;transition:.15s}
+.it.done .box{background:var(--ok);border-color:var(--ok)}
+.it.done .box::after{content:"";width:6px;height:11px;border:solid #0b1020;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.it .t{flex:1}
+.it .t small{display:block;color:var(--mut);font-size:12.5px;margin-top:1px}
+.it.done .t{color:var(--mut);text-decoration:line-through}
+.it.prio .t::before{content:"Prioridad";font-size:10px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:1px}
+.hidden{display:none!important}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mut);font-size:13px;margin-bottom:12px}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(15,17,21,.96);border-top:1px solid var(--line);padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;justify-content:center}
+footer button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.sync{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}
+.sync span{flex:1}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}
+.sync i[data-s=on]{background:var(--ok)}
+.sync i[data-s=saving],.sync i[data-s=pending]{background:var(--acc)}
+.sync i[data-s=expired]{background:var(--warn)}
+.sync i[data-s=error]{background:var(--bad)}
+.share p{margin:4px 0 8px;line-height:1.4}
+.share{padding-bottom:12px}
+.tools input[type=email]{font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Checklist de ingreso a Nursery</h1>
+  <div class="sub">Ingreso en enero de 2027 · ordenado por fecha</div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="stats"><span id="pdone"></span><span id="pleft"></span></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Buscar..." autocomplete="off">
+    <button class="chip" id="fPend">Solo pendientes</button>
+  </div>
+  <div class="sync">
+    <i id="sDot" data-s="off"></i><span id="sTxt">Drive sin conectar</span>
+    <button class="chip" id="sBtn">Conectar Drive</button>
+  </div>
+</header>
+
+<main>
+  <div class="next" id="next"><h3>Lo siguiente</h3><ol id="nextList"></ol></div>
+  <div id="phases"></div>
+  <div class="phase share hidden" id="firstPanel">
+    <div class="grp">
+      <h4>Primera conexión</h4>
+      <p class="sub">Si alguien ya te compartió su checklist, ábrelo para trabajar sobre el mismo archivo. Si eres quien lo empieza, crea uno nuevo en tu Drive.</p>
+      <div class="tools"><button class="chip on" id="pickBtn">Abrir el que me compartieron</button><button class="chip" id="newBtn">Crear uno nuevo</button></div>
+    </div>
+  </div>
+  <div class="phase share hidden" id="sharePanel">
+    <div class="grp">
+      <h4>Compartir con otra cuenta</h4>
+      <p class="sub">Escribe el correo de Google de la otra persona. Recibirá acceso de edición al archivo del checklist en tu Drive; después solo tiene que abrir esta app y conectar su Drive.</p>
+      <div class="tools"><input id="shMail" type="email" placeholder="correo@gmail.com" autocomplete="email"><button class="chip on" id="shGo">Compartir</button></div>
+    </div>
+  </div>
+  <div class="note">Las fechas de cada fase son sugeridas, no plazos oficiales de la escuela. Las cifras son tarifas publicadas, sin descuentos ni prorrateos. Con Drive conectado, el avance se sincroniza entre las cuentas que comparten el archivo; sin conexión se guarda en este dispositivo.</div>
+</main>
+
+<footer>
+  <button id="shareBtn">Compartir</button>
+  <button id="exp">Exportar</button>
+  <button id="imp">Importar</button>
+  <button id="openAll">Abrir todo</button>
+  <button id="reset">Reiniciar</button>
+  <input type="file" id="file" accept="application/json" class="hidden">
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// p = prioridad; n = nota
+const DATA = [
+ {id:"f1", title:"Resolver dudas y trámites", start:"2026-12-02", end:"2026-12-11", groups:[
+  {name:"Prioridades antes de vacaciones", items:[
+   {t:"Confirmar fecha exacta de ingreso y plan de adaptación", p:1},
+   {t:"Confirmar uniformes específicos de Nursery y tallas disponibles", p:1},
+   {t:"Solicitar estado de cuenta: importe total pendiente y posibles prorrateos", p:1},
+   {t:"Conocer la rutina de alimentación, higiene y descanso", p:1},
+   {t:"Solicitar reunión con las maestras y conocer el salón", p:1},
+  ]},
+  {name:"Trámites", items:[
+   {t:"Contactar al proveedor oficial de uniformes", n:"La venta anual terminó en agosto: consultar existencias, tallas, precios y entrega"},
+   {t:"Agendar cita con el pediatra para el certificado médico"},
+   {t:"Decidir si contratarán comedor, transporte o cuidado extraescolar"},
+   {t:"Confirmar documentos adicionales", n:"Cartilla de vacunación, fotografías, identificaciones de los padres, ficha médica, comprobante de domicilio, formatos de autorización"},
+  ]},
+  {name:"Preguntas · Ingreso y adaptación", items:[
+   {t:"¿Cuál será su primer día exacto de clases en enero?"},
+   {t:"¿Existe un periodo de adaptación especial para quienes ingresan a mitad del ciclo?"},
+   {t:"¿Puede asistir menos horas los primeros días e incrementar gradualmente?"},
+   {t:"¿Podemos conocer previamente a sus maestras y visitar su salón con él?"},
+   {t:"¿Podemos tener la reunión de orientación para padres que se hizo en agosto?"},
+   {t:"¿Cuántos niños hay en su grupo y cuántas adultas están a cargo?"},
+   {t:"¿Qué hacen si llora mucho tiempo? ¿En qué momento nos contactan?"},
+   {t:"¿Puede llevar un objeto de apego durante la adaptación?"},
+  ]},
+  {name:"Preguntas · Pagos y administración", items:[
+   {t:"¿Cuál es el saldo total a liquidar antes de su ingreso?"},
+   {t:"¿Las cuotas de materiales y herramientas se cobran completas o proporcionalmente?"},
+   {t:"¿Cuántas colegiaturas se pagan de enero a julio?"},
+   {t:"¿Hay cuota de seguro escolar, asociación de padres u otro concepto adicional?"},
+   {t:"¿Cuándo es la reinscripción a K1 para 2027-2028?"},
+   {t:"¿Cuál es la fecha límite de entrega de documentos?"},
+   {t:"¿Qué días abren las oficinas en diciembre y enero?"},
+  ]},
+  {name:"Preguntas · Uniformes y materiales", items:[
+   {t:"¿Nursery usa uniforme formal y deportivo, o solo deportivo?"},
+   {t:"¿Qué uniforme debe llevar el primer día?"},
+   {t:"¿Qué días tiene Educación Física?"},
+   {t:"¿Qué color y tipo de zapatos, tenis y calcetines se requieren?"},
+   {t:"¿El libro infantil debe ser en inglés o en español?"},
+   {t:"¿Qué medidas debe tener la cobija?"},
+   {t:"¿El triciclo o bicicleta se queda en la escuela? ¿Requiere casco?"},
+   {t:"¿Necesita mochila y lonchera?", n:"No están en la lista oficial de Nursery"},
+   {t:"Si no ha cursado otro grado, ¿queda exento de boletas y baja SEP?"},
+  ]},
+  {name:"Preguntas · Rutina diaria y alimentación", items:[
+   {t:"¿Cuál es el horario detallado de actividades de Nursery?"},
+   {t:"¿A qué hora desayunan, toman lunch y duermen la siesta?"},
+   {t:"¿Debemos enviar desayuno, lunch o ambos?"},
+   {t:"¿Hay alimentos prohibidos o restricciones por alergias?"},
+   {t:"¿Dónde duerme la siesta? ¿Sábana, almohada o solo cobija?"},
+   {t:"¿Qué sucede si no quiere dormir o comer?"},
+   {t:"¿Cómo informan cuánto comió y cuánto durmió?"},
+  ]},
+  {name:"Preguntas · Higiene y control de esfínteres", items:[
+   {t:"Si ya no usa pañal, ¿hay que enviar los 30 pañales semanales?"},
+   {t:"¿Con qué frecuencia hacen los cambios de pañal?"},
+   {t:"¿Cómo acompañan el proceso de dejar el pañal?"},
+   {t:"¿Quién se encarga de los cambios de ropa y la higiene?"},
+   {t:"¿Las mudas, el set de alimentación y la cobija se quedan en la escuela o regresan?"},
+  ]},
+  {name:"Preguntas · Seguridad y comunicación", items:[
+   {t:"¿Cómo es la entrega y recepción diaria en Nursery?"},
+   {t:"¿Cómo registramos a las personas autorizadas para recogerlo?"},
+   {t:"¿Cómo obtenemos el código QR de Pickmeup y la credencial?"},
+   {t:"¿Qué procedimiento hay si lo recogemos antes o llegamos tarde?"},
+   {t:"¿Cuál es el medio de comunicación directa con sus maestras?"},
+   {t:"¿Qué protocolo hay para accidentes, fiebre, enfermedad o medicamentos?"},
+   {t:"¿Nos comparten el calendario escolar definitivo y el directorio?"},
+  ]},
+  {name:"Preguntas · Cuidado extraescolar (si aplica)", items:[
+   {t:"¿Hay disponibilidad para ingresar al servicio en enero?"},
+   {t:"¿Quién lo cuida entre las 13:30 y las 14:00 h?"},
+   {t:"¿Se puede usar el servicio solo algunos días?"},
+   {t:"¿Podemos enviar comida de casa sin contratar comedor?"},
+   {t:"¿Nos comparten el menú y las porciones de Nursery?"},
+   {t:"¿Qué actividades hacen durante el cuidado extraescolar?"},
+   {t:"¿Podemos recogerlo antes de las 18:00 h?"},
+   {t:"¿Cómo se contrata y qué periodo cubre la tarifa semestral?"},
+   {t:"¿Admiten niños de Nursery en Mini Movers? (opcional, después de la adaptación)"},
+  ]},
+ ]},
+ {id:"f2", title:"Compras y pagos", start:"2026-12-12", end:"2026-12-18", groups:[
+  {name:"Pagos (solo los confirmados por la escuela)", items:[
+   {t:"Inscripción", n:"Importe por confirmar; preguntar ajuste por ingreso en enero"},
+   {t:"Colegiatura", n:"Solicitar calendario de pagos"},
+   {t:"Materiales escolares — $3,650", n:"Pago anual; preguntar si hay cuota proporcional"},
+   {t:"Pase de Herramientas de Aprendizaje — $950", n:"Incluye Tapestry, cuaderno de arte y Communication Book"},
+   {t:"Comedor — $2,415/mes (opcional)"},
+   {t:"Cuidado extraescolar — $2,830/mes (opcional)", n:"En Nursery no incluye comedor"},
+   {t:"Transporte (opcional)", n:"Inscripción $3,450; medio $2,650/mes; completo $3,450/mes. No pagar hasta confirmar lugar"},
+  ]},
+  {name:"Expediente escolar", items:[
+   {t:"Acta de nacimiento (original y copia)"},
+   {t:"Copia del CURP"},
+   {t:"Certificado médico"},
+   {t:"Boletas del último grado cursado, si aplica"},
+   {t:"Documento de baja SEP, si aplica"},
+  ]},
+  {name:"Certificado médico debe incluir", items:[
+   {t:"Nombre completo"},
+   {t:"Peso y estatura"},
+   {t:"Signos vitales"},
+   {t:"Grupo sanguíneo"},
+   {t:"Estado general de salud"},
+   {t:"Alergias o enfermedades crónicas, si las hay"},
+   {t:"Leyenda de apto para actividades deportivas"},
+   {t:"Firma y cédula profesional del médico"},
+   {t:"Vigencia ciclo 2026-2027 (expedido desde agosto 2026)", n:"Sin él no puede hacer Educación Física ni actividades extraescolares"},
+  ]},
+  {name:"Uniformes", items:[
+   {t:"3 camisas o playeras de uniforme", n:"Solo si Nursery usa uniforme formal"},
+   {t:"2–3 pantalones grises Oxford", n:"Cintura elástica facilita su autonomía"},
+   {t:"1 suéter oficial"},
+   {t:"2–3 playeras deportivas"},
+   {t:"2–3 pants deportivos"},
+   {t:"1 chamarra deportiva"},
+   {t:"1 short deportivo"},
+   {t:"5 pares de calcetines"},
+   {t:"1 par de tenis (con velcro)"},
+   {t:"1 par de zapatos escolares, si los requieren"},
+  ]},
+  {name:"Higiene y cambio de ropa", items:[
+   {t:"30 pañales por semana, marcados con su nombre", n:"Si todavía los usa"},
+   {t:"2 paquetes de toallitas húmedas"},
+   {t:"1 crema para rozaduras", n:"La que usa habitualmente"},
+   {t:"1 bolsa de plástico reutilizable", n:"Para regresar ropa sucia"},
+   {t:"3 mudas completas de ropa", n:"Con calcetines y ropa interior"},
+   {t:"1 caja de plástico de ~30 cm", n:"Tamaño caja de zapatos, para las mudas"},
+  ]},
+  {name:"Alimentación", items:[
+   {t:"1 botella de agua rellenable", n:"Que pueda abrir y cerrar solo"},
+   {t:"1 babero lavable"},
+   {t:"1 mantel individual fácil de limpiar"},
+   {t:"1 plato infantil"},
+   {t:"1 cuchara infantil"},
+   {t:"1 tenedor infantil"},
+   {t:"1 cuchillo infantil sin filo"},
+  ]},
+  {name:"Descanso y actividades", items:[
+   {t:"1 cobija para la siesta", n:"Ligera, lavable, fácil de guardar"},
+   {t:"1 bata para pintar"},
+   {t:"1 libro infantil educativo", n:"Sin personajes comerciales"},
+   {t:"Triciclo o bicicleta de equilibrio (opcional)"},
+  ]},
+  {name:"Complementos", items:[
+   {t:"Pedir etiquetas personalizadas impermeables"},
+   {t:"Pedir etiquetas textiles para ropa y cobija"},
+   {t:"Marcador permanente"},
+  ]},
+  {name:"Plataformas y accesos", items:[
+   {t:"iSAMS", n:"Comunicados oficiales; ambos padres con acceso"},
+   {t:"Tapestry", n:"Portafolio digital de aprendizaje"},
+   {t:"Pickmeup", n:"Código QR para recogerlo"},
+   {t:"SchoolsBuddy", n:"Actividades y servicios extraescolares"},
+   {t:"Credencial de estudiante de nuevo ingreso"},
+   {t:"Registrar a ambos padres y abuelos como personas autorizadas"},
+  ]},
+  {name:"No comprar todavía", items:[
+   {t:"Mochila y lonchera: esperar respuesta de la escuela"},
+   {t:"No comprar cuadernos, colores ni libros de texto", n:"Incluidos en las cuotas o son de otros grados"},
+  ]},
+ ]},
+ {id:"f3", title:"Preparación en casa", start:"2026-12-19", end:"2026-12-31", groups:[
+  {name:"Preparación", items:[
+   {t:"Etiquetar todos los artículos con su nombre completo"},
+   {t:"Preparar las tres mudas completas en la caja"},
+   {t:"Lavar uniformes, bata y cobija"},
+   {t:"Practicar uso de botella y cubiertos"},
+   {t:"Practicar quitarse los zapatos y pedir ayuda"},
+   {t:"Hablarle de la escuela, ver fotos y leer cuentos del primer día"},
+   {t:"Preparar ficha para sus maestras", n:"Gustos, cómo pide las cosas, qué lo tranquiliza, sueño, alimentación, reacción ante lo nuevo"},
+   {t:"No forzar dejar el pañal ni el objeto de apego en estas semanas"},
+  ]},
+ ]},
+ {id:"f4", title:"Una semana antes", start:"2027-01-01", end:"2027-01-07", groups:[
+  {name:"Últimos detalles", items:[
+   {t:"Confirmar horario de adaptación y acceso"},
+   {t:"Verificar que funcione Pickmeup"},
+   {t:"Confirmar personas autorizadas para recogerlo"},
+   {t:"Planear alimentos del primer día"},
+   {t:"Ajustar horarios de sueño, comida y siesta a los de Nursery"},
+   {t:"Organizar quién lo lleva y recoge las primeras semanas"},
+  ]},
+ ]},
+ {id:"f5", title:"Un día antes", start:"2027-01-08", end:"2027-01-10", groups:[
+  {name:"Dejar todo listo", items:[
+   {t:"Preparar uniforme completo"},
+   {t:"Empacar materiales solicitados"},
+   {t:"Preparar botella y alimentos"},
+   {t:"Tener a la mano identificaciones y código QR"},
+   {t:"Revisar horario y puerta de acceso", n:"Entrada 8:00–9:00 · salida 13:00–13:30"},
+   {t:"Acostarlo a su horario habitual"},
+   {t:"Despedida breve y constante; nunca desaparecer sin despedirse"},
+  ]},
+ ]},
+];
+
+// asignar ids estables
+DATA.forEach(ph=>ph.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>it.id=`${ph.id}-${gi}-${ii}`)));
+const ALL = DATA.flatMap(ph=>ph.groups.flatMap(g=>g.items.map(it=>({...it,ph}))));
+
+const KEY="checklist-ingreso-v1";
+const $=id=>document.getElementById(id);
+const ls={
+  get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
+  set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},
+  del:k=>{try{localStorage.removeItem(k)}catch(e){}}
+};
+
+// items: {id:{d:1|0, t:timestamp}} — cada tarea guarda su último cambio para combinar sin pisar
+let state={items:{},closed:{},pend:false};
+try{state=Object.assign(state,JSON.parse(ls.get(KEY)||"{}"))}catch(e){}
+if(state.done){for(const k in state.done)state.items[k]={d:1,t:state.done[k]||Date.now()};delete state.done}
+const save=()=>ls.set(KEY,JSON.stringify(state));
+const isDone=id=>!!(state.items[id]&&state.items[id].d);
+function setItem(id,d){state.items[id]={d:d?1:0,t:Date.now()};save();Sync.changed()}
+function merge(a,b){
+  const out=Object.assign({},a||{});
+  for(const k in (b||{})){const r=b[k];if(r&&(!out[k]||(+r.t||0)>(+out[k].t||0)))out[k]={d:r.d?1:0,t:+r.t||0}}
+  return out;
+}
+
+const today=new Date();today.setHours(0,0,0,0);
+const d=s=>{const[y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd)};
+const fmt=s=>d(s).toLocaleDateString("es-MX",{day:"numeric",month:"short"});
+
+function status(ph){
+  const items=ph.groups.flatMap(g=>g.items);
+  const left=items.filter(i=>!isDone(i.id)).length;
+  if(!left) return ["Completa","b-done"];
+  if(today>d(ph.end)) return ["Atrasada","b-late"];
+  if(today>=d(ph.start)) return ["En curso","b-now"];
+  return ["Próxima","b-next"];
+}
+
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const wrap=$("phases");wrap.innerHTML="";
+  DATA.forEach((ph,pi)=>{
+    const items=ph.groups.flatMap(g=>g.items);
+    const done=items.filter(i=>isDone(i.id)).length;
+    const [lbl,cls]=status(ph);
+    const closed = state.closed[ph.id]!==undefined ? state.closed[ph.id] : (cls==="b-done"||(cls==="b-next"&&pi>1));
+    const el=document.createElement("section");
+    el.className="phase"+(closed&&!q?" closed":"");
+    el.innerHTML=`<div class="ph-head"><div class="num">${pi+1}</div>
+      <div class="ph-title"><b>${ph.title}</b><span>${fmt(ph.start)} – ${fmt(ph.end)}</span></div>
+      <span class="badge ${cls}">${lbl}</span><span class="cnt">${done}/${items.length}</span><span class="caret">▾</span></div>
+      <div class="ph-body"></div>`;
+    el.querySelector(".ph-head").onclick=()=>{state.closed[ph.id]=!el.classList.contains("closed");save();el.classList.toggle("closed")};
+    const body=el.querySelector(".ph-body");
+    let shownPhase=0;
+    ph.groups.forEach(g=>{
+      const gd=g.items.filter(i=>isDone(i.id)).length;
+      const ge=document.createElement("div");ge.className="grp";
+      ge.innerHTML=`<h4>${g.name}<em>${gd}/${g.items.length}</em></h4>`;
+      let shown=0;
+      g.items.forEach(it=>{
+        const dn=isDone(it.id);
+        const match=!q||(it.t+" "+(it.n||"")+" "+g.name).toLowerCase().includes(q);
+        if(!match||(state.pend&&dn))return;
+        shown++;
+        const r=document.createElement("div");
+        r.className="it"+(dn?" done":"")+(it.p?" prio":"");
+        r.innerHTML=`<div class="box"></div><div class="t">${it.t}${it.n?`<small>${it.n}</small>`:""}</div>`;
+        r.onclick=()=>{setItem(it.id,!isDone(it.id));render()};
+        ge.appendChild(r);
+      });
+      if(shown){body.appendChild(ge);shownPhase+=shown}
+    });
+    if(shownPhase||(!q&&!state.pend)) wrap.appendChild(el);
+  });
+
+  const total=ALL.length,done=ALL.filter(i=>isDone(i.id)).length;
+  $("pbar").style.width=(done/total*100)+"%";
+  $("pdone").textContent=`${done} de ${total} completadas`;
+  const days=Math.ceil((d("2027-01-11")-today)/864e5);
+  $("pleft").textContent=`Faltan ${total-done}`+(days>0?` · ~${days} días para enero`:"");
+  $("fPend").classList.toggle("on",state.pend);
+
+  const pend=ALL.filter(i=>!isDone(i.id)).sort((a,b)=>(b.p||0)-(a.p||0)||DATA.indexOf(a.ph)-DATA.indexOf(b.ph)).slice(0,5);
+  $("next").classList.toggle("hidden",!pend.length||!!q);
+  $("nextList").innerHTML=pend.map(i=>`<li>${i.t}</li>`).join("");
+}
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+
+/* ---- Google Drive compartido ----
+   Mismo Client ID que plan-fuerza / Mustang EB (origen jjzamo.github.io).
+   Permiso drive.file: la app solo ve los archivos que ella misma crea o que el usuario elige abrir
+   con el selector de Google. No tiene acceso al resto del Drive. */
+const Sync=(function(){
+  const CLIENT_ID="1078513728160-silgbu5mefei97498gung1lbavg9pcvd.apps.googleusercontent.com";
+  const SCOPE="https://www.googleapis.com/auth/drive.file";
+  const API_KEY="";              // clave de API restringida a Google Picker API y a jjzamo.github.io
+  const APP_ID="1078513728160";  // número del proyecto de Google Cloud
+  const MODE="ci_mode";
+  const FILE="checklist-ingreso.json";
+  const API="https://www.googleapis.com/drive/v3/files", UP="https://www.googleapis.com/upload/drive/v3/files";
+  const TK="ci_tok",TE="ci_exp",WANT="ci_want",FID="ci_fid";
+  let token=ls.get(TK),exp=+ls.get(TE)||0,fid=ls.get(FID)||null;
+  let picker=false,gis=false,client=null,timer=0,busy=false,again=false,st="off";
+  const LABEL={off:"Drive sin conectar",on:"Sincronizado",pending:"Cambios por subir",saving:"Sincronizando…",expired:"Sesión vencida",error:"Error de sincronización"};
+  const valid=()=>!!token&&Date.now()<exp-60000;
+  const hhmm=()=>new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+
+  function show(s,msg){
+    st=s;$("sDot").dataset.s=s;$("sTxt").textContent=msg||LABEL[s];
+    const b=$("sBtn");
+    b.textContent=s==="off"?"Conectar Drive":s==="expired"?"Reconectar":"Sincronizar";
+  }
+  function load(){
+    const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
+    s.onload=()=>{gis=true};
+    s.onerror=()=>{if(st==="off")show("off","Google no disponible aquí; el avance queda en este dispositivo")};
+    document.head.appendChild(s);
+    const g=document.createElement("script");g.src="https://apis.google.com/js/api.js";g.async=true;
+    g.onload=()=>{try{gapi.load("picker",()=>{picker=true})}catch(e){}};
+    document.head.appendChild(g);
+  }
+  function connect(){
+    if(!gis||!window.google||!google.accounts){toast("Cargando Google; intenta en unos segundos");return}
+    if(!client)client=google.accounts.oauth2.initTokenClient({
+      client_id:CLIENT_ID,scope:SCOPE,callback:onToken,
+      error_callback:()=>show(ls.get(WANT)?"expired":"off","No se completó el inicio de sesión")
+    });
+    client.requestAccessToken({prompt:ls.get(WANT)?"":"consent"});
+  }
+  async function onToken(r){
+    if(!r||r.error){show(ls.get(WANT)?"expired":"off","Google no autorizó la conexión");return}
+    token=r.access_token;exp=Date.now()+(r.expires_in||3600)*1000;
+    ls.set(TK,token);ls.set(TE,String(exp));ls.set(WANT,"1");
+    toast("Drive conectado");await sync();
+  }
+  function expire(){token=null;ls.del(TK);show("expired","Sesión vencida: toca Reconectar")}
+
+  async function api(url,o){
+    o=o||{};o.headers=Object.assign({Authorization:"Bearer "+token},o.headers||{});
+    const r=await fetch(url,o);
+    if(r.status===401){expire();throw new Error("expired")}
+    if(!r.ok){const e=new Error("Drive "+r.status);e.status=r.status;throw e}
+    return r;
+  }
+  async function find(){
+    if(fid){
+      try{const r=await api(API+"/"+fid+"?fields=id,trashed");const m=await r.json();if(!m.trashed)return fid}
+      catch(e){if(e.message==="expired")throw e}
+      fid=null;ls.del(FID);
+    }
+    const q=encodeURIComponent(`name = '${FILE}' and trashed = false`);
+    const r=await api(API+"?q="+q+"&orderBy=createdTime&fields=files(id,ownedByMe)&includeItemsFromAllDrives=true&supportsAllDrives=true");
+    const fs=(await r.json()).files||[];
+    // si alguien te compartió su archivo, ese manda; así ambas cuentas terminan en el mismo
+    const f=fs.find(x=>!x.ownedByMe)||fs[0];
+    if(f){fid=f.id;ls.set(FID,fid)}
+    return fid;
+  }
+  async function download(){
+    const r=await api(API+"/"+fid+"?alt=media&supportsAllDrives=true");
+    try{const o=await r.json();return o&&o.app==="checklist-ingreso"?o.items||{}:{}}catch(e){return {}}
+  }
+  async function upload(){
+    const body=JSON.stringify({app:"checklist-ingreso",v:1,updated:Date.now(),items:state.items});
+    if(fid){await api(UP+"/"+fid+"?uploadType=media&supportsAllDrives=true",{method:"PATCH",headers:{"Content-Type":"application/json"},body});return}
+    const b="ci"+Math.random().toString(36).slice(2);
+    const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:FILE,mimeType:"application/json"})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+    const r=await api(UP+"?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:mp});
+    fid=(await r.json()).id;ls.set(FID,fid);
+  }
+  async function sync(){
+    if(!valid()){if(ls.get(WANT))expire();return}
+    if(busy){again=true;return}
+    busy=true;show("saving");
+    try{
+      await find();
+      if(!fid&&!ls.get(MODE)){busy=false;$("firstPanel").classList.remove("hidden");show("on","Conectado: elige cómo empezar");return}
+      $("firstPanel").classList.add("hidden");
+      const remote=fid?await download():{};
+      const merged=merge(state.items,remote);
+      const changedLocal=JSON.stringify(merged)!==JSON.stringify(state.items);
+      state.items=merged;save();
+      if(changedLocal)render();
+      if(!fid||JSON.stringify(merged)!==JSON.stringify(merge({},remote)))await upload();
+      show("on","Sincronizado a las "+hhmm());
+    }catch(e){if(e.message!=="expired")show("error","No se pudo sincronizar; se reintentará")}
+    busy=false;
+    if(again){again=false;sync()}
+  }
+  function changed(){
+    if(!ls.get(WANT))return;
+    if(!valid()){expire();return}
+    clearTimeout(timer);show("pending");timer=setTimeout(sync,1500);
+  }
+  async function share(email){
+    if(!valid()){toast("Conecta Drive primero");return}
+    if(!fid)await sync();
+    if(!fid){toast("No se encontró el archivo en Drive");return}
+    try{
+      await api(API+"/"+fid+"/permissions?sendNotificationEmail=true&supportsAllDrives=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"user",role:"writer",emailAddress:email})});
+      toast("Compartido con "+email);$("shMail").value="";$("sharePanel").classList.add("hidden");
+    }catch(e){if(e.message!=="expired")toast("No se pudo compartir ("+(e.status||"error")+")")}
+  }
+
+  function startNew(){ls.set(MODE,"new");$("firstPanel").classList.add("hidden");sync()}
+  function pick(){
+    if(!valid()){connect();return}
+    if(!picker||!window.google||!google.picker){toast("Cargando el selector de Google; intenta en unos segundos");return}
+    if(!API_KEY){toast("Falta configurar la clave del selector de Google");return}
+    const view=new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes("application/json").setOwnedByMe(false).setMode(google.picker.DocsViewMode.LIST);
+    new google.picker.PickerBuilder().addView(view).setOAuthToken(token).setDeveloperKey(API_KEY).setAppId(APP_ID)
+      .setTitle("Elige checklist-ingreso.json").setLocale("es").setCallback(async d=>{
+        if(d.action!==google.picker.Action.PICKED)return;
+        const doc=d.docs&&d.docs[0];if(!doc)return;
+        if(doc.name&&doc.name!==FILE){toast("Elige el archivo "+FILE);return}
+        fid=doc.id;ls.set(FID,fid);ls.set(MODE,"shared");$("firstPanel").classList.add("hidden");
+        toast("Checklist compartido abierto");sync();
+      }).build().setVisible(true);
+  }
+  $("pickBtn").onclick=pick;
+  $("newBtn").onclick=startNew;
+  $("sBtn").onclick=()=>valid()?sync():connect();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&valid())sync()});
+  setInterval(()=>{if(document.visibilityState==="visible"&&valid()&&!busy)sync()},20000);
+  load();
+  if(valid())sync();else if(ls.get(WANT))expire();else show("off");
+  return {changed,share,sync,valid};
+})();
+
+$("q").oninput=render;
+$("fPend").onclick=()=>{state.pend=!state.pend;save();render()};
+$("openAll").onclick=()=>{const anyClosed=!!document.querySelector(".phase.closed");DATA.forEach(ph=>state.closed[ph.id]=!anyClosed);save();render();$("openAll").textContent=anyClosed?"Cerrar todo":"Abrir todo"};
+let resetArmed=0;
+$("reset").onclick=()=>{
+  if(Date.now()-resetArmed>3000){resetArmed=Date.now();$("reset").textContent="¿Seguro? Toca otra vez";setTimeout(()=>$("reset").textContent="Reiniciar",3000);return}
+  const t=Date.now();for(const k in state.items)if(state.items[k].d)state.items[k]={d:0,t};
+  save();Sync.changed();render();$("reset").textContent="Reiniciar";resetArmed=0;toast("Checklist reiniciado");
+};
+$("shareBtn").onclick=()=>{
+  if(!Sync.valid()){toast("Conecta Drive primero");return}
+  $("sharePanel").classList.toggle("hidden");if(!$("sharePanel").classList.contains("hidden"))$("shMail").focus();
+};
+$("shGo").onclick=()=>{const m=$("shMail").value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){toast("Correo no válido");return}Sync.share(m)};
+$("exp").onclick=async()=>{
+  const json=JSON.stringify({items:state.items});
+  try{const blob=new Blob([json],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="checklist-ingreso.json";a.click()}catch(e){}
+  try{await navigator.clipboard.writeText(json);toast("Progreso exportado y copiado")}catch(e){toast("Progreso exportado")}
+};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);let inc=o.items||{};if(o.done){inc={};for(const k in o.done)inc[k]={d:1,t:o.done[k]}}state.items=merge(state.items,inc);save();Sync.changed();render();toast("Progreso importado")}catch(err){toast("Archivo no válido")}});e.target.value=""};
+
+render();
+</script>
+</body>
+</html>
