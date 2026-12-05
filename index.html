@@ -2,127 +2,274 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
-<meta name="theme-color" content="#0f1115">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17130f">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Checklist de ingreso</title>
+<meta name="apple-mobile-web-app-title" content="Ingreso">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Ingreso a Nursery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&display=swap" rel="stylesheet">
 <style>
+/* Ver DESIGN.md. Tokens en OKLCH; elevación por luminosidad, sin sombras. */
 :root{
-  --bg:#0f1115;--card:#171a21;--card2:#1e222b;--line:#2a2f3a;--txt:#e7e9ee;--mut:#8b93a3;
-  --acc:#6ea8fe;--ok:#4cc38a;--warn:#f2b84b;--bad:#ef6b6b;
+  color-scheme:dark;
+  --bg:oklch(0.17 0.012 60);
+  --surface:oklch(0.215 0.013 60);
+  --surface-2:oklch(0.255 0.014 60);
+  --border:oklch(0.32 0.014 60);
+  --fg:oklch(0.94 0.012 80);
+  --muted:oklch(0.72 0.016 70);
+  --faint:oklch(0.56 0.014 70);
+  --accent:oklch(0.80 0.135 68);
+  --accent-fg:oklch(0.22 0.035 60);
+  --accent-soft:oklch(0.80 0.135 68 / .14);
+  --success:oklch(0.77 0.085 160);
+  --success-soft:oklch(0.77 0.085 160 / .14);
+  --warning:oklch(0.83 0.12 90);
+  --error:oklch(0.71 0.14 28);
+  --error-soft:oklch(0.71 0.14 28 / .14);
+  --f-display:"Fraunces",Georgia,serif;
+  --f-body:"Figtree",-apple-system,sans-serif;
+  /* escala 1.25, base 16 */
+  --t-xs:12.8px;--t-sm:14px;--t-md:16px;--t-lg:20px;--t-xl:25px;--t-2xl:31.25px;--t-3xl:48.8px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --r:10px;--r-pill:999px;
+  --ease:cubic-bezier(.2,.8,.2,1);--d-fast:140ms;--d:220ms;
+  --top:env(safe-area-inset-top);--bottom:env(safe-area-inset-bottom);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
-h1{font-size:18px;margin:0 0 2px}
-.sub{color:var(--mut);font-size:13px}
-.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));width:0;transition:width .3s}
-.stats{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
-.tools{display:flex;gap:8px;margin-top:10px}
-.tools input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font-size:14px}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap;cursor:pointer}
-.chip.on{background:var(--acc);color:#0b1020;border-color:var(--acc);font-weight:600}
-main{padding:12px 12px 90px;max-width:760px;margin:0 auto}
-.next{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-.next h3{margin:0 0 6px;font-size:14px;color:var(--warn)}
-.next ol{margin:0;padding-left:20px}
-.next li{margin:3px 0;font-size:14px}
-.phase{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
-.ph-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
-.num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--card2);border:1px solid var(--line)}
-.ph-title{flex:1;min-width:0}
-.ph-title b{display:block;font-size:15px}
-.ph-title span{font-size:12px;color:var(--mut)}
-.badge{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
-.b-now{background:rgba(242,184,75,.15);color:var(--warn)}
-.b-late{background:rgba(239,107,107,.15);color:var(--bad)}
-.b-done{background:rgba(76,195,138,.15);color:var(--ok)}
-.b-next{background:var(--card2);color:var(--mut)}
-.cnt{font-size:12px;color:var(--mut);white-space:nowrap}
-.caret{color:var(--mut);transition:transform .2s}
-.phase.closed .caret{transform:rotate(-90deg)}
-.phase.closed .ph-body{display:none}
-.ph-body{border-top:1px solid var(--line);padding:4px 0 8px}
-.grp{padding:8px 14px 0}
-.grp h4{margin:6px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);display:flex;justify-content:space-between}
-.grp h4 em{font-style:normal;color:var(--mut);font-weight:400}
-.it{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(42,47,58,.6);cursor:pointer}
-.it:last-child{border-bottom:0}
-.box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);margin-top:1px;display:grid;place-items:center;transition:.15s}
-.it.done .box{background:var(--ok);border-color:var(--ok)}
-.it.done .box::after{content:"";width:6px;height:11px;border:solid #0b1020;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.it .t{flex:1}
-.it .t small{display:block;color:var(--mut);font-size:12.5px;margin-top:1px}
-.it.done .t{color:var(--mut);text-decoration:line-through}
-.it.prio .t::before{content:"Prioridad";font-size:10px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:1px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-md)/1.5 var(--f-body);-webkit-text-size-adjust:100%}
+body{overflow-x:clip;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent);border-radius:var(--r)}
 .hidden{display:none!important}
-.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mut);font-size:13px;margin-bottom:12px}
-footer{position:fixed;bottom:0;left:0;right:0;background:rgba(15,17,21,.96);border-top:1px solid var(--line);padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;justify-content:center}
-footer button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
-.toast.show{opacity:1}
-.sync{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}
-.sync span{flex:1}
-.sync i{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}
-.sync i[data-s=on]{background:var(--ok)}
-.sync i[data-s=saving],.sync i[data-s=pending]{background:var(--acc)}
-.sync i[data-s=expired]{background:var(--warn)}
-.sync i[data-s=error]{background:var(--bad)}
-.share p{margin:4px 0 8px;line-height:1.4}
-.share{padding-bottom:12px}
-.tools input[type=email]{font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+
+/* ---------- Barra superior + riel de fases (movimiento firma) ---------- */
+.appbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(var(--top) + var(--s3)) var(--s4) var(--s3);border-bottom:1px solid var(--border)}
+.appbar-row{display:flex;align-items:center;gap:var(--s3)}
+.appbar h1{flex:1;margin:0;font:600 var(--t-lg)/1.2 var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 24;letter-spacing:-.01em}
+.sync{display:inline-flex;align-items:center;gap:var(--s2);min-height:36px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font-size:var(--t-xs);font-weight:600}
+.sync:active{background:var(--surface-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.dot[data-s=on]{background:var(--success)}
+.dot[data-s=saving],.dot[data-s=pending]{background:var(--accent)}
+.dot[data-s=expired]{background:var(--warning)}
+.dot[data-s=error]{background:var(--error)}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);margin-top:var(--s3)}
+.seg{position:relative;height:28px;border-radius:6px;background:var(--surface);overflow:hidden;text-align:left;padding:0 var(--s2);display:flex;align-items:center}
+.seg i{position:absolute;inset:0 auto 0 0;background:var(--success-soft);transform-origin:left;transition:width var(--d) var(--ease)}
+.seg{justify-content:space-between}
+.seg b{position:relative;font-size:12.5px;font-weight:700;color:var(--muted)}
+.seg em{position:relative;font-style:normal;font-size:10.5px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+@media (max-width:360px){.seg em{display:none}}
+.seg[data-now] {box-shadow:inset 0 0 0 1.5px var(--accent)}
+.seg[data-now] b{color:var(--fg)}
+.seg[data-done] b{color:var(--success)}
+.seg[data-late] {box-shadow:inset 0 0 0 1.5px var(--error)}
+
+/* ---------- Estructura de vistas ---------- */
+main{padding:var(--s5) var(--s4) calc(84px + var(--bottom) + var(--s5));max-width:640px;margin:0 auto}
+.view{animation:in var(--d) var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{margin:0 0 var(--s3);font:600 var(--t-xl)/1.15 var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 36;letter-spacing:-.01em}
+h3{margin:var(--s6) 0 var(--s2);font-size:var(--t-sm);font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
+h3 span{font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+.lede{margin:0 0 var(--s5);color:var(--muted);font-size:var(--t-sm)}
+.card{background:var(--surface);border-radius:var(--r);padding:var(--s4)}
+.meta{color:var(--faint);font-size:var(--t-xs)}
+
+/* ---------- Hoy ---------- */
+.count{display:flex;align-items:flex-end;gap:var(--s3);margin-bottom:var(--s2)}
+.count .n{font:600 var(--t-3xl)/.9 var(--f-display);font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.count .l{padding-bottom:6px;color:var(--muted);font-size:var(--t-sm);line-height:1.3}
+.meter{height:6px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden;margin:var(--s3) 0 var(--s2)}
+.meter i{display:block;height:100%;background:var(--success);border-radius:inherit;transition:width var(--d) var(--ease)}
+.meter-row{display:flex;justify-content:space-between;font-size:var(--t-xs);color:var(--muted);font-variant-numeric:tabular-nums}
+.phase-now{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;margin-top:var(--s2)}
+.phase-now:active{background:var(--surface-2)}
+.phase-now .tx{flex:1}
+.phase-now b{display:block;font-weight:600}
+.chev{flex:none;color:var(--faint)}
+
+/* ---------- Tareas ---------- */
+.list{background:var(--surface);border-radius:var(--r);overflow:hidden}
+.it{display:flex;gap:var(--s3);align-items:flex-start;width:100%;text-align:left;padding:var(--s3) var(--s4);min-height:52px;border-top:1px solid var(--border);transition:background var(--d-fast) var(--ease)}
+.list .it:first-child{border-top:0}
+.it:active{background:var(--surface-2)}
+.box{flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;border:2px solid var(--faint);display:grid;place-items:center;transition:background var(--d-fast) var(--ease),border-color var(--d-fast) var(--ease)}
+.box svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:opacity var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
+.it[aria-checked=true] .box{background:var(--success);border-color:var(--success)}
+.it[aria-checked=true] .box svg{opacity:1;transform:none}
+.it .tx{flex:1}
+.it .tt{display:block;line-height:1.4}
+.it small{display:block;margin-top:2px;color:var(--muted);font-size:var(--t-sm);line-height:1.4}
+.it .ctx{display:block;margin-top:2px;color:var(--faint);font-size:var(--t-xs)}
+.it[aria-checked=true] .tt{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--faint)}
+.tag{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;line-height:18px;vertical-align:1px}
+.empty{padding:var(--s6) var(--s4);text-align:center;color:var(--muted);font-size:var(--t-sm)}
+.empty b{display:block;color:var(--fg);font:600 var(--t-lg)/1.3 var(--f-display);margin-bottom:var(--s1)}
+
+/* ---------- Plan ---------- */
+.chips{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--s4)) var(--s4);padding:0 var(--s4)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font-size:var(--t-sm);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background var(--d-fast) var(--ease),color var(--d-fast) var(--ease)}
+.chip[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.ph-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
+.badge{flex:none;margin-top:6px;padding:2px 10px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700}
+.b-now{background:var(--accent-soft);color:var(--accent)}
+.b-late{background:var(--error-soft);color:var(--error)}
+.b-done{background:var(--success-soft);color:var(--success)}
+.b-next{background:var(--surface);color:var(--muted)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;min-height:48px;margin-top:var(--s3);color:var(--muted);font-size:var(--t-sm)}
+.sw{flex:none;width:44px;height:26px;border-radius:var(--r-pill);background:var(--surface-2);position:relative;transition:background var(--d-fast) var(--ease)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform var(--d) var(--ease),background var(--d) var(--ease)}
+.toggle[aria-checked=true] .sw{background:var(--success)}
+.toggle[aria-checked=true] .sw::after{transform:translateX(18px);background:var(--accent-fg)}
+
+/* ---------- Buscar ---------- */
+.field{display:block;margin-bottom:var(--s4)}
+.field span{display:block;margin-bottom:var(--s2);font-size:var(--t-sm);font-weight:600;color:var(--muted)}
+.input{width:100%;min-height:48px;padding:0 var(--s4);border-radius:var(--r);border:1px solid var(--border);background:var(--surface);font-size:16px}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* ---------- Ajustes ---------- */
+.set{background:var(--surface);border-radius:var(--r);padding:var(--s4)}
+.set+.set{margin-top:var(--s3)}
+.set p{margin:0 0 var(--s3);color:var(--muted);font-size:var(--t-sm)}
+.status{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);border-radius:var(--r);font-weight:700;font-size:var(--t-md);transition:background var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn-1{background:var(--accent);color:var(--accent-fg)}
+.btn-1:active{background:oklch(0.74 0.135 68)}
+.btn-2{background:var(--surface-2);color:var(--fg)}
+.btn-2:active{background:var(--border)}
+.btn-3{color:var(--muted);padding:0 var(--s2);font-weight:600}
+.btn-danger{background:var(--error-soft);color:var(--error)}
+.btn-w{width:100%}
+.row{display:flex;gap:var(--s2);flex-wrap:wrap}
+.row .btn{flex:1 1 140px}
+.stack>*+*{margin-top:var(--s2)}
+
+/* ---------- Barra de pestañas ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:oklch(0.195 0.013 60 / .96);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + var(--bottom))}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:var(--r);color:var(--faint);font-size:11px;font-weight:600;transition:color var(--d-fast) var(--ease)}
+.tab svg{width:24px;height:24px}
+.tab[aria-current=page]{color:var(--accent)}
+.tab:active{background:var(--surface)}
+
+/* ---------- Hoja inferior y avisos ---------- */
+.scrim{position:fixed;inset:0;z-index:30;background:oklch(0.1 0.01 60 / .6);opacity:0;transition:opacity var(--d) var(--ease)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--surface-2);border-radius:16px 16px 0 0;padding:var(--s2) var(--s4) calc(var(--s5) + var(--bottom));transform:translateY(100%);transition:transform var(--d) var(--ease);max-width:640px;margin:0 auto}
+.sheet.open{transform:none}.scrim.open{opacity:1}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--border);margin:0 auto var(--s4)}
+.sheet h2{font-size:var(--t-lg)}
+.sheet p{margin:0 0 var(--s4);color:var(--muted);font-size:var(--t-sm)}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--bottom));z-index:40;transform:translate(-50%,8px);max-width:calc(100% - 32px);padding:var(--s3) var(--s4);border-radius:var(--r);background:var(--fg);color:var(--bg);font-size:var(--t-sm);font-weight:600;opacity:0;pointer-events:none;transition:opacity var(--d) var(--ease),transform var(--d) var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<header>
-  <h1>Checklist de ingreso a Nursery</h1>
-  <div class="sub">Ingreso en enero de 2027 · ordenado por fecha</div>
-  <div class="bar"><i id="pbar"></i></div>
-  <div class="stats"><span id="pdone"></span><span id="pleft"></span></div>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Buscar..." autocomplete="off">
-    <button class="chip" id="fPend">Solo pendientes</button>
+
+<header class="appbar">
+  <div class="appbar-row">
+    <h1>Ingreso a Nursery</h1>
+    <button class="sync" id="syncChip" aria-label="Estado de Google Drive"><span class="dot" id="chipDot" data-s="off"></span><span id="chipTxt">Sin Drive</span></button>
   </div>
-  <div class="sync">
-    <i id="sDot" data-s="off"></i><span id="sTxt">Drive sin conectar</span>
-    <button class="chip" id="sBtn">Conectar Drive</button>
-  </div>
+  <nav class="rail" id="rail" aria-label="Fases"></nav>
 </header>
 
 <main>
-  <div class="next" id="next"><h3>Lo siguiente</h3><ol id="nextList"></ol></div>
-  <div id="phases"></div>
-  <div class="phase share hidden" id="firstPanel">
-    <div class="grp">
-      <h4>Primera conexión</h4>
-      <p class="sub">Si alguien ya te compartió su checklist, ábrelo para trabajar sobre el mismo archivo. Si eres quien lo empieza, crea uno nuevo en tu Drive.</p>
-      <div class="tools"><button class="chip on" id="pickBtn">Abrir el que me compartieron</button><button class="chip" id="newBtn">Crear uno nuevo</button></div>
+  <section class="view" id="v-hoy" aria-labelledby="h-hoy">
+    <h2 id="h-hoy" class="sr">Hoy</h2>
+    <div class="count"><span class="n" id="days">0</span><span class="l" id="daysL">días para el ingreso</span></div>
+    <div class="meter" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="meter-row"><span id="pdone"></span><span id="pleft"></span></div>
+    <h3>Lo siguiente <span id="nextCnt"></span></h3>
+    <div class="list" id="nextList"></div>
+    <h3>Fase actual</h3>
+    <button class="card phase-now" id="phaseNow"></button>
+  </section>
+
+  <section class="view hidden" id="v-plan" aria-labelledby="h-plan">
+    <div class="chips" id="chips" role="tablist" aria-label="Elegir fase"></div>
+    <div class="ph-head"><h2 id="h-plan"></h2><span class="badge" id="phBadge"></span></div>
+    <p class="lede" id="phDates"></p>
+    <button class="toggle" id="hideDone" role="switch" aria-checked="false"><span>Ocultar las completadas</span><span class="sw" aria-hidden="true"></span></button>
+    <div id="groups"></div>
+  </section>
+
+  <section class="view hidden" id="v-buscar" aria-labelledby="h-buscar">
+    <h2 id="h-buscar">Buscar</h2>
+    <label class="field"><span>Tarea, pregunta o artículo</span><input class="input" id="q" type="search" autocomplete="off" enterkeyhint="search"></label>
+    <div id="results"></div>
+  </section>
+
+  <section class="view hidden" id="v-ajustes" aria-labelledby="h-ajustes">
+    <h2 id="h-ajustes">Ajustes</h2>
+
+    <div class="set">
+      <div class="status"><span class="dot" id="setDot" data-s="off"></span><span id="setTxt">Drive sin conectar</span></div>
+      <p id="setHelp">Conecta Google Drive para que el avance se comparta entre teléfonos. La app solo puede ver su propio archivo.</p>
+      <div class="stack">
+        <button class="btn btn-1 btn-w" id="sBtn">Conectar Drive</button>
+        <button class="btn btn-3 btn-w hidden" id="outBtn">Desconectar este teléfono</button>
+      </div>
     </div>
-  </div>
-  <div class="phase share hidden" id="sharePanel">
-    <div class="grp">
-      <h4>Compartir con otra cuenta</h4>
-      <p class="sub">Escribe el correo de Google de la otra persona. Recibirá acceso de edición al archivo del checklist en tu Drive; después solo tiene que abrir esta app y conectar su Drive.</p>
-      <div class="tools"><input id="shMail" type="email" placeholder="correo@gmail.com" autocomplete="email"><button class="chip on" id="shGo">Compartir</button></div>
+
+    <div class="set hidden" id="shareSet">
+      <label class="field"><span>Compartir con otra cuenta de Google</span><input class="input" id="shMail" type="email" autocomplete="email" inputmode="email" placeholder="correo@gmail.com"></label>
+      <p>Recibirá acceso de edición al archivo del checklist. Después abre esta app y elige "Abrir el que me compartieron".</p>
+      <button class="btn btn-2 btn-w" id="shGo">Compartir</button>
     </div>
-  </div>
-  <div class="note">Las fechas de cada fase son sugeridas, no plazos oficiales de la escuela. Las cifras son tarifas publicadas, sin descuentos ni prorrateos. Con Drive conectado, el avance se sincroniza entre las cuentas que comparten el archivo; sin conexión se guarda en este dispositivo.</div>
+
+    <div class="set">
+      <label class="field"><span>Fecha de ingreso</span><input class="input" id="startIn" type="date"></label>
+      <p>Mueve las fases de la última semana y la cuenta regresiva. Se sincroniza con Drive.</p>
+    </div>
+
+    <div class="set">
+      <p>Respaldo manual del avance, por si quieres guardarlo fuera de Drive.</p>
+      <div class="row"><button class="btn btn-2" id="exp">Exportar</button><button class="btn btn-2" id="imp">Importar</button></div>
+      <input type="file" id="file" accept="application/json" class="hidden">
+    </div>
+
+    <div class="set">
+      <p>Desmarca todas las tareas. Si Drive está conectado, también se desmarcan en el otro teléfono.</p>
+      <button class="btn btn-danger btn-w" id="reset">Reiniciar checklist</button>
+    </div>
+
+    <p class="meta" style="margin-top:var(--s5)">Las fechas de cada fase son sugeridas, no plazos oficiales de la escuela. Las cifras son tarifas publicadas, sin descuentos ni prorrateos.</p>
+  </section>
 </main>
 
-<footer>
-  <button id="shareBtn">Compartir</button>
-  <button id="exp">Exportar</button>
-  <button id="imp">Importar</button>
-  <button id="openAll">Abrir todo</button>
-  <button id="reset">Reiniciar</button>
-  <input type="file" id="file" accept="application/json" class="hidden">
-</footer>
-<div class="toast" id="toast"></div>
+<nav class="tabs" aria-label="Secciones">
+  <button class="tab" data-v="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>Hoy</button>
+  <button class="tab" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4M8 13.5h3M8 16.5h6"/></svg>Plan</button>
+  <button class="tab" data-v="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Buscar</button>
+  <button class="tab" data-v="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</button>
+</nav>
+
+<div class="scrim hidden" id="scrim"></div>
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="grab" aria-hidden="true"></div>
+  <h2 id="shT"></h2>
+  <p id="shP"></p>
+  <div class="stack" id="shA"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// p = prioridad; n = nota
+{
 const DATA = [
  {id:"f1", title:"Resolver dudas y trámites", start:"2026-12-02", end:"2026-12-11", groups:[
   {name:"Prioridades antes de vacaciones", items:[
@@ -320,137 +467,200 @@ const DATA = [
   ]},
  ]},
 ];
-
-// asignar ids estables
+const SHORT={f1:"Dudas",f2:"Compras",f3:"En casa",f4:"Semana",f5:"Víspera"};
 DATA.forEach(ph=>ph.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>it.id=`${ph.id}-${gi}-${ii}`)));
-const ALL = DATA.flatMap(ph=>ph.groups.flatMap(g=>g.items.map(it=>({...it,ph}))));
+const ALL=DATA.flatMap(ph=>ph.groups.flatMap(g=>g.items.map(it=>Object.assign(it,{ph,g}))));
+const CHECK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--bg)"><path d="M3 7.3l2.6 2.6L11 4.4"/></svg>';
+const CHEV='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
-const KEY="checklist-ingreso-v1";
 const $=id=>document.getElementById(id);
-const ls={
-  get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
-  set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},
-  del:k=>{try{localStorage.removeItem(k)}catch(e){}}
-};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 
-// items: {id:{d:1|0, t:timestamp}} — cada tarea guarda su último cambio para combinar sin pisar
-let state={items:{},closed:{},pend:false};
+/* ---------- Estado: cada tarea guarda {d, t}; "_start" guarda la fecha de ingreso ---------- */
+const KEY="checklist-ingreso-v1";
+let state={items:{},pend:false,view:"hoy",phase:null};
 try{state=Object.assign(state,JSON.parse(ls.get(KEY)||"{}"))}catch(e){}
 if(state.done){for(const k in state.done)state.items[k]={d:1,t:state.done[k]||Date.now()};delete state.done}
+delete state.closed;
 const save=()=>ls.set(KEY,JSON.stringify(state));
 const isDone=id=>!!(state.items[id]&&state.items[id].d);
-function setItem(id,d){state.items[id]={d:d?1:0,t:Date.now()};save();Sync.changed()}
 function merge(a,b){
   const out=Object.assign({},a||{});
-  for(const k in (b||{})){const r=b[k];if(r&&(!out[k]||(+r.t||0)>(+out[k].t||0)))out[k]={d:r.d?1:0,t:+r.t||0}}
+  for(const k in (b||{})){const r=b[k];if(r&&(!out[k]||(+r.t||0)>(+out[k].t||0))){out[k]={d:r.d?1:0,t:+r.t||0};if(r.v)out[k].v=String(r.v)}}
   return out;
 }
 
+/* ---------- Fechas ---------- */
 const today=new Date();today.setHours(0,0,0,0);
-const d=s=>{const[y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd)};
-const fmt=s=>d(s).toLocaleDateString("es-MX",{day:"numeric",month:"short"});
-
-function status(ph){
-  const items=ph.groups.flatMap(g=>g.items);
-  const left=items.filter(i=>!isDone(i.id)).length;
-  if(!left) return ["Completa","b-done"];
-  if(today>d(ph.end)) return ["Atrasada","b-late"];
-  if(today>=d(ph.start)) return ["En curso","b-now"];
-  return ["Próxima","b-next"];
+const D=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>D(s).toLocaleDateString("es-MX",{day:"numeric",month:"short"}).replace(".","");
+const startDate=()=>(state.items._start&&state.items._start.v)||"2027-01-11";
+function layoutPhases(){
+  const st=startDate(),[f1,f2,f3,f4,f5]=DATA;
+  f5.start=add(st,-1);f5.end=add(st,-1);
+  f4.start=add(st,-7);f4.end=add(st,-2);
+  f3.end=add(f4.start,-1); if(D(f3.end)<D(f3.start))f3.start=f3.end;
 }
+function status(ph){
+  const left=ph.groups.flatMap(g=>g.items).filter(i=>!isDone(i.id)).length;
+  if(!left)return["Completa","b-done"];
+  if(today>D(ph.end))return["Atrasada","b-late"];
+  if(today>=D(ph.start))return["En curso","b-now"];
+  return["Próxima","b-next"];
+}
+const currentPhase=()=>DATA.find(ph=>status(ph)[1]==="b-late")||DATA.find(ph=>status(ph)[1]==="b-now")||DATA.find(ph=>status(ph)[1]==="b-next")||DATA[DATA.length-1];
 
-function render(){
-  const q=$("q").value.trim().toLowerCase();
-  const wrap=$("phases");wrap.innerHTML="";
-  DATA.forEach((ph,pi)=>{
-    const items=ph.groups.flatMap(g=>g.items);
-    const done=items.filter(i=>isDone(i.id)).length;
-    const [lbl,cls]=status(ph);
-    const closed = state.closed[ph.id]!==undefined ? state.closed[ph.id] : (cls==="b-done"||(cls==="b-next"&&pi>1));
-    const el=document.createElement("section");
-    el.className="phase"+(closed&&!q?" closed":"");
-    el.innerHTML=`<div class="ph-head"><div class="num">${pi+1}</div>
-      <div class="ph-title"><b>${ph.title}</b><span>${fmt(ph.start)} – ${fmt(ph.end)}</span></div>
-      <span class="badge ${cls}">${lbl}</span><span class="cnt">${done}/${items.length}</span><span class="caret">▾</span></div>
-      <div class="ph-body"></div>`;
-    el.querySelector(".ph-head").onclick=()=>{state.closed[ph.id]=!el.classList.contains("closed");save();el.classList.toggle("closed")};
-    const body=el.querySelector(".ph-body");
-    let shownPhase=0;
-    ph.groups.forEach(g=>{
-      const gd=g.items.filter(i=>isDone(i.id)).length;
-      const ge=document.createElement("div");ge.className="grp";
-      ge.innerHTML=`<h4>${g.name}<em>${gd}/${g.items.length}</em></h4>`;
-      let shown=0;
-      g.items.forEach(it=>{
-        const dn=isDone(it.id);
-        const match=!q||(it.t+" "+(it.n||"")+" "+g.name).toLowerCase().includes(q);
-        if(!match||(state.pend&&dn))return;
-        shown++;
-        const r=document.createElement("div");
-        r.className="it"+(dn?" done":"")+(it.p?" prio":"");
-        r.innerHTML=`<div class="box"></div><div class="t">${it.t}${it.n?`<small>${it.n}</small>`:""}</div>`;
-        r.onclick=()=>{setItem(it.id,!isDone(it.id));render()};
-        ge.appendChild(r);
-      });
-      if(shown){body.appendChild(ge);shownPhase+=shown}
-    });
-    if(shownPhase||(!q&&!state.pend)) wrap.appendChild(el);
-  });
+/* ---------- Componentes ---------- */
+function itemHTML(it,ctx){
+  const d=isDone(it.id);
+  return `<button class="it" role="checkbox" aria-checked="${d}" data-id="${it.id}"><span class="box" aria-hidden="true">${CHECK}</span><span class="tx"><span class="tt">${it.p?'<span class="tag">Prioridad</span>':""}${esc(it.t)}</span>${it.n?`<small>${esc(it.n)}</small>`:""}${ctx?`<span class="ctx">${esc(ctx)}</span>`:""}</span></button>`;
+}
+function setItem(id,d){state.items[id]={d:d?1:0,t:Date.now()};save();Sync.changed()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".it");if(!b)return;
+  const id=b.dataset.id,d=!isDone(id);setItem(id,d);
+  b.setAttribute("aria-checked",d);
+  clearTimeout(window.__rt);window.__rt=setTimeout(render,d&&state.view==="hoy"?420:160);
+});
 
+/* ---------- Vistas ---------- */
+function renderRail(){
+  $("rail").innerHTML=DATA.map((ph,i)=>{
+    const its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length,[,c]=status(ph);
+    return `<button class="seg" data-ph="${ph.id}" ${c==="b-now"?"data-now":""} ${c==="b-done"?"data-done":""} ${c==="b-late"?"data-late":""} aria-label="Fase ${i+1}, ${esc(ph.title)}: ${dn} de ${its.length}"><i style="width:${dn/its.length*100}%"></i><b>${i+1}</b><em>${dn}/${its.length}</em></button>`;
+  }).join("");
+}
+function renderHoy(){
   const total=ALL.length,done=ALL.filter(i=>isDone(i.id)).length;
+  const days=Math.round((D(startDate())-today)/864e5);
+  $("days").textContent=Math.max(days,0);
+  $("daysL").innerHTML=days>0?`${days===1?"día":"días"} para el ingreso<br><span class="meta">${fmt(startDate())}</span>`:"Hoy empieza";
   $("pbar").style.width=(done/total*100)+"%";
   $("pdone").textContent=`${done} de ${total} completadas`;
-  const days=Math.ceil((d("2027-01-11")-today)/864e5);
-  $("pleft").textContent=`Faltan ${total-done}`+(days>0?` · ~${days} días para enero`:"");
-  $("fPend").classList.toggle("on",state.pend);
-
+  $("pleft").textContent=`faltan ${total-done}`;
   const pend=ALL.filter(i=>!isDone(i.id)).sort((a,b)=>(b.p||0)-(a.p||0)||DATA.indexOf(a.ph)-DATA.indexOf(b.ph)).slice(0,5);
-  $("next").classList.toggle("hidden",!pend.length||!!q);
-  $("nextList").innerHTML=pend.map(i=>`<li>${i.t}</li>`).join("");
+  $("nextCnt").textContent=pend.length?`${pend.length} de ${total-done}`:"";
+  $("nextList").innerHTML=pend.length?pend.map(i=>itemHTML(i,`${SHORT[i.ph.id]} · ${i.g.name}`)).join(""):`<div class="empty"><b>Todo listo</b>No quedan pendientes.</div>`;
+  const ph=currentPhase(),its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length,[lbl]=status(ph);
+  $("phaseNow").dataset.ph=ph.id;
+  $("phaseNow").innerHTML=`<span class="tx"><b>${DATA.indexOf(ph)+1}. ${esc(ph.title)}</b><span class="meta">${lbl} · ${fmt(ph.start)} – ${fmt(ph.end)} · ${dn}/${its.length}</span></span>${CHEV}`;
+}
+function renderPlan(){
+  const ph=DATA.find(p=>p.id===state.phase)||currentPhase();state.phase=ph.id;
+  $("chips").innerHTML=DATA.map((p,i)=>`<button class="chip" role="tab" aria-selected="${p===ph}" data-ph="${p.id}">${i+1} · ${SHORT[p.id]}</button>`).join("");
+  const [lbl,cls]=status(ph),its=ph.groups.flatMap(g=>g.items),dn=its.filter(x=>isDone(x.id)).length;
+  $("h-plan").textContent=ph.title;
+  $("phBadge").textContent=lbl;$("phBadge").className="badge "+cls;
+  $("phDates").textContent=`${fmt(ph.start)} – ${fmt(ph.end)} · ${dn} de ${its.length} completadas`;
+  $("hideDone").setAttribute("aria-checked",state.pend);
+  let html="";
+  ph.groups.forEach(g=>{
+    const gd=g.items.filter(i=>isDone(i.id)).length,show=g.items.filter(i=>!(state.pend&&isDone(i.id)));
+    if(!show.length)return;
+    html+=`<h3>${esc(g.name)} <span>${gd}/${g.items.length}</span></h3><div class="list">${show.map(i=>itemHTML(i)).join("")}</div>`;
+  });
+  $("groups").innerHTML=html||`<div class="list"><div class="empty"><b>Fase completa</b>Desactiva el filtro para ver lo hecho.</div></div>`;
+  const sel=$("chips").querySelector("[aria-selected=true]");if(sel)sel.scrollIntoView({block:"nearest",inline:"center"});
+}
+function renderBuscar(){
+  const q=$("q").value.trim().toLowerCase();
+  if(!q){$("results").innerHTML=`<div class="list"><div class="empty">Escribe para buscar entre las ${ALL.length} tareas.</div></div>`;return}
+  const r=ALL.filter(i=>(i.t+" "+(i.n||"")+" "+i.g.name).toLowerCase().includes(q));
+  $("results").innerHTML=r.length?`<h3>Resultados <span>${r.length}</span></h3><div class="list">${r.map(i=>itemHTML(i,`${SHORT[i.ph.id]} · ${i.g.name}`)).join("")}</div>`:`<div class="list"><div class="empty"><b>Sin resultados</b>Prueba con otra palabra.</div></div>`;
+}
+function render(){
+  layoutPhases();renderRail();
+  if(state.view==="hoy")renderHoy();
+  if(state.view==="plan")renderPlan();
+  if(state.view==="buscar")renderBuscar();
+  $("startIn").value=startDate();
+}
+function go(v,ph){
+  if(ph)state.phase=ph;
+  state.view=v;save();
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("hidden",s.id!=="v-"+v));
+  document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));
+  render();scrollTo({top:0});
 }
 
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+/* ---------- Hoja inferior y avisos ---------- */
+function sheet(title,text,actions){
+  $("shT").textContent=title;$("shP").textContent=text;
+  $("shA").innerHTML="";actions.forEach(a=>{const b=document.createElement("button");b.className="btn btn-w "+(a.cls||"btn-2");b.textContent=a.label;b.onclick=()=>{closeSheet();a.fn&&a.fn()};$("shA").appendChild(b)});
+  $("scrim").classList.remove("hidden");$("sheet").classList.remove("hidden");
+  requestAnimationFrame(()=>{$("scrim").classList.add("open");$("sheet").classList.add("open");$("shA").firstChild&&$("shA").firstChild.focus()});
+}
+function closeSheet(){$("scrim").classList.remove("open");$("sheet").classList.remove("open");setTimeout(()=>{$("scrim").classList.add("hidden");$("sheet").classList.add("hidden")},240)}
+$("scrim").onclick=closeSheet;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
 
-/* ---- Google Drive compartido ----
-   Mismo Client ID que plan-fuerza / Mustang EB (origen jjzamo.github.io).
-   Permiso drive.file: la app solo ve los archivos que ella misma crea o que el usuario elige abrir
-   con el selector de Google. No tiene acceso al resto del Drive. */
+/* ---------- Google Drive ----------
+   Permiso drive.file: la app solo ve el archivo que crea o el que el usuario elige en el selector.
+   En Safari normal usa ventana emergente; instalada en la pantalla de inicio usa redirección. */
 const Sync=(function(){
   const CLIENT_ID="1078513728160-silgbu5mefei97498gung1lbavg9pcvd.apps.googleusercontent.com";
   const SCOPE="https://www.googleapis.com/auth/drive.file";
-  const API_KEY="AIzaSyAkgDJ7mMu_6S-ribhGtUrpEfe4BXIIsos";            // clave de API restringida a Google Picker API y a jjzamo.github.io
-  const APP_ID="1078513728160";  // número del proyecto de Google Cloud
-  const MODE="ci_mode";
+  const API_KEY="AIzaSyAkgDJ7mMu_6S-ribhGtUrpEfe4BXIIsos"; // restringida a Picker API y jjzamo.github.io
+  const APP_ID="1078513728160";
   const FILE="checklist-ingreso.json";
-  const API="https://www.googleapis.com/drive/v3/files", UP="https://www.googleapis.com/upload/drive/v3/files";
-  const TK="ci_tok",TE="ci_exp",WANT="ci_want",FID="ci_fid";
+  const API="https://www.googleapis.com/drive/v3/files",UP="https://www.googleapis.com/upload/drive/v3/files";
+  const TK="ci_tok",TE="ci_exp",WANT="ci_want",FID="ci_fid",MODE="ci_mode",ST="ci_state";
+  const standalone=(navigator.standalone===true)||matchMedia("(display-mode: standalone)").matches;
   let token=ls.get(TK),exp=+ls.get(TE)||0,fid=ls.get(FID)||null;
-  let picker=false,gis=false,client=null,timer=0,busy=false,again=false,st="off";
-  const LABEL={off:"Drive sin conectar",on:"Sincronizado",pending:"Cambios por subir",saving:"Sincronizando…",expired:"Sesión vencida",error:"Error de sincronización"};
+  let picker=false,gis=false,client=null,timer=0,busy=false,again=false,st="off",fromRedirect=false;
+  const LABEL={off:"Drive sin conectar",on:"Sincronizado",pending:"Cambios por subir",saving:"Sincronizando…",expired:"Sesión vencida",error:"Error al sincronizar"};
+  const CHIP={off:"Sin Drive",on:"Al día",pending:"Por subir",saving:"Sincronizando",expired:"Reconectar",error:"Error"};
   const valid=()=>!!token&&Date.now()<exp-60000;
-  const hhmm=()=>new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+  const hhmm=()=>new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"});
+
+  // Regreso de Google en modo redirección: el token viene en el hash
+  (function(){
+    if(!location.hash.includes("access_token"))return;
+    const h=new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null,"",location.pathname+location.search);
+    if(h.get("state")!==ls.get(ST))return;
+    ls.del(ST);
+    token=h.get("access_token");exp=Date.now()+(+h.get("expires_in")||3600)*1000;
+    ls.set(TK,token);ls.set(TE,String(exp));ls.set(WANT,"1");fromRedirect=true;
+  })();
+  if(location.hash.includes("error=")){history.replaceState(null,"",location.pathname);setTimeout(()=>toast("Google no autorizó la conexión"),300)}
 
   function show(s,msg){
-    st=s;$("sDot").dataset.s=s;$("sTxt").textContent=msg||LABEL[s];
+    st=s;
+    ["chipDot","setDot"].forEach(i=>$(i).dataset.s=s);
+    $("chipTxt").textContent=CHIP[s];
+    $("setTxt").textContent=msg||LABEL[s];
     const b=$("sBtn");
-    b.textContent=s==="off"?"Conectar Drive":s==="expired"?"Reconectar":"Sincronizar";
+    b.textContent=s==="off"?"Conectar Drive":s==="expired"?"Reconectar Drive":"Sincronizar ahora";
+    b.className="btn btn-w "+((s==="off"||s==="expired")?"btn-1":"btn-2");
+    $("outBtn").classList.toggle("hidden",s==="off");
+    $("shareSet").classList.toggle("hidden",!(valid()&&fid));
+    $("setHelp").classList.toggle("hidden",s!=="off");
   }
   function load(){
     const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
-    s.onload=()=>{gis=true};
-    s.onerror=()=>{if(st==="off")show("off","Google no disponible aquí; el avance queda en este dispositivo")};
+    s.onload=()=>{gis=true};s.onerror=()=>{if(st==="off")show("off","No se pudo cargar Google")};
     document.head.appendChild(s);
     const g=document.createElement("script");g.src="https://apis.google.com/js/api.js";g.async=true;
     g.onload=()=>{try{gapi.load("picker",()=>{picker=true})}catch(e){}};
     document.head.appendChild(g);
   }
   function connect(){
+    const first=!ls.get(WANT);
+    if(standalone){
+      const s=Math.random().toString(36).slice(2);ls.set(ST,s);
+      const p=new URLSearchParams({client_id:CLIENT_ID,redirect_uri:location.origin+location.pathname,response_type:"token",scope:SCOPE,include_granted_scopes:"true",state:s});
+      if(first)p.set("prompt","consent");
+      location.href="https://accounts.google.com/o/oauth2/v2/auth?"+p;return;
+    }
     if(!gis||!window.google||!google.accounts){toast("Cargando Google; intenta en unos segundos");return}
-    if(!client)client=google.accounts.oauth2.initTokenClient({
-      client_id:CLIENT_ID,scope:SCOPE,callback:onToken,
-      error_callback:()=>show(ls.get(WANT)?"expired":"off","No se completó el inicio de sesión")
-    });
-    client.requestAccessToken({prompt:ls.get(WANT)?"":"consent"});
+    if(!client)client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:onToken,
+      error_callback:e=>show(ls.get(WANT)?"expired":"off",e&&e.type==="popup_failed_to_open"?"Safari bloqueó la ventana de Google":"No se completó el inicio de sesión")});
+    client.requestAccessToken({prompt:first?"consent":""});
   }
   async function onToken(r){
     if(!r||r.error){show(ls.get(WANT)?"expired":"off","Google no autorizó la conexión");return}
@@ -458,7 +668,11 @@ const Sync=(function(){
     ls.set(TK,token);ls.set(TE,String(exp));ls.set(WANT,"1");
     toast("Drive conectado");await sync();
   }
-  function expire(){token=null;ls.del(TK);show("expired","Sesión vencida: toca Reconectar")}
+  function disconnect(){
+    try{if(token&&window.google&&google.accounts)google.accounts.oauth2.revoke(token,()=>{})}catch(e){}
+    token=null;exp=0;fid=null;[TK,TE,WANT,FID,MODE].forEach(ls.del);show("off");toast("Drive desconectado en este teléfono");
+  }
+  function expire(){token=null;ls.del(TK);show("expired","La sesión de Google venció")}
 
   async function api(url,o){
     o=o||{};o.headers=Object.assign({Authorization:"Bearer "+token},o.headers||{});
@@ -469,29 +683,26 @@ const Sync=(function(){
   }
   async function find(){
     if(fid){
-      try{const r=await api(API+"/"+fid+"?fields=id,trashed");const m=await r.json();if(!m.trashed)return fid}
+      try{const m=await(await api(API+"/"+fid+"?fields=id,trashed")).json();if(!m.trashed)return fid}
       catch(e){if(e.message==="expired")throw e}
       fid=null;ls.del(FID);
     }
     const q=encodeURIComponent(`name = '${FILE}' and trashed = false`);
-    const r=await api(API+"?q="+q+"&orderBy=createdTime&fields=files(id,ownedByMe)&includeItemsFromAllDrives=true&supportsAllDrives=true");
-    const fs=(await r.json()).files||[];
-    // si alguien te compartió su archivo, ese manda; así ambas cuentas terminan en el mismo
+    const fs=(await(await api(API+"?q="+q+"&orderBy=createdTime&fields=files(id,ownedByMe)")).json()).files||[];
     const f=fs.find(x=>!x.ownedByMe)||fs[0];
     if(f){fid=f.id;ls.set(FID,fid)}
     return fid;
   }
   async function download(){
-    const r=await api(API+"/"+fid+"?alt=media&supportsAllDrives=true");
-    try{const o=await r.json();return o&&o.app==="checklist-ingreso"?o.items||{}:{}}catch(e){return {}}
+    const r=await api(API+"/"+fid+"?alt=media");
+    try{const o=await r.json();return o&&o.app==="checklist-ingreso"?o.items||{}:{}}catch(e){return{}}
   }
   async function upload(){
-    const body=JSON.stringify({app:"checklist-ingreso",v:1,updated:Date.now(),items:state.items});
-    if(fid){await api(UP+"/"+fid+"?uploadType=media&supportsAllDrives=true",{method:"PATCH",headers:{"Content-Type":"application/json"},body});return}
+    const body=JSON.stringify({app:"checklist-ingreso",v:2,updated:Date.now(),items:state.items});
+    if(fid){await api(UP+"/"+fid+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body});return}
     const b="ci"+Math.random().toString(36).slice(2);
     const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:FILE,mimeType:"application/json"})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
-    const r=await api(UP+"?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:mp});
-    fid=(await r.json()).id;ls.set(FID,fid);
+    fid=(await(await api(UP+"?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:mp})).json()).id;ls.set(FID,fid);
   }
   async function sync(){
     if(!valid()){if(ls.get(WANT))expire();return}
@@ -499,82 +710,83 @@ const Sync=(function(){
     busy=true;show("saving");
     try{
       await find();
-      if(!fid&&!ls.get(MODE)){busy=false;$("firstPanel").classList.remove("hidden");show("on","Conectado: elige cómo empezar");return}
-      $("firstPanel").classList.add("hidden");
+      if(!fid&&!ls.get(MODE)){busy=false;show("on","Conectado: falta elegir el archivo");firstChoice();return}
       const remote=fid?await download():{};
       const merged=merge(state.items,remote);
-      const changedLocal=JSON.stringify(merged)!==JSON.stringify(state.items);
-      state.items=merged;save();
-      if(changedLocal)render();
+      const changed=JSON.stringify(merged)!==JSON.stringify(state.items);
+      state.items=merged;save();if(changed)render();
       if(!fid||JSON.stringify(merged)!==JSON.stringify(merge({},remote)))await upload();
       show("on","Sincronizado a las "+hhmm());
     }catch(e){if(e.message!=="expired")show("error","No se pudo sincronizar; se reintentará")}
-    busy=false;
-    if(again){again=false;sync()}
+    busy=false;if(again){again=false;sync()}
+  }
+  function firstChoice(){
+    sheet("¿Cómo quieres empezar?","Si alguien ya te compartió su checklist, ábrelo para trabajar sobre el mismo archivo. Si eres quien lo empieza, crea uno nuevo en tu Drive.",[
+      {label:"Abrir el que me compartieron",cls:"btn-1",fn:pick},
+      {label:"Crear uno nuevo",cls:"btn-2",fn:()=>{ls.set(MODE,"new");sync()}},
+      {label:"Ahora no",cls:"btn-3"}
+    ]);
+  }
+  function pick(){
+    if(!valid()){connect();return}
+    if(!picker||!window.google||!google.picker){toast("Cargando el selector de Google; intenta de nuevo");return}
+    const view=new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes("application/json").setOwnedByMe(false).setMode(google.picker.DocsViewMode.LIST);
+    new google.picker.PickerBuilder().addView(view).setOAuthToken(token).setDeveloperKey(API_KEY).setAppId(APP_ID).setTitle("Elige "+FILE).setLocale("es")
+      .setCallback(d=>{
+        if(d.action!==google.picker.Action.PICKED)return;
+        const doc=d.docs&&d.docs[0];if(!doc)return;
+        if(doc.name&&doc.name!==FILE){toast("Elige el archivo "+FILE);return}
+        fid=doc.id;ls.set(FID,fid);ls.set(MODE,"shared");toast("Checklist compartido abierto");sync();
+      }).build().setVisible(true);
   }
   function changed(){
     if(!ls.get(WANT))return;
     if(!valid()){expire();return}
-    clearTimeout(timer);show("pending");timer=setTimeout(sync,1500);
+    clearTimeout(timer);show("pending");timer=setTimeout(sync,1200);
   }
   async function share(email){
     if(!valid()){toast("Conecta Drive primero");return}
-    if(!fid)await sync();
-    if(!fid){toast("No se encontró el archivo en Drive");return}
+    if(!fid)await sync();if(!fid){toast("Primero crea o abre el archivo");return}
+    $("shGo").disabled=true;$("shGo").textContent="Compartiendo…";
     try{
-      await api(API+"/"+fid+"/permissions?sendNotificationEmail=true&supportsAllDrives=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"user",role:"writer",emailAddress:email})});
-      toast("Compartido con "+email);$("shMail").value="";$("sharePanel").classList.add("hidden");
+      await api(API+"/"+fid+"/permissions?sendNotificationEmail=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"user",role:"writer",emailAddress:email})});
+      toast("Compartido con "+email);$("shMail").value="";
     }catch(e){if(e.message!=="expired")toast("No se pudo compartir ("+(e.status||"error")+")")}
+    $("shGo").disabled=false;$("shGo").textContent="Compartir";
   }
 
-  function startNew(){ls.set(MODE,"new");$("firstPanel").classList.add("hidden");sync()}
-  function pick(){
-    if(!valid()){connect();return}
-    if(!picker||!window.google||!google.picker){toast("Cargando el selector de Google; intenta en unos segundos");return}
-    if(!API_KEY){toast("Falta configurar la clave del selector de Google");return}
-    const view=new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes("application/json").setOwnedByMe(false).setMode(google.picker.DocsViewMode.LIST);
-    new google.picker.PickerBuilder().addView(view).setOAuthToken(token).setDeveloperKey(API_KEY).setAppId(APP_ID)
-      .setTitle("Elige checklist-ingreso.json").setLocale("es").setCallback(async d=>{
-        if(d.action!==google.picker.Action.PICKED)return;
-        const doc=d.docs&&d.docs[0];if(!doc)return;
-        if(doc.name&&doc.name!==FILE){toast("Elige el archivo "+FILE);return}
-        fid=doc.id;ls.set(FID,fid);ls.set(MODE,"shared");$("firstPanel").classList.add("hidden");
-        toast("Checklist compartido abierto");sync();
-      }).build().setVisible(true);
-  }
-  $("pickBtn").onclick=pick;
-  $("newBtn").onclick=startNew;
-  $("sBtn").onclick=()=>valid()?sync():connect();
+  $("sBtn").onclick=()=>valid()?(fid||ls.get(MODE)?sync():firstChoice()):connect();
+  $("outBtn").onclick=()=>sheet("¿Desconectar Drive?","El avance sigue guardado en Drive y en este teléfono. Podrás reconectar cuando quieras.",[{label:"Desconectar",cls:"btn-danger",fn:disconnect},{label:"Cancelar",cls:"btn-3"}]);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&valid())sync()});
   setInterval(()=>{if(document.visibilityState==="visible"&&valid()&&!busy)sync()},20000);
   load();
-  if(valid())sync();else if(ls.get(WANT))expire();else show("off");
-  return {changed,share,sync,valid};
+  if(valid()){sync();if(fromRedirect)toast("Drive conectado")}else if(ls.get(WANT))expire();else show("off");
+  return{changed,share,valid,sync};
 })();
 
-$("q").oninput=render;
-$("fPend").onclick=()=>{state.pend=!state.pend;save();render()};
-$("openAll").onclick=()=>{const anyClosed=!!document.querySelector(".phase.closed");DATA.forEach(ph=>state.closed[ph.id]=!anyClosed);save();render();$("openAll").textContent=anyClosed?"Cerrar todo":"Abrir todo"};
-let resetArmed=0;
-$("reset").onclick=()=>{
-  if(Date.now()-resetArmed>3000){resetArmed=Date.now();$("reset").textContent="¿Seguro? Toca otra vez";setTimeout(()=>$("reset").textContent="Reiniciar",3000);return}
-  const t=Date.now();for(const k in state.items)if(state.items[k].d)state.items[k]={d:0,t};
-  save();Sync.changed();render();$("reset").textContent="Reiniciar";resetArmed=0;toast("Checklist reiniciado");
-};
-$("shareBtn").onclick=()=>{
-  if(!Sync.valid()){toast("Conecta Drive primero");return}
-  $("sharePanel").classList.toggle("hidden");if(!$("sharePanel").classList.contains("hidden"))$("shMail").focus();
-};
-$("shGo").onclick=()=>{const m=$("shMail").value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){toast("Correo no válido");return}Sync.share(m)};
+/* ---------- Eventos ---------- */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
+$("rail").onclick=e=>{const s=e.target.closest(".seg");if(s)go("plan",s.dataset.ph)};
+$("chips").onclick=e=>{const c=e.target.closest(".chip");if(c){state.phase=c.dataset.ph;save();renderPlan()}};
+$("phaseNow").onclick=()=>go("plan",$("phaseNow").dataset.ph);
+$("syncChip").onclick=()=>go("ajustes");
+$("hideDone").onclick=()=>{state.pend=!state.pend;save();renderPlan()};
+$("q").oninput=renderBuscar;
+$("startIn").onchange=e=>{if(!e.target.value)return;state.items._start={d:0,t:Date.now(),v:e.target.value};save();Sync.changed();render();toast("Fecha de ingreso actualizada")};
+$("shGo").onclick=()=>{const m=$("shMail").value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){toast("Escribe un correo válido");$("shMail").focus();return}Sync.share(m)};
+$("reset").onclick=()=>{const n=ALL.filter(i=>isDone(i.id)).length;if(!n){toast("No hay tareas marcadas");return}sheet("¿Reiniciar el checklist?",(n===1?"Se desmarca 1 tarea completada":"Se desmarcan "+n+" tareas completadas")+", también en el otro teléfono si Drive está conectado.",[
+  {label:"Reiniciar",cls:"btn-danger",fn:()=>{const t=Date.now();for(const k in state.items)if(k[0]!=="_"&&state.items[k].d)state.items[k]={d:0,t};save();Sync.changed();render();toast("Checklist reiniciado")}},
+  {label:"Cancelar",cls:"btn-3"}])};
 $("exp").onclick=async()=>{
   const json=JSON.stringify({items:state.items});
-  try{const blob=new Blob([json],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="checklist-ingreso.json";a.click()}catch(e){}
-  try{await navigator.clipboard.writeText(json);toast("Progreso exportado y copiado")}catch(e){toast("Progreso exportado")}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.download="checklist-ingreso.json";a.click()}catch(e){}
+  try{await navigator.clipboard.writeText(json);toast("Respaldo descargado y copiado")}catch(e){toast("Respaldo descargado")}
 };
 $("imp").onclick=()=>$("file").click();
-$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);let inc=o.items||{};if(o.done){inc={};for(const k in o.done)inc[k]={d:1,t:o.done[k]}}state.items=merge(state.items,inc);save();Sync.changed();render();toast("Progreso importado")}catch(err){toast("Archivo no válido")}});e.target.value=""};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);let inc=o.items||{};if(o.done){inc={};for(const k in o.done)inc[k]={d:1,t:o.done[k]}}state.items=merge(state.items,inc);save();Sync.changed();render();toast("Respaldo importado")}catch(err){toast("Archivo no válido")}});e.target.value=""};
 
-render();
+go(["hoy","plan","buscar","ajustes"].includes(state.view)?state.view:"hoy");
+}
 </script>
 </body>
 </html>
