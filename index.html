@@ -278,8 +278,8 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
     <div class="set">
       <div class="status"><span class="dot" id="setDot" data-s="off"></span><span id="setTxt">Sin sincronizar</span></div>
       <div id="cfgBox">
-        <label class="field"><span>Dirección del servicio de sincronización</span><input class="input" id="urlIn" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
-        <p>Pega la dirección que termina en <b>/exec</b>. Es la misma en los dos teléfonos.</p>
+        <label class="field"><span>Dirección del servicio de sincronización</span><input class="input" id="urlIn" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec?k=…"></label>
+        <p>Pega la dirección que termina en <b>/exec</b> seguida de <b>?k=</b> y tu clave. Es la misma en los dos teléfonos.</p>
         <button class="btn btn-1 btn-w" id="urlGo">Guardar y sincronizar</button>
       </div>
       <div class="stack hidden" id="onBox">
@@ -722,6 +722,7 @@ const Sync=(function(){
   async function setUrl(u){
     u=(u||"").trim();
     if(!okUrl(u)){toast("Pega la dirección completa que termina en /exec");$("urlIn").focus();return}
+    if(!/[?&]k=[^&]{12,}/.test(u)){toast("Falta la clave: agrega ?k= y tu clave al final");$("urlIn").focus();return}
     url=u;ls.set(URLK,u);$("urlGo").disabled=true;
     await sync();$("urlGo").disabled=false;
     if(st==="on")toast("Sincronización activada");else{toast("No respondió esa dirección. Revísala.");url="";ls.del(URLK);show("off")}
@@ -780,7 +781,7 @@ go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resume
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261205225858";
+const BUILD="20261205232248";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;

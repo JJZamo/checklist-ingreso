@@ -3,17 +3,30 @@
  * Guarda el avance en las propiedades del script (en tu cuenta de Google).
  * Publicar como: Implementar > Nueva implementación > Aplicación web
  *   Ejecutar como: Yo   ·   Quién tiene acceso: Cualquier usuario
- * La dirección /exec que genera Google es la llave: compártela solo con quien use la app.
+ * Clave: cambia CLAVE por una cadena larga al azar. La app la manda como ?k=CLAVE al final
+ * de la dirección /exec; sin ella el servicio no responde datos.
  */
+const CLAVE = 'CAMBIA_ESTA_CLAVE';
 const P = PropertiesService.getScriptProperties();
 // Solo se aceptan claves de tareas (f1-0-3) y la fecha de ingreso (_start)
 const KEY_OK = /^(f[1-9]-\d{1,2}-\d{1,3}|_start)$/;
 
-function doGet() {
+function permitido(e) {
+  return CLAVE !== 'CAMBIA_ESTA_CLAVE' && e && e.parameter && e.parameter.k === CLAVE;
+}
+
+function denegado() {
+  return ContentService.createTextOutput(JSON.stringify({ error: 'forbidden' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  if (!permitido(e)) return denegado();
   return out(read());
 }
 
 function doPost(e) {
+  if (!permitido(e)) return denegado();
   const lock = LockService.getScriptLock();
   lock.waitLock(15000); // evita que dos teléfonos escriban al mismo tiempo
   try {
