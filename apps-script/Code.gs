@@ -8,8 +8,21 @@
  */
 const CLAVE = 'CAMBIA_ESTA_CLAVE';
 const P = PropertiesService.getScriptProperties();
-// Solo se aceptan claves de tareas (f1-0-3) y la fecha de ingreso (_start)
-const KEY_OK = /^(f[1-9]-\d{1,2}-\d{1,3}|_start)$/;
+// Claves aceptadas: tareas base (f1-0-3), tareas agregadas (c-…) y la fecha de ingreso (_start)
+const KEY_OK = /^(f[1-9]-\d{1,2}-\d{1,3}|c-[a-z0-9]{4,16}|_start)$/;
+
+// Deja solo los campos conocidos y recorta textos
+function limpia(r) {
+  const v = { d: r.d ? 1 : 0, t: Number(r.t) || 0 };
+  if (r.v) v.v = String(r.v).slice(0, 10);
+  if (r.x) v.x = String(r.x).slice(0, 200);
+  if (r.n) v.n = String(r.n).slice(0, 200);
+  if (r.p) v.p = String(r.p).slice(0, 3);
+  if (r.g !== undefined) v.g = Math.max(0, Math.min(30, Number(r.g) || 0));
+  if (r.c) v.c = Number(r.c) || 0;
+  if (r.z) v.z = 1;
+  return v;
+}
 
 function permitido(e) {
   return CLAVE !== 'CAMBIA_ESTA_CLAVE' && e && e.parameter && e.parameter.k === CLAVE;
@@ -39,8 +52,7 @@ function doPost(e) {
       if (!KEY_OK.test(k) || !r || typeof r !== 'object') return;
       const c = cur[k];
       if (!c || (Number(r.t) || 0) > (Number(c.t) || 0)) { // gana el cambio más reciente de cada tarea
-        const v = { d: r.d ? 1 : 0, t: Number(r.t) || 0 };
-        if (r.v) v.v = String(r.v).slice(0, 10);
+        const v = limpia(r);
         cur[k] = v;
         upd[k] = JSON.stringify(v);
       }

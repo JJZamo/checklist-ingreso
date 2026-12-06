@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.7.0: en Ajustes se pueden agregar tareas propias eligiendo fase y sección; se sincronizan, se marcan como las demás, llevan la etiqueta "Agregada" y se pueden quitar.
 - 1.6.0: la sincronización pasa de Google Drive con selector de archivos a un servicio de Google Apps Script; sin inicio de sesión ni sesiones que vencen. Si no hay dirección configurada, la app lo pide al abrir.
 - 1.5.0: al abrir o volver a la app sin conexión aparece una hoja para conectar o reconectar Drive; "Ahora no" pausa el aviso 10 minutos. Actualización automática con version.json.
 - 1.4.0: se quita la gráfica de ritmo; título en Montserrat con suavizado; riel de fases con línea de avance inferior y punto en la fase en curso; pistas en lila tenue.

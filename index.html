@@ -149,6 +149,17 @@ details.tbl th,details.tbl td{padding:8px 6px;border-top:1px solid var(--border)
 details.tbl th:first-child,details.tbl td:first-child{text-align:left}
 details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
 
+/* ---------- Tareas agregadas ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s3)}
+.sel{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23b2bbe5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;text-overflow:ellipsis}
+.tag-add{background:oklch(0.95 0.025 275 / .14);color:var(--brand-light)}
+.clist{margin-top:var(--s4);border-top:1px solid var(--border)}
+.crow{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--border)}
+.crow .tx{flex:1;font-size:var(--t-sm)}
+.crow .tx span{display:block;font-size:var(--t-xs);color:var(--faint)}
+.crow button{flex:none;min-height:40px;padding:0 var(--s3);border-radius:var(--r);color:var(--error);font-size:var(--t-sm);font-weight:700}
+.crow button:active{background:var(--error-soft)}
+
 /* ---------- Tareas ---------- */
 .list{background:var(--surface);border-radius:var(--r);overflow:hidden}
 .it{display:flex;gap:var(--s3);align-items:flex-start;width:100%;text-align:left;padding:var(--s3) var(--s4);min-height:52px;border-top:1px solid var(--border);transition:background var(--d-fast) var(--ease)}
@@ -287,6 +298,18 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
         <button class="btn btn-3 btn-w" id="copyUrl">Copiar dirección para el otro teléfono</button>
         <button class="btn btn-3 btn-w" id="outBtn">Quitar de este teléfono</button>
       </div>
+    </div>
+
+    <div class="set" id="addSet">
+      <h3 style="margin:0 0 var(--s3)">Agregar una tarea</h3>
+      <label class="field"><span>Tarea</span><input class="input" id="addTx" type="text" maxlength="200" autocomplete="off" placeholder="Ej. Comprar segundo par de tenis"></label>
+      <label class="field"><span>Nota (opcional)</span><input class="input" id="addNt" type="text" maxlength="200" autocomplete="off"></label>
+      <div class="two">
+        <label class="field"><span>Fase</span><select class="input sel" id="addPh"></select></label>
+        <label class="field"><span>Sección</span><select class="input sel" id="addGr"></select></label>
+      </div>
+      <button class="btn btn-1 btn-w" id="addGo">Agregar al checklist</button>
+      <div id="customBox"></div>
     </div>
 
     <div class="set">
@@ -526,7 +549,18 @@ const DATA = [
 ];
 const SHORT={f1:"Dudas",f2:"Compras",f3:"En casa",f4:"Semana",f5:"Víspera"};
 DATA.forEach(ph=>ph.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>it.id=`${ph.id}-${gi}-${ii}`)));
-const ALL=DATA.flatMap(ph=>ph.groups.flatMap(g=>g.items.map(it=>Object.assign(it,{ph,g}))));
+DATA.forEach(ph=>ph.groups.forEach(g=>{g.base=g.items.slice()}));
+let ALL=[];
+/* Tareas agregadas: claves "c-…" con x (texto), n (nota), p (fase), g (sección), z (1 = quitada) */
+const isCustom=k=>/^c-[a-z0-9]{4,16}$/.test(k);
+function customList(){
+  return Object.keys(state.items).filter(isCustom).map(k=>Object.assign({id:k},state.items[k])).filter(r=>!r.z&&r.x&&DATA.some(ph=>ph.id===r.p)).sort((a,b)=>(a.c||a.t)-(b.c||b.t));
+}
+function rebuild(){
+  DATA.forEach(ph=>ph.groups.forEach(g=>{g.items=g.base.slice()}));
+  customList().forEach(r=>{const ph=DATA.find(p=>p.id===r.p),g=ph.groups[Math.min(Math.max(+r.g||0,0),ph.groups.length-1)];g.items.push({id:r.id,t:r.x,n:r.n||"",added:1})});
+  ALL=DATA.flatMap(ph=>ph.groups.flatMap(g=>g.items.map(it=>Object.assign(it,{ph,g}))));
+}
 const CHECK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-fg)"><path d="M3 7.3l2.6 2.6L11 4.4"/></svg>';
 const CHEV='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
@@ -542,9 +576,20 @@ if(state.done){for(const k in state.done)state.items[k]={d:1,t:state.done[k]||Da
 delete state.closed;
 const save=()=>ls.set(KEY,JSON.stringify(state));
 const isDone=id=>!!(state.items[id]&&state.items[id].d);
+function clean(r){
+  const o={d:r.d?1:0,t:+r.t||0};
+  if(r.v)o.v=String(r.v).slice(0,10);
+  if(r.x)o.x=String(r.x).slice(0,200);
+  if(r.n)o.n=String(r.n).slice(0,200);
+  if(r.p)o.p=String(r.p).slice(0,3);
+  if(r.g!==undefined)o.g=Math.max(0,Math.min(30,+r.g||0));
+  if(r.c)o.c=+r.c||0;
+  if(r.z)o.z=1;
+  return o;
+}
 function merge(a,b){
   const out=Object.assign({},a||{});
-  for(const k in (b||{})){const r=b[k];if(r&&(!out[k]||(+r.t||0)>(+out[k].t||0))){out[k]={d:r.d?1:0,t:+r.t||0};if(r.v)out[k].v=String(r.v)}}
+  for(const k in (b||{})){const r=b[k];if(r&&(!out[k]||(+r.t||0)>(+out[k].t||0)))out[k]=clean(r)}
   return out;
 }
 
@@ -573,9 +618,9 @@ const currentPhase=()=>DATA.find(ph=>status(ph)[1]==="b-late")||DATA.find(ph=>st
 /* ---------- Componentes ---------- */
 function itemHTML(it,ctx){
   const d=isDone(it.id);
-  return `<button class="it" role="checkbox" aria-checked="${d}" data-id="${it.id}"><span class="box" aria-hidden="true">${CHECK}</span><span class="tx"><span class="tt">${it.p?'<span class="tag">Prioridad</span>':""}${esc(it.t)}</span>${it.n?`<small>${esc(it.n)}</small>`:""}${ctx?`<span class="ctx">${esc(ctx)}</span>`:""}</span></button>`;
+  return `<button class="it" role="checkbox" aria-checked="${d}" data-id="${it.id}"><span class="box" aria-hidden="true">${CHECK}</span><span class="tx"><span class="tt">${it.p?'<span class="tag">Prioridad</span>':""}${it.added?'<span class="tag tag-add">Agregada</span>':""}${esc(it.t)}</span>${it.n?`<small>${esc(it.n)}</small>`:""}${ctx?`<span class="ctx">${esc(ctx)}</span>`:""}</span></button>`;
 }
-function setItem(id,d){state.items[id]={d:d?1:0,t:Date.now()};save();Sync.changed()}
+function setItem(id,d){state.items[id]=Object.assign({},state.items[id],{d:d?1:0,t:Date.now()});save();Sync.changed()}
 document.addEventListener("click",e=>{
   const b=e.target.closest(".it");if(!b)return;
   const id=b.dataset.id,d=!isDone(id);setItem(id,d);
@@ -650,7 +695,7 @@ function renderBuscar(){
   $("results").innerHTML=r.length?`<h3>Resultados <span>${r.length}</span></h3><div class="list">${r.map(i=>itemHTML(i,`${SHORT[i.ph.id]} · ${i.g.name}`)).join("")}</div>`:`<div class="list"><div class="empty"><b>Sin resultados</b>Prueba con otra palabra.</div></div>`;
 }
 function render(){
-  layoutPhases();
+  rebuild();layoutPhases();renderCustom();
   if(!DATA.some(p=>p.id===state.phase))state.phase=currentPhase().id;
   renderRail();renderSub();
   if(state.view==="resumen")renderResumen();
@@ -746,6 +791,32 @@ const Sync=(function(){
   return{changed,sync};
 })();
 
+/* ---------- Agregar tareas ---------- */
+function fillGroups(){
+  const ph=DATA.find(p=>p.id===$("addPh").value)||DATA[0],keep=$("addGr").value;
+  $("addGr").innerHTML=ph.groups.map((g,i)=>`<option value="${i}">${esc(g.name)}</option>`).join("");
+  if(keep&&+keep<ph.groups.length)$("addGr").value=keep;
+}
+function renderCustom(){
+  if(!$("addPh").options.length){$("addPh").innerHTML=DATA.map((ph,i)=>`<option value="${ph.id}">${i+1} · ${SHORT[ph.id]}</option>`).join("");$("addPh").value=state.phase||DATA[0].id;fillGroups()}
+  const list=customList();
+  $("customBox").innerHTML=list.length?`<div class="clist">${list.map(r=>{const ph=DATA.find(p=>p.id===r.p),g=ph.groups[Math.min(+r.g||0,ph.groups.length-1)];return `<div class="crow"><div class="tx">${esc(r.x)}<span>${DATA.indexOf(ph)+1} · ${SHORT[ph.id]} · ${esc(g.name)}</span></div><button data-del="${r.id}" aria-label="Quitar ${esc(r.x)}">Quitar</button></div>`}).join("")}</div>`:"";
+}
+$("addPh").onchange=fillGroups;
+$("addGo").onclick=()=>{
+  const x=$("addTx").value.trim();if(!x){toast("Escribe la tarea");$("addTx").focus();return}
+  const id="c-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),now=Date.now();
+  state.items[id]={d:0,t:now,c:now,x,n:$("addNt").value.trim(),p:$("addPh").value,g:+$("addGr").value||0};
+  save();Sync.changed();$("addTx").value="";$("addNt").value="";render();
+  toast("Tarea agregada en "+SHORT[$("addPh").value]);
+};
+$("customBox").onclick=e=>{
+  const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del,r=state.items[id];if(!r)return;
+  sheet("¿Quitar esta tarea?",`"${r.x}" se quita del checklist en los dos teléfonos.`,[
+    {label:"Quitar",cls:"btn-danger",fn:()=>{state.items[id]=Object.assign({},r,{z:1,t:Date.now()});save();Sync.changed();render();toast("Tarea quitada")}},
+    {label:"Cancelar",cls:"btn-3"}]);
+};
+
 /* ---------- Eventos ---------- */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
 $("pbars").onclick=e=>{const b=e.target.closest(".pb");if(b)go("plan",b.dataset.ph)};
@@ -766,7 +837,7 @@ $("hideDone").onclick=()=>{state.pend=!state.pend;save();renderPlan()};
 $("q").oninput=renderBuscar;
 $("startIn").onchange=e=>{if(!e.target.value)return;state.items._start={d:0,t:Date.now(),v:e.target.value};save();Sync.changed();render();toast("Fecha de ingreso actualizada")};
 $("reset").onclick=()=>{const n=ALL.filter(i=>isDone(i.id)).length;if(!n){toast("No hay tareas marcadas");return}sheet("¿Reiniciar el checklist?",(n===1?"Se desmarca 1 tarea completada":"Se desmarcan "+n+" tareas completadas")+", también en el otro teléfono si la sincronización está activa.",[
-  {label:"Reiniciar",cls:"btn-danger",fn:()=>{const t=Date.now();for(const k in state.items)if(k[0]!=="_"&&state.items[k].d)state.items[k]={d:0,t};save();Sync.changed();render();toast("Checklist reiniciado")}},
+  {label:"Reiniciar",cls:"btn-danger",fn:()=>{const t=Date.now();for(const k in state.items)if(k[0]!=="_"&&state.items[k].d)state.items[k]=Object.assign({},state.items[k],{d:0,t});save();Sync.changed();render();toast("Checklist reiniciado")}},
   {label:"Cancelar",cls:"btn-3"}])};
 $("exp").onclick=async()=>{
   const json=JSON.stringify({items:state.items});
@@ -781,7 +852,7 @@ go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resume
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261205232248";
+const BUILD="20261205235625";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
