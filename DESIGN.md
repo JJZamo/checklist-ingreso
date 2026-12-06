@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.6.0: la sincronización pasa de Google Drive con selector de archivos a un servicio de Google Apps Script; sin inicio de sesión ni sesiones que vencen. Si no hay dirección configurada, la app lo pide al abrir.
 - 1.5.0: al abrir o volver a la app sin conexión aparece una hoja para conectar o reconectar Drive; "Ahora no" pausa el aviso 10 minutos. Actualización automática con version.json.
 - 1.4.0: se quita la gráfica de ritmo; título en Montserrat con suavizado; riel de fases con línea de avance inferior y punto en la fase en curso; pistas en lila tenue.
 - 1.3.0: pantalla Resumen al inicio con anillo de avance, gráfica de ritmo contra el plan sugerido (crosshair y ventanita al tocar), barras por fase y vista de tabla. El ritmo real es la única serie de color; el plan va en gris neutro porque el amarillo de marca queda fuera de la banda de luminosidad para dos series categóricas en modo oscuro.

@@ -232,7 +232,7 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
 <header class="appbar">
   <div class="appbar-row">
     <div style="flex:1"><h1>Ingreso a Nursery</h1><p class="sub" id="sub"></p></div>
-    <button class="sync" id="syncChip" aria-label="Estado de Google Drive"><span class="dot" id="chipDot" data-s="off"></span><span id="chipTxt">Sin Drive</span></button>
+    <button class="sync" id="syncChip" aria-label="Estado de la sincronización"><span class="dot" id="chipDot" data-s="off"></span><span id="chipTxt">Sin sincronizar</span></button>
   </div>
   <div class="rail" id="rail" role="tablist" aria-label="Fases"></div>
 </header>
@@ -276,33 +276,32 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
     <h2 id="h-ajustes">Ajustes</h2>
 
     <div class="set">
-      <div class="status"><span class="dot" id="setDot" data-s="off"></span><span id="setTxt">Drive sin conectar</span></div>
-      <p id="setHelp">Conecta Google Drive para que el avance se comparta entre teléfonos. La app solo puede ver su propio archivo.</p>
-      <div class="stack">
-        <button class="btn btn-1 btn-w" id="sBtn">Conectar Drive</button>
-        <button class="btn btn-3 btn-w hidden" id="outBtn">Desconectar este teléfono</button>
+      <div class="status"><span class="dot" id="setDot" data-s="off"></span><span id="setTxt">Sin sincronizar</span></div>
+      <div id="cfgBox">
+        <label class="field"><span>Dirección del servicio de sincronización</span><input class="input" id="urlIn" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <p>Pega la dirección que termina en <b>/exec</b>. Es la misma en los dos teléfonos.</p>
+        <button class="btn btn-1 btn-w" id="urlGo">Guardar y sincronizar</button>
       </div>
-    </div>
-
-    <div class="set hidden" id="shareSet">
-      <label class="field"><span>Compartir con otra cuenta de Google</span><input class="input" id="shMail" type="email" autocomplete="email" inputmode="email" placeholder="correo@gmail.com"></label>
-      <p>Recibirá acceso de edición al archivo del checklist. Después abre esta app y elige "Abrir el que me compartieron".</p>
-      <button class="btn btn-2 btn-w" id="shGo">Compartir</button>
+      <div class="stack hidden" id="onBox">
+        <button class="btn btn-2 btn-w" id="sBtn">Sincronizar ahora</button>
+        <button class="btn btn-3 btn-w" id="copyUrl">Copiar dirección para el otro teléfono</button>
+        <button class="btn btn-3 btn-w" id="outBtn">Quitar de este teléfono</button>
+      </div>
     </div>
 
     <div class="set">
       <label class="field"><span>Fecha de ingreso</span><input class="input" id="startIn" type="date"></label>
-      <p>Mueve las fases de la última semana y la cuenta regresiva. Se sincroniza con Drive.</p>
+      <p>Mueve las fases de la última semana y la cuenta regresiva. Se comparte con el otro teléfono.</p>
     </div>
 
     <div class="set">
-      <p>Respaldo manual del avance, por si quieres guardarlo fuera de Drive.</p>
+      <p>Respaldo manual del avance en un archivo.</p>
       <div class="row"><button class="btn btn-2" id="exp">Exportar</button><button class="btn btn-2" id="imp">Importar</button></div>
       <input type="file" id="file" accept="application/json" class="hidden">
     </div>
 
     <div class="set">
-      <p>Desmarca todas las tareas. Si Drive está conectado, también se desmarcan en el otro teléfono.</p>
+      <p>Desmarca todas las tareas, también en el otro teléfono si la sincronización está activa.</p>
       <button class="btn btn-danger btn-w" id="reset">Reiniciar checklist</button>
     </div>
 
@@ -679,181 +678,71 @@ $("scrim").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
 
-/* ---------- Google Drive ----------
-   Permiso drive.file: la app solo ve el archivo que crea o el que el usuario elige en el selector.
-   En Safari normal usa ventana emergente; instalada en la pantalla de inicio usa redirección. */
+/* ---------- Sincronización (Google Apps Script) ----------
+   Los dos teléfonos leen y escriben en un servicio publicado desde la cuenta de Google del dueño.
+   La dirección /exec se guarda solo en cada teléfono; no está en el código público. */
 const Sync=(function(){
-  const CLIENT_ID="1078513728160-silgbu5mefei97498gung1lbavg9pcvd.apps.googleusercontent.com";
-  const SCOPE="https://www.googleapis.com/auth/drive.file";
-  const API_KEY="AIzaSyAkgDJ7mMu_6S-ribhGtUrpEfe4BXIIsos"; // restringida a Picker API y jjzamo.github.io
-  const APP_ID="1078513728160";
-  const FILE="checklist-ingreso.json";
-  const API="https://www.googleapis.com/drive/v3/files",UP="https://www.googleapis.com/upload/drive/v3/files";
-  const TK="ci_tok",TE="ci_exp",WANT="ci_want",FID="ci_fid",MODE="ci_mode",ST="ci_state";
-  const standalone=(navigator.standalone===true)||matchMedia("(display-mode: standalone)").matches;
-  let token=ls.get(TK),exp=+ls.get(TE)||0,fid=ls.get(FID)||null;
-  let picker=false,gis=false,client=null,timer=0,busy=false,again=false,st="off",fromRedirect=false;
-  const LABEL={off:"Drive sin conectar",on:"Sincronizado",pending:"Cambios por subir",saving:"Sincronizando…",expired:"Sesión vencida",error:"Error al sincronizar"};
-  const CHIP={off:"Sin Drive",on:"Al día",pending:"Por subir",saving:"Sincronizando",expired:"Reconectar",error:"Error"};
-  const valid=()=>!!token&&Date.now()<exp-60000;
+  const URLK="ci_url";
+  const OLD=["ci_tok","ci_exp","ci_want","ci_fid","ci_mode","ci_state","ci_ask"];OLD.forEach(ls.del);
+  let url=ls.get(URLK)||"",timer=0,busy=false,again=false,st="off";
+  const LABEL={off:"Sin sincronizar",on:"Sincronizado",pending:"Cambios por subir",saving:"Sincronizando…",error:"Sin conexión con el servicio"};
+  const CHIP={off:"Sin sincronizar",on:"Al día",pending:"Por subir",saving:"Sincronizando",error:"Sin conexión"};
   const hhmm=()=>new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"});
-
-  // Regreso de Google en modo redirección: el token viene en el hash
-  (function(){
-    if(!location.hash.includes("access_token"))return;
-    const h=new URLSearchParams(location.hash.slice(1));
-    history.replaceState(null,"",location.pathname+location.search);
-    if(h.get("state")!==ls.get(ST))return;
-    ls.del(ST);
-    token=h.get("access_token");exp=Date.now()+(+h.get("expires_in")||3600)*1000;
-    ls.set(TK,token);ls.set(TE,String(exp));ls.set(WANT,"1");fromRedirect=true;
-  })();
-  if(location.hash.includes("error=")){history.replaceState(null,"",location.pathname);ls.set("ci_ask",String(Date.now()));setTimeout(()=>toast("Google no autorizó la conexión"),300)}
-
+  const okUrl=u=>/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec(\?.*)?$/.test(u);
   function show(s,msg){
-    st=s;
-    ["chipDot","setDot"].forEach(i=>$(i).dataset.s=s);
-    $("chipTxt").textContent=CHIP[s];
-    $("setTxt").textContent=msg||LABEL[s];
-    const b=$("sBtn");
-    b.textContent=s==="off"?"Conectar Drive":s==="expired"?"Reconectar Drive":"Sincronizar ahora";
-    b.className="btn btn-w "+((s==="off"||s==="expired")?"btn-1":"btn-2");
-    $("outBtn").classList.toggle("hidden",s==="off");
-    $("shareSet").classList.toggle("hidden",!(valid()&&fid));
-    $("setHelp").classList.toggle("hidden",s!=="off");
+    st=s;["chipDot","setDot"].forEach(i=>$(i).dataset.s=s);
+    $("chipTxt").textContent=CHIP[s];$("setTxt").textContent=msg||LABEL[s];
+    $("cfgBox").classList.toggle("hidden",!!url);$("onBox").classList.toggle("hidden",!url);
   }
-  function load(){
-    const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
-    s.onload=()=>{gis=true};s.onerror=()=>{if(st==="off")show("off","No se pudo cargar Google")};
-    document.head.appendChild(s);
-    const g=document.createElement("script");g.src="https://apis.google.com/js/api.js";g.async=true;
-    g.onload=()=>{try{gapi.load("picker",()=>{picker=true})}catch(e){}};
-    document.head.appendChild(g);
-  }
-  function connect(){
-    const first=!ls.get(WANT);
-    if(standalone){
-      const s=Math.random().toString(36).slice(2);ls.set(ST,s);
-      const p=new URLSearchParams({client_id:CLIENT_ID,redirect_uri:location.origin+location.pathname,response_type:"token",scope:SCOPE,include_granted_scopes:"true",state:s});
-      if(first)p.set("prompt","consent");
-      location.href="https://accounts.google.com/o/oauth2/v2/auth?"+p;return;
-    }
-    if(!gis||!window.google||!google.accounts){toast("Cargando Google; intenta en unos segundos");return}
-    if(!client)client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:onToken,
-      error_callback:e=>show(ls.get(WANT)?"expired":"off",e&&e.type==="popup_failed_to_open"?"Safari bloqueó la ventana de Google":"No se completó el inicio de sesión")});
-    client.requestAccessToken({prompt:first?"consent":""});
-  }
-  async function onToken(r){
-    if(!r||r.error){show(ls.get(WANT)?"expired":"off","Google no autorizó la conexión");return}
-    token=r.access_token;exp=Date.now()+(r.expires_in||3600)*1000;
-    ls.set(TK,token);ls.set(TE,String(exp));ls.set(WANT,"1");
-    toast("Drive conectado");await sync();
-  }
-  function disconnect(){
-    try{if(token&&window.google&&google.accounts)google.accounts.oauth2.revoke(token,()=>{})}catch(e){}
-    token=null;exp=0;fid=null;[TK,TE,WANT,FID,MODE].forEach(ls.del);show("off");toast("Drive desconectado en este teléfono");
-  }
-  function expire(){token=null;ls.del(TK);show("expired","La sesión de Google venció");ask()}
-  // Al abrir o volver a la app sin conexión, pide conectar. "Ahora no" pausa el aviso 10 minutos.
-  function ask(){
-    if(valid())return;
-    if(!$("sheet").classList.contains("hidden"))return;
-    if(Date.now()-(+ls.get("ci_ask")||0)<10*60000)return;
-    const again=!!ls.get(WANT);
-    sheet(again?"Reconecta Google Drive":"Conecta Google Drive",
-      again?"La sesión de Google venció. Reconecta para ver los cambios del otro teléfono y subir los tuyos.":"Conecta Drive para que el avance se comparta entre teléfonos. Lo que marques sin conexión se queda en este teléfono.",
-      [{label:again?"Reconectar":"Conectar Drive",cls:"btn-1",fn:connect},
-       {label:"Ahora no",cls:"btn-3",fn:()=>ls.set("ci_ask",String(Date.now()))}]);
-  }
-
-  async function api(url,o){
-    o=o||{};o.headers=Object.assign({Authorization:"Bearer "+token},o.headers||{});
-    const r=await fetch(url,o);
-    if(r.status===401){expire();throw new Error("expired")}
-    if(!r.ok){const e=new Error("Drive "+r.status);e.status=r.status;throw e}
-    return r;
-  }
-  async function find(){
-    if(fid){
-      try{const m=await(await api(API+"/"+fid+"?fields=id,trashed")).json();if(!m.trashed)return fid}
-      catch(e){if(e.message==="expired")throw e}
-      fid=null;ls.del(FID);
-    }
-    const q=encodeURIComponent(`name = '${FILE}' and trashed = false`);
-    const fs=(await(await api(API+"?q="+q+"&orderBy=createdTime&fields=files(id,ownedByMe)")).json()).files||[];
-    const f=fs.find(x=>!x.ownedByMe)||fs[0];
-    if(f){fid=f.id;ls.set(FID,fid)}
-    return fid;
-  }
-  async function download(){
-    const r=await api(API+"/"+fid+"?alt=media");
-    try{const o=await r.json();return o&&o.app==="checklist-ingreso"?o.items||{}:{}}catch(e){return{}}
-  }
-  async function upload(){
-    const body=JSON.stringify({app:"checklist-ingreso",v:2,updated:Date.now(),items:state.items});
-    if(fid){await api(UP+"/"+fid+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body});return}
-    const b="ci"+Math.random().toString(36).slice(2);
-    const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:FILE,mimeType:"application/json"})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
-    fid=(await(await api(UP+"?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:mp})).json()).id;ls.set(FID,fid);
+  async function call(body){
+    const o=body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}:{};
+    const r=await fetch(url,Object.assign({redirect:"follow",cache:"no-store"},o));
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const j=await r.json();if(!j||j.app!=="checklist-ingreso")throw new Error("respuesta");
+    return j.items||{};
   }
   async function sync(){
-    if(!valid()){if(ls.get(WANT))expire();return}
+    if(!url){show("off");return}
     if(busy){again=true;return}
     busy=true;show("saving");
     try{
-      await find();
-      if(!fid&&!ls.get(MODE)){busy=false;show("on","Conectado: falta elegir el archivo");firstChoice();return}
-      const remote=fid?await download():{};
+      const remote=await call(null);
       const merged=merge(state.items,remote);
       const changed=JSON.stringify(merged)!==JSON.stringify(state.items);
       state.items=merged;save();if(changed)render();
-      if(!fid||JSON.stringify(merged)!==JSON.stringify(merge({},remote)))await upload();
+      if(JSON.stringify(merge({},remote))!==JSON.stringify(merged)){
+        const back=await call({items:state.items});
+        const m2=merge(state.items,back);if(JSON.stringify(m2)!==JSON.stringify(state.items)){state.items=m2;save();render()}
+      }
       show("on","Sincronizado a las "+hhmm());
-    }catch(e){if(e.message!=="expired")show("error","No se pudo sincronizar; se reintentará")}
+    }catch(e){show("error","No se pudo conectar; se reintentará")}
     busy=false;if(again){again=false;sync()}
   }
-  function firstChoice(){
-    sheet("¿Cómo quieres empezar?","Si alguien ya te compartió su checklist, ábrelo para trabajar sobre el mismo archivo. Si eres quien lo empieza, crea uno nuevo en tu Drive.",[
-      {label:"Abrir el que me compartieron",cls:"btn-1",fn:pick},
-      {label:"Crear uno nuevo",cls:"btn-2",fn:()=>{ls.set(MODE,"new");sync()}},
-      {label:"Ahora no",cls:"btn-3"}
-    ]);
+  function changed(){if(!url)return;clearTimeout(timer);show("pending");timer=setTimeout(sync,1200)}
+  async function setUrl(u){
+    u=(u||"").trim();
+    if(!okUrl(u)){toast("Pega la dirección completa que termina en /exec");$("urlIn").focus();return}
+    url=u;ls.set(URLK,u);$("urlGo").disabled=true;
+    await sync();$("urlGo").disabled=false;
+    if(st==="on")toast("Sincronización activada");else{toast("No respondió esa dirección. Revísala.");url="";ls.del(URLK);show("off")}
   }
-  function pick(){
-    if(!valid()){connect();return}
-    if(!picker||!window.google||!google.picker){toast("Cargando el selector de Google; intenta de nuevo");return}
-    const view=new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes("application/json").setOwnedByMe(false).setMode(google.picker.DocsViewMode.LIST);
-    new google.picker.PickerBuilder().addView(view).setOAuthToken(token).setDeveloperKey(API_KEY).setAppId(APP_ID).setTitle("Elige "+FILE).setLocale("es")
-      .setCallback(d=>{
-        if(d.action!==google.picker.Action.PICKED)return;
-        const doc=d.docs&&d.docs[0];if(!doc)return;
-        if(doc.name&&doc.name!==FILE){toast("Elige el archivo "+FILE);return}
-        fid=doc.id;ls.set(FID,fid);ls.set(MODE,"shared");toast("Checklist compartido abierto");sync();
-      }).build().setVisible(true);
+  function ask(){
+    if(url||!$("sheet").classList.contains("hidden"))return;
+    if(Date.now()-(+ls.get("ci_ask2")||0)<10*60000)return;
+    sheet("Activa la sincronización","Pega la dirección del servicio en Ajustes para compartir el avance entre los dos teléfonos.",[
+      {label:"Ir a Ajustes",cls:"btn-1",fn:()=>{go("ajustes");setTimeout(()=>$("urlIn").focus(),250)}},
+      {label:"Ahora no",cls:"btn-3",fn:()=>ls.set("ci_ask2",String(Date.now()))}]);
   }
-  function changed(){
-    if(!ls.get(WANT))return;
-    if(!valid()){expire();return}
-    clearTimeout(timer);show("pending");timer=setTimeout(sync,1200);
-  }
-  async function share(email){
-    if(!valid()){toast("Conecta Drive primero");return}
-    if(!fid)await sync();if(!fid){toast("Primero crea o abre el archivo");return}
-    $("shGo").disabled=true;$("shGo").textContent="Compartiendo…";
-    try{
-      await api(API+"/"+fid+"/permissions?sendNotificationEmail=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"user",role:"writer",emailAddress:email})});
-      toast("Compartido con "+email);$("shMail").value="";
-    }catch(e){if(e.message!=="expired")toast("No se pudo compartir ("+(e.status||"error")+")")}
-    $("shGo").disabled=false;$("shGo").textContent="Compartir";
-  }
-
-  $("sBtn").onclick=()=>valid()?(fid||ls.get(MODE)?sync():firstChoice()):connect();
-  $("outBtn").onclick=()=>sheet("¿Desconectar Drive?","El avance sigue guardado en Drive y en este teléfono. Podrás reconectar cuando quieras.",[{label:"Desconectar",cls:"btn-danger",fn:disconnect},{label:"Cancelar",cls:"btn-3"}]);
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;if(valid())sync();else if(ls.get(WANT)){show("expired","La sesión de Google venció");ask()}else ask()});
-  setInterval(()=>{if(document.visibilityState==="visible"&&valid()&&!busy)sync()},20000);
-  load();
-  if(valid()){sync();if(fromRedirect)toast("Drive conectado")}else if(ls.get(WANT))setTimeout(expire,400);else{show("off");setTimeout(ask,400)}
-  return{changed,share,valid,sync};
+  $("urlGo").onclick=()=>setUrl($("urlIn").value);
+  $("sBtn").onclick=()=>sync();
+  $("copyUrl").onclick=async()=>{try{await navigator.clipboard.writeText(url);toast("Dirección copiada")}catch(e){toast("No se pudo copiar")}};
+  $("outBtn").onclick=()=>sheet("¿Quitar la sincronización?","El avance sigue guardado en el servicio y en este teléfono. Podrás volver a pegar la dirección cuando quieras.",[
+    {label:"Quitar",cls:"btn-danger",fn:()=>{url="";ls.del(URLK);show("off");toast("Sincronización quitada en este teléfono")}},{label:"Cancelar",cls:"btn-3"}]);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;if(url)sync();else ask()});
+  setInterval(()=>{if(document.visibilityState==="visible"&&url&&!busy)sync()},20000);
+  show(url?"saving":"off");
+  if(url)sync();else setTimeout(ask,500);
+  return{changed,sync};
 })();
 
 /* ---------- Eventos ---------- */
@@ -875,8 +764,7 @@ $("colAll").onclick=()=>{
 $("hideDone").onclick=()=>{state.pend=!state.pend;save();renderPlan()};
 $("q").oninput=renderBuscar;
 $("startIn").onchange=e=>{if(!e.target.value)return;state.items._start={d:0,t:Date.now(),v:e.target.value};save();Sync.changed();render();toast("Fecha de ingreso actualizada")};
-$("shGo").onclick=()=>{const m=$("shMail").value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){toast("Escribe un correo válido");$("shMail").focus();return}Sync.share(m)};
-$("reset").onclick=()=>{const n=ALL.filter(i=>isDone(i.id)).length;if(!n){toast("No hay tareas marcadas");return}sheet("¿Reiniciar el checklist?",(n===1?"Se desmarca 1 tarea completada":"Se desmarcan "+n+" tareas completadas")+", también en el otro teléfono si Drive está conectado.",[
+$("reset").onclick=()=>{const n=ALL.filter(i=>isDone(i.id)).length;if(!n){toast("No hay tareas marcadas");return}sheet("¿Reiniciar el checklist?",(n===1?"Se desmarca 1 tarea completada":"Se desmarcan "+n+" tareas completadas")+", también en el otro teléfono si la sincronización está activa.",[
   {label:"Reiniciar",cls:"btn-danger",fn:()=>{const t=Date.now();for(const k in state.items)if(k[0]!=="_"&&state.items[k].d)state.items[k]={d:0,t};save();Sync.changed();render();toast("Checklist reiniciado")}},
   {label:"Cancelar",cls:"btn-3"}])};
 $("exp").onclick=async()=>{
@@ -892,7 +780,7 @@ go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resume
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261205140932";
+const BUILD="20261205225858";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
