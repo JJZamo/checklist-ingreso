@@ -45,7 +45,7 @@ El azul cae en la banda índigo que el skill pide evitar; aquí se usa porque es
 
 ## Craft layer
 
-- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Resumen, Plan, Buscar, Ajustes); días restantes y avance total en el subtítulo de la barra superior dentro de la zona del pulgar, respetando las áreas seguras.
+- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Resumen, Plan, Novedades, Buscar, Ajustes); días restantes y avance total en el subtítulo de la barra superior dentro de la zona del pulgar, respetando las áreas seguras.
 - **Components:** filas de tarea como `role=checkbox` de 52 px mínimo; botones jerarquizados (primario ámbar, secundario superficie, terciario texto, destructivo rojo suave); hojas inferiores para confirmar y para la primera conexión; avisos breves.
 - **Motion:** check con escala y opacidad; entrada de vista con 6 px de desplazamiento; respeta `prefers-reduced-motion`.
 - **Icons:** trazo 1.8, extremos redondos, retícula de 24 px, `currentColor`.
@@ -55,7 +55,7 @@ El azul cae en la banda índigo que el skill pide evitar; aquí se usa porque es
 
 ## Privacy
 
-Sin nombre de la escuela ni del niño. El avance vive en `checklist-ingreso.json` en Google Drive con permiso `drive.file`.
+Sin nombre de la escuela ni del niño. `feed.json` es público: solo resúmenes genéricos (FEED.md). El avance vive en `checklist-ingreso.json` en Google Drive con permiso `drive.file`.
 
 ## Slop audit
 
@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.8.0: pestaña Novedades (newsfeed) que lee `feed.json` del repo: tarjetas con etiqueta, resumen, puntos clave y pendientes; filtros por tema, marca "Nuevo" y globo de no leídas por teléfono, copia sin conexión y botón a la fase relacionada. Formato en FEED.md. Barra de pestañas de 4 a 5.
 - 1.7.0: en Ajustes se pueden agregar tareas propias eligiendo fase y sección; se sincronizan, se marcan como las demás, llevan la etiqueta "Agregada" y se pueden quitar.
 - 1.6.0: la sincronización pasa de Google Drive con selector de archivos a un servicio de Google Apps Script; sin inicio de sesión ni sesiones que vencen. Si no hay dirección configurada, la app lo pide al abrir.
 - 1.5.0: al abrir o volver a la app sin conexión aparece una hoja para conectar o reconectar Drive; "Ahora no" pausa el aviso 10 minutos. Actualización automática con version.json.

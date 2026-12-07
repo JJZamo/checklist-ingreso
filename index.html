@@ -219,8 +219,34 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
 .row .btn{flex:1 1 140px}
 .stack>*+*{margin-top:var(--s2)}
 
+/* ---------- Novedades ---------- */
+.chips{display:flex;gap:var(--s2);overflow-x:auto;margin:0 calc(var(--s4) * -1) var(--s4);padding:0 var(--s4);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font-size:var(--t-sm);font-weight:600}
+.chip[aria-pressed=true]{background:var(--brand-light);color:var(--accent-fg)}
+.feed-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
+.nc{background:var(--surface);border-radius:var(--r);margin-bottom:var(--s3);overflow:hidden}
+.nc>summary{list-style:none;display:block;padding:var(--s4);cursor:pointer;min-height:52px}
+.nc>summary::-webkit-details-marker{display:none}
+.nc>summary:active{background:var(--surface-2)}
+.nc .top{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2);font-size:var(--t-xs);color:var(--faint);font-weight:600}
+.nc .top .tag{margin-right:0}
+.nc h4{margin:0 0 var(--s1);font:700 var(--t-md)/1.35 var(--f-body)}
+.nc .rs{margin:0;color:var(--muted);font-size:var(--t-sm);line-height:1.5}
+.nc .more{display:flex;align-items:center;gap:var(--s1);margin-top:var(--s3);color:var(--accent);font-size:var(--t-sm);font-weight:700}
+.nc .more svg{width:18px;height:18px;transition:transform var(--d) var(--ease)}
+.nc[open] .more svg{transform:rotate(180deg)}
+.nc .body{padding:0 var(--s4) var(--s4);border-top:1px solid var(--border)}
+.nc .body h5{margin:var(--s4) 0 var(--s2);font-size:var(--t-xs);font-weight:700;color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
+.nc .body ul{margin:0;padding-left:var(--s5);color:var(--fg);font-size:var(--t-sm);line-height:1.5}
+.nc .body li+li{margin-top:var(--s2)}
+.nc .go{display:flex;align-items:center;min-height:44px;margin-top:var(--s3);padding:0 var(--s3);border-radius:var(--r);background:var(--surface-2);color:var(--fg);font-size:var(--t-sm);font-weight:700;text-align:left}
+.tag-new{background:var(--accent);color:var(--accent-fg)}
+.tab{position:relative}
+.bdg{position:absolute;top:4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:var(--r-pill);background:var(--accent);color:var(--accent-fg);font-size:10px;font-weight:700;line-height:16px;text-align:center}
+
 /* ---------- Barra de pestañas ---------- */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:oklch(0.21 0.08 270 / .96);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + var(--bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:oklch(0.21 0.08 270 / .96);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + var(--bottom))}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:var(--r);color:var(--faint);font-size:11px;font-weight:600;transition:color var(--d-fast) var(--ease)}
 .tab svg{width:24px;height:24px}
 .tab[aria-current=page]{color:var(--accent)}
@@ -275,6 +301,14 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
     <button class="toggle" id="hideDone" role="switch" aria-checked="false"><span>Ocultar las completadas</span><span class="sw" aria-hidden="true"></span></button>
     <div class="plan-tools"><span class="meta" id="grpInfo"></span><button class="linkbtn" id="colAll">Contraer todo</button></div>
     <div id="groups"></div>
+  </section>
+
+  <section class="view hidden" id="v-novedades" aria-labelledby="h-nov">
+    <h2 id="h-nov">Novedades</h2>
+    <p class="lede">Resúmenes de los documentos y comunicados que se van recibiendo.</p>
+    <div class="chips hidden" id="nChips" role="group" aria-label="Filtrar por tema"></div>
+    <div class="feed-tools"><span class="meta" id="nInfo"></span><button class="linkbtn" id="nRef">Actualizar</button></div>
+    <div id="nList"></div>
   </section>
 
   <section class="view hidden" id="v-buscar" aria-labelledby="h-buscar">
@@ -335,6 +369,7 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
 <nav class="tabs" aria-label="Secciones">
   <button class="tab" data-v="resumen" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5 15.5l4.5-4.5 3.5 3 6-7"/><path d="M15.5 7H19v3.5"/></svg>Resumen</button>
   <button class="tab" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4M8 13.5h3M8 16.5h6"/></svg>Plan</button>
+  <button class="tab" data-v="novedades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11.5a1.5 1.5 0 0 1 1.5 1.5v14H7a2 2 0 0 1-2-2z"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2h-1"/><path d="M8.5 8.5h6M8.5 12h6M8.5 15.5h4"/></svg>Novedades<span class="bdg hidden" id="nBdg" aria-hidden="true"></span></button>
   <button class="tab" data-v="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Buscar</button>
   <button class="tab" data-v="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</button>
 </nav>
@@ -701,14 +736,17 @@ function render(){
   if(state.view==="resumen")renderResumen();
   if(state.view==="plan")renderPlan();
   if(state.view==="buscar")renderBuscar();
+  if(state.view==="novedades"&&typeof Feed!=="undefined")Feed.paint();
   $("startIn").value=startDate();
 }
 function go(v,ph){
+  const was=state.view;
   if(ph)state.phase=ph;
   state.view=v;save();
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("hidden",s.id!=="v-"+v));
   document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));
   render();scrollTo({top:0});
+  if(typeof Feed!=="undefined"){if(v==="novedades"&&was!=="novedades")Feed.open();else Feed.badge()}
 }
 
 /* ---------- Hoja inferior y avisos ---------- */
@@ -791,6 +829,66 @@ const Sync=(function(){
   return{changed,sync};
 })();
 
+/* ---------- Novedades ----------
+   Lee feed.json del mismo sitio (público: solo resúmenes genéricos). Guarda la última copia
+   para verla sin conexión y marca como "Nuevo" lo que este teléfono aún no ha abierto. */
+const Feed=(function(){
+  const FK="ci_feed",SK="ci_feed_seen";
+  const str=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
+  const list=(v,n,m)=>Array.isArray(v)?v.map(x=>str(x,m)).filter(Boolean).slice(0,n):[];
+  function norm(raw){
+    const a=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.items)?raw.items:[]);
+    return a.map(r=>r&&typeof r==="object"?{
+      id:str(r.id,60),fecha:/^\d{4}-\d{2}-\d{2}$/.test(r.fecha||"")?r.fecha:"",etiqueta:str(r.etiqueta,24),
+      titulo:str(r.titulo,140),resumen:str(r.resumen,500),puntos:list(r.puntos,12,300),pendientes:list(r.pendientes,12,300),
+      fase:DATA.some(p=>p.id===r.fase)?r.fase:""
+    }:null).filter(r=>r&&r.id&&r.titulo).sort((x,y)=>(y.fecha>x.fecha?1:y.fecha<x.fecha?-1:0)||(y.id>x.id?1:-1));
+  }
+  let items=[];try{items=norm(JSON.parse(ls.get(FK)||"[]"))}catch(e){}
+  let seen=new Set();try{seen=new Set(JSON.parse(ls.get(SK)||"[]"))}catch(e){}
+  let fresh=new Set(),tag="",at="",bad=false,busy=false;
+  const unseen=()=>items.filter(i=>!seen.has(i.id));
+  function badge(){
+    const n=state.view==="novedades"?0:unseen().length,b=$("nBdg");
+    b.textContent=n>9?"9+":n;b.classList.toggle("hidden",!n);
+  }
+  function markSeen(){
+    unseen().forEach(i=>{fresh.add(i.id);seen.add(i.id)});
+    ls.set(SK,JSON.stringify([...seen].slice(-500)));badge();
+  }
+  function paint(){
+    const tags=[...new Set(items.map(i=>i.etiqueta).filter(Boolean))];
+    if(tag&&!tags.includes(tag))tag="";
+    const ch=$("nChips");ch.classList.toggle("hidden",tags.length<2);
+    ch.innerHTML=tags.length<2?"":[""].concat(tags).map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t===tag}">${t?esc(t):"Todo"}</button>`).join("");
+    const shown=items.filter(i=>!tag||i.etiqueta===tag);
+    $("nInfo").textContent=(bad?"Sin conexión · última copia":at?"Actualizado a las "+at:"")+(shown.length?(bad||at?" · ":"")+shown.length+(shown.length===1?" nota":" notas"):"");
+    const opened=new Set([...document.querySelectorAll("#nList .nc[open]")].map(d=>d.dataset.id));
+    $("nList").innerHTML=shown.length?shown.map(i=>{
+      const det=i.puntos.length||i.pendientes.length||i.fase;
+      return `<details class="nc" data-id="${esc(i.id)}"${opened.has(i.id)?" open":""}><summary><div class="top">${fresh.has(i.id)?'<span class="tag tag-new">Nuevo</span>':""}${i.etiqueta?`<span class="tag">${esc(i.etiqueta)}</span>`:""}${i.fecha?`<span>${esc(fmt(i.fecha))}</span>`:""}</div><h4>${esc(i.titulo)}</h4>${i.resumen?`<p class="rs">${esc(i.resumen)}</p>`:""}${det?`<span class="more">Ver detalle<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>`:""}</summary>${det?`<div class="body">${i.puntos.length?`<h5>Puntos clave</h5><ul>${i.puntos.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}${i.pendientes.length?`<h5>Qué hacer</h5><ul>${i.pendientes.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}${i.fase?`<button class="go" data-ph="${i.fase}">Ir a la fase ${DATA.findIndex(p=>p.id===i.fase)+1} · ${esc(SHORT[i.fase])}</button>`:""}</div>`:""}</details>`;
+    }).join(""):`<div class="list"><div class="empty"><b>Sin novedades todavía</b>Aquí aparecerán los resúmenes de los documentos que se reciban.</div></div>`;
+  }
+  async function load(manual){
+    if(busy)return;busy=true;
+    try{
+      const r=await fetch("feed.json?ts="+Date.now(),{cache:"no-store"});
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      const raw=await r.json();items=norm(raw);ls.set(FK,JSON.stringify(items));bad=false;
+      at=new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"});
+      if(state.view==="novedades")markSeen();else badge();
+      if(manual)toast(items.length?"Novedades actualizadas":"Sin novedades por ahora");
+    }catch(e){bad=true;if(manual)toast("No se pudo actualizar; se muestra la última copia")}
+    busy=false;if(state.view==="novedades")paint();
+  }
+  function open(){fresh=new Set();markSeen();paint();load()}
+  $("nRef").onclick=()=>load(true);
+  $("nChips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;tag=b.dataset.t;paint()};
+  $("nList").onclick=e=>{const g=e.target.closest(".go");if(g)go("plan",g.dataset.ph)};
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")load()});
+  return{open,paint,badge,load};
+})();
+
 /* ---------- Agregar tareas ---------- */
 function fillGroups(){
   const ph=DATA.find(p=>p.id===$("addPh").value)||DATA[0],keep=$("addGr").value;
@@ -847,12 +945,13 @@ $("exp").onclick=async()=>{
 $("imp").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);let inc=o.items||{};if(o.done){inc={};for(const k in o.done)inc[k]={d:1,t:o.done[k]}}state.items=merge(state.items,inc);save();Sync.changed();render();toast("Respaldo importado")}catch(err){toast("Archivo no válido")}});e.target.value=""};
 
-go(["resumen","plan","buscar","ajustes"].includes(state.view)?state.view:"resumen");
+go(["resumen","plan","novedades","buscar","ajustes"].includes(state.view)?state.view:"resumen");
+Feed.badge();if(state.view!=="novedades")Feed.load();
 
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261205235625";
+const BUILD="20261207191609";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
