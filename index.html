@@ -219,6 +219,21 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
 .row .btn{flex:1 1 140px}
 .stack>*+*{margin-top:var(--s2)}
 
+/* ---------- Animación de inicio ---------- */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity 320ms var(--ease),visibility 0s linear 320ms}
+.splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.sp-in{display:grid;justify-items:center;gap:var(--s5);padding:0 var(--s5);text-align:center}
+.sp-rail{display:grid;grid-template-columns:repeat(5,44px);gap:var(--s1)}
+.sp-seg{position:relative;height:10px;border-radius:5px;background:oklch(0.95 0.025 275 / .14);overflow:hidden;opacity:0;animation:sp-pop 300ms var(--ease) forwards;animation-delay:calc(var(--i) * 90ms + 80ms)}
+.sp-seg i{position:absolute;inset:0;border-radius:5px;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:sp-fill 420ms var(--ease) forwards;animation-delay:calc(var(--i) * 170ms + 420ms)}
+.sp-seg:last-child i{background:var(--brand-light)}
+.sp-t{margin:0;font:800 var(--t-xl)/1.15 var(--f-display);letter-spacing:-.01em;opacity:0;animation:sp-up 420ms var(--ease) 260ms forwards}
+.sp-d{margin:0;color:var(--muted);font-size:var(--t-sm);font-variant-numeric:tabular-nums;opacity:0;animation:sp-up 420ms var(--ease) 700ms forwards}
+.sp-d b{color:var(--accent);font-weight:700}
+@keyframes sp-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sp-fill{to{transform:scaleX(1)}}
+@keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 /* ---------- Novedades ---------- */
 .chips{display:flex;gap:var(--s2);overflow-x:auto;margin:0 calc(var(--s4) * -1) var(--s4);padding:0 var(--s4);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -265,6 +280,14 @@ details.tbl th{color:var(--faint);font-weight:600;font-size:var(--t-xs)}
 </head>
 <body>
 <script>if(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("is-standalone")</script>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <div class="sp-rail"><span class="sp-seg" style="--i:0"><i></i></span><span class="sp-seg" style="--i:1"><i></i></span><span class="sp-seg" style="--i:2"><i></i></span><span class="sp-seg" style="--i:3"><i></i></span><span class="sp-seg" style="--i:4"><i></i></span></div>
+    <h1 class="sp-t">Ingreso a Nursery</h1>
+    <p class="sp-d" id="spD"></p>
+  </div>
+</div>
 
 <header class="appbar">
   <div class="appbar-row">
@@ -948,10 +971,21 @@ $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
 go(["resumen","plan","novedades","buscar","ajustes"].includes(state.view)?state.view:"resumen");
 Feed.badge();if(state.view!=="novedades")Feed.load();
 
+/* ---------- Animación de inicio ----------
+   Dura unos 2 s al abrir la app; un toque la salta. Con movimiento reducido no se muestra. */
+(function(){
+  const sp=$("splash");if(!sp)return;
+  const end=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),400)};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||/[?&]v=/.test(location.search)){sp.remove();return}
+  const days=Math.round((D(startDate())-today)/864e5);
+  $("spD").innerHTML=days>0?`Faltan <b>${days}</b> ${days===1?"día":"días"}`:"Ya empezó el ingreso";
+  sp.onclick=end;setTimeout(end,2100);
+})();
+
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261207191609";
+const BUILD="20261207194605";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
