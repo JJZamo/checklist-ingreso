@@ -1,3 +1,27 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "n-20261207-01",
+      "fecha": "2026-12-07",
+      "etiqueta": "Calendario",
+      "titulo": "Fin de ciclo en diciembre y reinscripción anticipada",
+      "resumen": "El aviso de la escuela trae las actividades de cierre de diciembre y una fecha límite para apartar lugar en el siguiente ciclo con el precio anterior.",
+      "puntos": [
+        "15 dic: festival y concierto de Navidad a las 9:00; los alumnos llegan a las 8:00.",
+        "16 dic: último día para entregar los juguetes de la piñata, en bolsa con nombre completo y grupo. La aportación es voluntaria.",
+        "17 dic: posadas con visita de Santa y los Reyes; último día del servicio extraescolar.",
+        "18 dic: último día de clases, con salida escalonada. El aviso dice 11:00 p.m. en una parte y 11:00 a.m. en otra, así que parece un error de dedazo.",
+        "Las piñatas no llevan dulces por lineamientos de la SEP: se llenan con pelotas que los niños cambian por juguetes sencillos en el salón.",
+        "30 dic: último día de la reinscripción anticipada para el ciclo 2027-2028, al precio de inscripción del ciclo 2025-2026.",
+        "El horario escolar termina oficialmente a las 11:00 a.m., según el aviso."
+      ],
+      "pendientes": [
+        "Confirmar si estas actividades aplican a Nursery, que ingresa en enero.",
+        "Confirmar la hora exacta de salida del 18 de diciembre.",
+        "Preguntar si la reinscripción anticipada aplica a un alumno que apenas ingresa y cuál es su costo.",
+        "Pedir los detalles del proceso de reinscripción, que están en un enlace aparte."
+      ],
+      "fase": "f1"
+    }
+  ]
 }
