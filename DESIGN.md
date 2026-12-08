@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.11.0: respuestas por pregunta. Cada pregunta (texto que empieza con ¿) tiene un lápiz en el Plan que abre una hoja para anotar lo que respondieron; guardar una respuesta marca la pregunta como lista. Las respuestas se sincronizan en el mismo registro de la tarea (campos `a` y `ad`, hasta 600 caracteres), se ven bajo la pregunta y en Resumen > Respuestas, agrupadas por sección, y también las encuentra Buscar. No cambia el servicio de Apps Script. Las respuestas viven en el teléfono y en el servicio privado, nunca en el repo público.
 - 1.10.0: 11 preguntas nuevas en la fase 1 (materiales, horario, botella, siesta, reposición, lavado de manos, tolerancia de salida, plataformas, Communication Book, reunión de seguimiento) y sección genérica "Salud y emergencias médicas" (sin datos de salud del niño: el repo es público). Migración única que tacha las 7 preguntas que se quitaron.
 - 1.9.0: animación de inicio de unos 2 s: el riel de cinco fases se llena de amarillo, aparece el título y la cuenta regresiva. Un toque la salta; no se muestra con movimiento reducido ni tras una actualización automática.
 - 1.8.0: pestaña Novedades (newsfeed) que lee `feed.json` del repo: tarjetas con etiqueta, resumen, puntos clave y pendientes; filtros por tema, marca "Nuevo" y globo de no leídas por teléfono, copia sin conexión y botón a la fase relacionada. Formato en FEED.md. Barra de pestañas de 4 a 5.
