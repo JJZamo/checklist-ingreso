@@ -452,6 +452,7 @@ const DATA = [
    {t:"¿El triciclo o bicicleta se queda en la escuela? ¿Requiere casco?"},
    {t:"¿Necesita mochila y lonchera?", n:"No están en la lista oficial de Nursery"},
    {t:"Si no ha cursado otro grado, ¿queda exento de boletas y baja SEP?"},
+   {t:"¿Cuándo debemos entregar los materiales de la lista?"},
   ]},
   {name:"Preguntas · Rutina diaria y alimentación", items:[
    {t:"¿Cuál es el horario detallado de actividades de Nursery?"},
@@ -461,6 +462,9 @@ const DATA = [
    {t:"¿Dónde duerme la siesta? ¿Sábana, almohada o solo cobija?"},
    {t:"¿Qué sucede si no quiere dormir o comer?"},
    {t:"¿Cómo informan cuánto comió y cuánto durmió?"},
+   {t:"¿El horario publicado en la página de la escuela es el vigente?", n:"Entrada de 8:00 a 9:00 h y salida de 13:00 a 13:30 h"},
+   {t:"¿Tiene acceso a su botella de agua durante toda la jornada?"},
+   {t:"¿Están acompañados durante todo el periodo de siesta?"},
   ]},
   {name:"Preguntas · Higiene y control de esfínteres", items:[
    {t:"Si ya no usa pañal, ¿hay que enviar los 30 pañales semanales?"},
@@ -468,6 +472,8 @@ const DATA = [
    {t:"¿Cómo acompañan el proceso de dejar el pañal?"},
    {t:"¿Quién se encarga de los cambios de ropa y la higiene?"},
    {t:"¿Las mudas, el set de alimentación y la cobija se quedan en la escuela o regresan?"},
+   {t:"¿Cómo avisan cuando hay que reponer pañales, toallitas húmedas o crema?"},
+   {t:"¿Los ayudan a lavarse las manos antes y después de comer?"},
   ]},
   {name:"Preguntas · Seguridad y comunicación", items:[
    {t:"¿Cómo es la entrega y recepción diaria en Nursery?"},
@@ -477,6 +483,10 @@ const DATA = [
    {t:"¿Cuál es el medio de comunicación directa con sus maestras?"},
    {t:"¿Qué protocolo hay para accidentes, fiebre, enfermedad o medicamentos?"},
    {t:"¿Nos comparten el calendario escolar definitivo y el directorio?"},
+   {t:"¿La tolerancia de 15 minutos para la salida también aplica a Nursery?"},
+   {t:"¿Cómo y cuándo nos dan los accesos a las plataformas y las indicaciones para usarlas?"},
+   {t:"¿Cuándo nos entregan el Communication Book y cómo se usa en Nursery?"},
+   {t:"¿Podemos reunirnos después de las primeras semanas para ver cómo va la adaptación?"},
   ]},
   {name:"Preguntas · Cuidado extraescolar (si aplica)", items:[
    {t:"¿Hay disponibilidad para ingresar al servicio en enero?"},
@@ -488,6 +498,13 @@ const DATA = [
    {t:"¿Podemos recogerlo antes de las 18:00 h?"},
    {t:"¿Cómo se contrata y qué periodo cubre la tarifa semestral?"},
    {t:"¿Admiten niños de Nursery en Mini Movers? (opcional, después de la adaptación)"},
+  ]},
+  {name:"Preguntas · Salud y emergencias médicas", items:[
+   {t:"¿Podemos reunirnos con enfermería y sus maestras antes de que ingrese?"},
+   {t:"¿Se puede dejar en la escuela un medicamento de emergencia prescrito? ¿Qué documentación médica se necesita?"},
+   {t:"¿Quién está capacitado y autorizado para administrarlo en una emergencia?"},
+   {t:"¿Qué medidas evitan que los niños compartan alimentos o haya contaminación cruzada, incluidos cumpleaños y celebraciones?"},
+   {t:"¿Hay enfermería durante toda la jornada, incluido el cuidado extraescolar?"},
   ]},
  ]},
  {id:"f2", title:"Compras y pagos", start:"2026-12-12", end:"2026-12-18", groups:[
@@ -971,6 +988,14 @@ $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{
 go(["resumen","plan","novedades","buscar","ajustes"].includes(state.view)?state.view:"resumen");
 Feed.badge();if(state.view!=="novedades")Feed.load();
 
+/* ---------- Migración única (8 dic 2026) ----------
+   Tacha las preguntas que se quitaron de la lista. Corre una vez por teléfono y no vuelve a tocar nada. */
+(function(){
+  const K="ci_mig_20261208";if(ls.get(K))return;
+  ["f1-2-7","f1-3-5","f1-3-6","f1-4-2","f1-4-3","f1-4-8","f1-5-1"].forEach(id=>{if(!isDone(id))setItem(id,true)});
+  ls.set(K,"1");
+})();
+
 /* ---------- Animación de inicio ----------
    Dura unos 2 s al abrir la app; un toque la salta. Con movimiento reducido no se muestra. */
 (function(){
@@ -985,7 +1010,7 @@ Feed.badge();if(state.view!=="novedades")Feed.load();
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261207194605";
+const BUILD="20261208174721";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;
