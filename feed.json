@@ -1,6 +1,28 @@
 {
   "items": [
     {
+      "id": "n-20261209-01",
+      "fecha": "2026-12-09",
+      "etiqueta": "Pagos",
+      "titulo": "Reinscripción anticipada 2027-2028: condiciones y otros avisos",
+      "resumen": "El sitio de la escuela detalla el programa de reinscripción anticipada y suma una campaña navideña y un recordatorio de salud. Las fechas de diciembre coinciden con la nota anterior.",
+      "puntos": [
+        "Precio congelado: la inscripción 2027-2028 se paga al precio del ciclo 2025-2026.",
+        "Opción de apartar con 30% y liquidar el resto en junio de 2027.",
+        "Opción de pagar la inscripción en 12 meses sin intereses.",
+        "Fecha límite: 30 de diciembre de 2026. El detalle y el trámite están en un enlace de Drive.",
+        "Campaña navideña: donación de artículos de despensa para el personal de limpieza y mantenimiento. Los detalles están en otro enlace.",
+        "Salud: si el niño tiene síntomas respiratorios, debe quedarse en casa hasta recuperarse.",
+        "El sitio también enlaza las fechas importantes del primer trimestre y el menú del servicio extraescolar de diciembre, pero ambos parecen apuntar al mismo enlace."
+      ],
+      "pendientes": [
+        "Confirmar si la reinscripción anticipada aplica a un alumno de nuevo ingreso y con qué costo.",
+        "Abrir el enlace de fechas importantes del primer trimestre y revisar que sea el correcto.",
+        "Pedir el menú del servicio extraescolar si se va a usar."
+      ],
+      "fase": "f1"
+    },
+    {
       "id": "n-20261207-01",
       "fecha": "2026-12-07",
       "etiqueta": "Calendario",
