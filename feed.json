@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "id": "n-20261211-01",
+      "fecha": "2026-12-11",
+      "etiqueta": "Calendario",
+      "titulo": "Cierre anticipado del servicio extraescolar y del comedor",
+      "resumen": "La escuela adelanta un día el cierre por trabajos de construcción en las instalaciones. El último día del servicio extraescolar y del comedor será el 16 de diciembre, no el 17.",
+      "puntos": [
+        "Miércoles 16 dic: último día del servicio extraescolar y del comedor, para todos los niveles, de Preescolar a Preparatoria.",
+        "Jueves 17 dic: ya no habrá servicio extraescolar ni comedor por trabajos de construcción y adecuación con personal externo.",
+        "Corrige la nota del 7 de diciembre, que ponía el 17 de diciembre como último día del servicio extraescolar.",
+        "Los trabajos buscan dejar listas las instalaciones para las actividades del periodo vacacional."
+      ],
+      "pendientes": [
+        "Si se iba a usar el comedor o el servicio extraescolar el 17 de diciembre, organizar otra opción.",
+        "Confirmar si las clases del 17 y 18 de diciembre se mantienen, porque el aviso solo habla del servicio extraescolar y del comedor."
+      ],
+      "fase": "f1"
+    },
+    {
       "id": "n-20261209-01",
       "fecha": "2026-12-09",
       "etiqueta": "Pagos",
