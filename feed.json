@@ -1,6 +1,23 @@
 {
   "items": [
     {
+      "id": "n-20261211-02",
+      "fecha": "2026-12-11",
+      "etiqueta": "Aprendizaje",
+      "titulo": "Boletín de diciembre: la experiencia de aprendizaje en la escuela",
+      "resumen": "Comunicado periódico en el que la escuela explica su enfoque de aprendizaje y comparte logros de los alumnos. Este número es un índice con cinco temas, cada uno con un enlace a su detalle.",
+      "puntos": [
+        "Objetivo del año: construir una comprensión compartida con las familias de lo que significa aprender en la escuela.",
+        "Los comunicados periódicos incluirán logros de los alumnos, el enfoque de aprendizaje y ejemplos de cómo se ve en las aulas.",
+        "Temas de este número: Good Struggle, el aprendizaje como proceso, excelencia académica, aprendizaje de alto impacto y el perfil del estudiante.",
+        "El contenido de cada tema está en enlaces aparte; el PDF solo trae el índice, sin fechas ni acciones."
+      ],
+      "pendientes": [
+        "Abrir los enlaces, sobre todo el perfil del estudiante, para conocer el enfoque educativo antes del ingreso en enero."
+      ],
+      "fase": "f1"
+    },
+    {
       "id": "n-20261211-01",
       "fecha": "2026-12-11",
       "etiqueta": "Calendario",
