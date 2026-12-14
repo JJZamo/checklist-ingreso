@@ -280,9 +280,68 @@ textarea.input{display:block;min-height:120px;padding:var(--s3) var(--s4);line-h
 .tab{position:relative}
 .bdg{position:absolute;top:4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:var(--r-pill);background:var(--accent);color:var(--accent-fg);font-size:10px;font-weight:700;line-height:16px;text-align:center}
 
+/* ---------- Calendario ---------- */
+.ct-vac{--c:oklch(0.89 0.18 96)}
+.ct-consejo{--c:oklch(0.86 0.06 275)}
+.ct-suspension{--c:oklch(0.72 0.02 270)}
+.ct-inicio,.ct-fin{--c:oklch(0.78 0.15 150)}
+.ct-family{--c:oklch(0.72 0.15 25)}
+.ct-orientacion,.ct-graduacion{--c:oklch(0.74 0.12 245)}
+.ct-plus{--c:oklch(0.72 0.12 305)}
+.ct-nursery{--c:oklch(0.82 0.09 345)}
+.ct-mio{--c:var(--fg)}
+.cal-hero{display:flex;align-items:center;gap:var(--s4);background:var(--surface);border-radius:var(--r);padding:var(--s4)}
+.cal-hero .big{flex:none;min-width:72px;text-align:center;font:600 40px/1 var(--f-body);letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.cal-hero .big small{display:block;margin-top:4px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.cal-hero p{margin:0;font-size:var(--t-sm);color:var(--muted);line-height:1.45}
+.cal-hero p b{color:var(--fg)}
+.ev{display:flex;align-items:flex-start;gap:var(--s3);width:100%;text-align:left;padding:var(--s3) var(--s4);min-height:56px;border-top:1px solid var(--border)}
+.list .ev:first-child{border-top:0}
+button.ev:active{background:var(--surface-2)}
+.ev .dt{flex:none;width:44px;text-align:center;line-height:1.1}
+.ev .dt b{display:block;font-size:var(--t-lg);font-weight:700;font-variant-numeric:tabular-nums}
+.ev .dt span{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.03em}
+.ev .bar{flex:none;align-self:stretch;width:4px;border-radius:2px;background:var(--c)}
+.ev .tx{flex:1}
+.ev .tt{display:block;font-weight:600;line-height:1.35}
+.ev .tt s{color:var(--faint)}
+.ev small{display:block;margin-top:2px;color:var(--muted);font-size:var(--t-xs);line-height:1.4}
+.ev .in{flex:none;align-self:center;font-size:var(--t-xs);font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.ev .in[data-hoy]{color:var(--accent)}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s5) 0 var(--s2)}
+.mnav h3{margin:0;font:800 var(--t-lg)/1.2 var(--f-display);color:var(--fg)}
+.mnav button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);color:var(--muted)}
+.mnav button:active{background:var(--surface)}
+.mnav button:disabled{opacity:.3}
+.mnav svg{width:22px;height:22px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;background:var(--surface);border-radius:var(--r);padding:var(--s2)}
+.grid .wd{padding:4px 0 6px;text-align:center;font-size:11px;font-weight:700;color:var(--faint)}
+.dc{position:relative;height:48px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:var(--t-sm);font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}
+.dc:active{background:var(--surface-2)}
+.dc[data-we]{color:var(--faint);font-weight:500}
+.dc[data-fill]{background:var(--surface-2);box-shadow:inset 0 -4px 0 var(--c)}
+.dc[data-fill] .n{color:var(--c)}
+.dc[data-fill][data-we] .n{opacity:.7}
+.dc[data-ring]{box-shadow:inset 0 0 0 1.5px var(--c)}
+.dc[data-dash]{outline:1.5px dashed var(--c);outline-offset:-3px}
+.dc[data-hoy] .n{display:grid;place-items:center;width:26px;height:22px;border-radius:var(--r-pill);background:var(--accent);color:var(--accent-fg)}
+.dc[aria-pressed=true]{background:var(--brand-light);color:var(--accent-fg)}
+.dc[aria-pressed=true] .mk i{box-shadow:0 0 0 1px var(--accent-fg)}
+.dc .mk{display:flex;gap:3px;height:5px}
+.dc .mk i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.dc.pad{visibility:hidden}
+.day{margin-top:var(--s3)}
+.day h4{margin:0 0 var(--s2);font-size:var(--t-sm);font-weight:700;color:var(--muted)}
+.day h4::first-letter{text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:var(--s3) 0 0;padding:0;list-style:none;font-size:var(--t-xs);color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ics{display:grid;gap:var(--s2);margin-top:var(--s5)}
+.ics p{margin:0 0 var(--s2);color:var(--muted);font-size:var(--t-sm)}
+
 /* ---------- Barra de pestañas ---------- */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:oklch(0.21 0.08 270 / .96);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + var(--bottom))}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:var(--r);color:var(--faint);font-size:11px;font-weight:600;transition:color var(--d-fast) var(--ease)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:oklch(0.21 0.08 270 / .96);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);padding:6px var(--s2) calc(6px + var(--bottom))}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:var(--r);color:var(--faint);font-size:10.5px;letter-spacing:-.01em;font-weight:600;transition:color var(--d-fast) var(--ease)}
 .tab svg{width:24px;height:24px}
 .tab[aria-current=page]{color:var(--accent)}
 .tab:active{background:var(--surface)}
@@ -361,6 +420,25 @@ textarea.input{display:block;min-height:120px;padding:var(--s3) var(--s4);line-h
     <div id="nList"></div>
   </section>
 
+  <section class="view hidden" id="v-calendario" aria-labelledby="h-cal">
+    <h2 id="h-cal">Calendario</h2>
+    <p class="lede" id="cInfo">Ciclo escolar y fechas del checklist.</p>
+    <div class="cal-hero" id="cHero"></div>
+    <h3>Lo que viene</h3>
+    <div class="list" id="cNext"></div>
+    <div class="mnav"><button id="mPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h3 id="mTitle" aria-live="polite"></h3><button id="mNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="grid" id="mGrid" role="grid"></div>
+    <div class="day" id="mDay"></div>
+    <ul class="legend" id="cLegend"></ul>
+    <button class="toggle" id="cAll" role="switch" aria-checked="false"><span>Mostrar fechas de otros niveles</span><span class="sw" aria-hidden="true"></span></button>
+    <div class="ics set">
+      <p>Agrega las fechas al calendario del teléfono para recibir avisos sin abrir la app.</p>
+      <button class="btn btn-1 btn-w" id="icsSub">Suscribirse al calendario escolar</button>
+      <button class="btn btn-2 btn-w" id="icsDl">Descargar archivo (.ics)</button>
+      <p class="meta" style="margin:var(--s1) 0 0">La suscripción se actualiza sola cuando cambie el calendario. El archivo es una copia de hoy e incluye la fecha de ingreso y las tareas con fecha.</p>
+    </div>
+  </section>
+
   <section class="view hidden" id="v-buscar" aria-labelledby="h-buscar">
     <h2 id="h-buscar">Buscar</h2>
     <label class="field"><span>Tarea, pregunta o artículo</span><input class="input" id="q" type="search" autocomplete="off" enterkeyhint="search"></label>
@@ -388,6 +466,7 @@ textarea.input{display:block;min-height:120px;padding:var(--s3) var(--s4);line-h
       <h3 style="margin:0 0 var(--s3)">Agregar una tarea</h3>
       <label class="field"><span>Tarea</span><input class="input" id="addTx" type="text" maxlength="200" autocomplete="off" placeholder="Ej. Comprar segundo par de tenis"></label>
       <label class="field"><span>Nota (opcional)</span><input class="input" id="addNt" type="text" maxlength="200" autocomplete="off"></label>
+      <label class="field"><span>Fecha (opcional, aparece en Fechas)</span><input class="input" id="addFe" type="date"></label>
       <div class="two">
         <label class="field"><span>Fase</span><select class="input sel" id="addPh"></select></label>
         <label class="field"><span>Sección</span><select class="input sel" id="addGr"></select></label>
@@ -420,6 +499,7 @@ textarea.input{display:block;min-height:120px;padding:var(--s3) var(--s4);line-h
   <button class="tab" data-v="resumen" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5 15.5l4.5-4.5 3.5 3 6-7"/><path d="M15.5 7H19v3.5"/></svg>Resumen</button>
   <button class="tab" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4M8 13.5h3M8 16.5h6"/></svg>Plan</button>
   <button class="tab" data-v="novedades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11.5a1.5 1.5 0 0 1 1.5 1.5v14H7a2 2 0 0 1-2-2z"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2h-1"/><path d="M8.5 8.5h6M8.5 12h6M8.5 15.5h4"/></svg>Novedades<span class="bdg hidden" id="nBdg" aria-hidden="true"></span></button>
+  <button class="tab" data-v="calendario" aria-label="Calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".9" fill="currentColor"/><circle cx="12" cy="14.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".9" fill="currentColor"/></svg>Fechas</button>
   <button class="tab" data-v="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Buscar</button>
   <button class="tab" data-v="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</button>
 </nav>
@@ -673,7 +753,7 @@ function customList(){
 }
 function rebuild(){
   DATA.forEach(ph=>ph.groups.forEach(g=>{g.items=g.base.slice()}));
-  customList().forEach(r=>{const ph=DATA.find(p=>p.id===r.p),g=ph.groups[Math.min(Math.max(+r.g||0,0),ph.groups.length-1)];g.items.push({id:r.id,t:r.x,n:r.n||"",added:1})});
+  customList().forEach(r=>{const ph=DATA.find(p=>p.id===r.p),g=ph.groups[Math.min(Math.max(+r.g||0,0),ph.groups.length-1)];g.items.push({id:r.id,t:r.x,n:[r.f?"Fecha: "+fmt(r.f):"",r.n||""].filter(Boolean).join(" · "),added:1,f:r.f||""})});
   ALL=DATA.flatMap(ph=>ph.groups.flatMap(g=>g.items.map(it=>Object.assign(it,{ph,g}))));
 }
 const CHECK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-fg)"><path d="M3 7.3l2.6 2.6L11 4.4"/></svg>';
@@ -700,6 +780,7 @@ function clean(r){
   if(r.n)o.n=String(r.n).slice(0,200);
   if(r.a)o.a=String(r.a).slice(0,600);
   if(r.ad)o.ad=String(r.ad).slice(0,10);
+  if(r.f&&/^\d{4}-\d{2}-\d{2}$/.test(r.f))o.f=r.f;
   if(r.p)o.p=String(r.p).slice(0,3);
   if(r.g!==undefined)o.g=Math.max(0,Math.min(30,+r.g||0));
   if(r.c)o.c=+r.c||0;
@@ -856,6 +937,7 @@ function render(){
   if(state.view==="plan")renderPlan();
   if(state.view==="buscar")renderBuscar();
   if(state.view==="novedades"&&typeof Feed!=="undefined")Feed.paint();
+  if(state.view==="calendario"&&typeof Cal!=="undefined")Cal.paint();
   $("startIn").value=startDate();
 }
 function go(v,ph){
@@ -866,6 +948,7 @@ function go(v,ph){
   document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));
   render();scrollTo({top:0});
   if(typeof Feed!=="undefined"){if(v==="novedades"&&was!=="novedades")Feed.open();else Feed.badge()}
+  if(typeof Cal!=="undefined"&&v==="calendario"&&was!=="calendario")Cal.load();
 }
 
 /* ---------- Hoja inferior y avisos ---------- */
@@ -1020,6 +1103,136 @@ const Feed=(function(){
   return{open,paint,badge,load};
 })();
 
+/* ---------- Calendario ----------
+   Lee calendario.json del mismo sitio (público: etiquetas genéricas, ver CALENDARIO.md) y lo mezcla
+   con las fechas propias del checklist: ingreso, cierre de cada fase y tareas agregadas con fecha. */
+const Cal=(function(){
+  const CK="ci_cal",FIRST="2026-08",LAST="2027-07",VIEW0="2027-01";
+  const TIPOS={
+    vacaciones:{c:"ct-vac",n:"Vacaciones",m:"fill",off:1},
+    family:{c:"ct-family",n:"Family Conference",m:"fill"},
+    consejo:{c:"ct-consejo",n:"Consejo técnico",m:"ring",off:1},
+    suspension:{c:"ct-suspension",n:"Suspensión de labores",m:"dash",off:1},
+    inicio:{c:"ct-inicio",n:"Inicio y fin de trimestre",m:"dot"},
+    fin:{c:"ct-fin",n:"",m:"dot"},
+    orientacion:{c:"ct-orientacion",n:"Orientación y graduaciones",m:"dot"},
+    graduacion:{c:"ct-graduacion",n:"",m:"dot"},
+    plus:{c:"ct-plus",n:"Programa complementario",m:"dot"},
+    nursery:{c:"ct-nursery",n:"Nursery",m:"dot"},
+    mio:{c:"ct-mio",n:"Del checklist",m:"dot"}
+  };
+  const NIV=["todos","preescolar","prepa"];
+  const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+  const str=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
+  function norm(raw){
+    const a=raw&&Array.isArray(raw.eventos)?raw.eventos:[];
+    return a.map(r=>r&&okD(r.inicio)&&TIPOS[r.tipo]&&r.tipo!=="mio"?{
+      id:str(r.id,40)||r.inicio+r.tipo,inicio:r.inicio,fin:okD(r.fin)&&r.fin>=r.inicio?r.fin:r.inicio,tipo:r.tipo,
+      titulo:str(r.titulo,100)||TIPOS[r.tipo].n,nivel:NIV.includes(r.nivel)?r.nivel:"todos",nota:str(r.nota,200),
+      fase:DATA.some(p=>p.id===r.fase)?r.fase:""
+    }:null).filter(Boolean);
+  }
+  let ev=[];try{ev=norm(JSON.parse(ls.get(CK)||"{}"))}catch(e){}
+  let sel="",busy=false;
+  const mon=s=>s.slice(0,7);
+  function month(){
+    let m=state.calM;if(!m||m<FIRST||m>LAST){m=iso(today).slice(0,7);if(m<VIEW0)m=VIEW0;if(m>LAST)m=LAST}
+    return m;
+  }
+  const visible=e=>e.nivel!=="prepa"||state.calAll;
+  function mine(){
+    const out=[{id:"p-ingreso",inicio:startDate(),fin:startDate(),tipo:"mio",titulo:"Ingreso a Nursery",nota:"Fecha de Ajustes",nivel:"todos",fase:"f5"}];
+    DATA.forEach((ph,i)=>{
+      const left=ph.groups.flatMap(g=>g.items).filter(x=>!isDone(x.id)).length;
+      out.push({id:"p-"+ph.id,inicio:ph.end,fin:ph.end,tipo:"mio",titulo:`Cierra la fase ${i+1} · ${SHORT[ph.id]}`,nota:left?`${left} ${left===1?"pendiente":"pendientes"} · fecha sugerida`:"Fase completa",nivel:"todos",fase:ph.id,fase_:1});
+    });
+    ALL.filter(it=>it.f).forEach(it=>out.push({id:"p-"+it.id,inicio:it.f,fin:it.f,tipo:"mio",titulo:it.t,nota:"Tarea agregada",nivel:"todos",fase:it.ph.id,task:it.id}));
+    return out;
+  }
+  const all=()=>ev.filter(visible).concat(mine()).sort((a,b)=>a.inicio<b.inicio?-1:a.inicio>b.inicio?1:(a.tipo==="mio")-(b.tipo==="mio"));
+  const on=(e,d)=>e.inicio<=d&&d<=e.fin;
+  const wd=s=>D(s).toLocaleDateString("es-MX",{weekday:"short"}).replace(".","");
+  const lng=s=>D(s).toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+  function when(e){
+    const t=iso(today);
+    if(on(e,t))return e.inicio===e.fin?"Hoy":"En curso";
+    const n=Math.round((D(e.inicio)-today)/DAY);
+    return n===1?"Mañana":n<0?"":`En ${n} días`;
+  }
+  function row(e,showWhen){
+    const T=TIPOS[e.tipo],done=e.task&&isDone(e.task),rng=e.fin!==e.inicio?`${fmt(e.inicio)} – ${fmt(e.fin)}`:"";
+    const sub=[rng,e.nivel==="prepa"?"Solo Preparatoria":e.nivel==="preescolar"?"Preescolar":"",e.nota].filter(Boolean).join(" · ");
+    const w=showWhen?when(e):"",tag=e.fase?"button":"div";
+    return `<${tag} class="ev ${T.c}"${e.fase?` data-cph="${e.fase}"`:""}><span class="dt"><b>${D(e.inicio).getDate()}</b><span>${esc(showWhen?fmt(e.inicio).split(" ")[1]:wd(e.inicio))}</span></span><span class="bar" aria-hidden="true"></span><span class="tx"><span class="tt">${done?`<s>${esc(e.titulo)}</s>`:esc(e.titulo)}</span>${sub?`<small>${esc(sub)}</small>`:""}</span>${w?`<span class="in"${w==="Hoy"||w==="En curso"?" data-hoy":""}>${w}</span>`:""}</${tag}>`;
+  }
+  function paint(){
+    const t=iso(today),list=all(),m=month();
+    /* Héroe: ingreso y arranque del trimestre */
+    const st=startDate(),dn=Math.round((D(st)-today)/DAY);
+    const ini=list.find(e=>e.tipo==="inicio"&&e.nivel!=="prepa"&&e.inicio>=add(st,-14));
+    const off=list.find(e=>TIPOS[e.tipo].off&&e.fin>=t);
+    $("cHero").innerHTML=dn>=0
+      ?`<span class="big">${dn}<small>${dn===1?"día":"días"}</small></span><p>Su ingreso es el <b>${esc(lng(st))}</b>.${ini?` El trimestre arranca el <b>${esc(lng(ini.inicio))}</b>.`:""}</p>`
+      :`<span class="big">${off?Math.max(0,Math.round((D(off.inicio)-today)/DAY)):"–"}<small>días</small></span><p>${off?`Próximo día sin clases: <b>${esc(off.titulo)}</b>, ${esc(lng(off.inicio))}${off.fin!==off.inicio?" al "+esc(fmt(off.fin)):""}.`:"No hay más días sin clases en el ciclo."}</p>`;
+    /* Lo que viene */
+    const nx=list.filter(e=>e.fin>=t&&!(e.fase_&&e.nota==="Fase completa")).slice(0,4);
+    $("cNext").innerHTML=nx.length?nx.map(e=>row(e,true)).join(""):`<div class="empty"><b>Sin fechas próximas</b>${ev.length?"Terminó el ciclo escolar.":"Todavía no se carga el calendario."}</div>`;
+    /* Mes */
+    const [y,mo]=m.split("-").map(Number),f=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),lead=(f.getDay()+6)%7;
+    $("mTitle").textContent=(t=>t[0].toUpperCase()+t.slice(1))(f.toLocaleDateString("es-MX",{month:"long"}))+" "+y;
+    $("mPrev").disabled=m<=FIRST;$("mNext").disabled=m>=LAST;
+    let g=["L","M","M","J","V","S","D"].map(d=>`<span class="wd" aria-hidden="true">${d}</span>`).join("")+`<span class="dc pad"></span>`.repeat(lead);
+    for(let d=1;d<=days;d++){
+      const ds=`${m}-${String(d).padStart(2,"0")}`,es=list.filter(e=>on(e,ds)),we=(lead+d-1)%7>4;
+      const fl=es.find(e=>TIPOS[e.tipo].m==="fill"),rg=es.find(e=>TIPOS[e.tipo].m==="ring"),da=es.find(e=>TIPOS[e.tipo].m==="dash");
+      const base=fl||rg||da,dots=[...new Map(es.filter(e=>TIPOS[e.tipo].m==="dot").map(e=>[TIPOS[e.tipo].c,e])).values()].slice(0,3);
+      const lbl=`${d} de ${f.toLocaleDateString("es-MX",{month:"long"})}`+(es.length?": "+es.map(e=>e.titulo).join(", "):"");
+      if(we&&!es.length){g+=`<span class="dc" data-we aria-hidden="true"><span class="n">${d}</span><span class="mk"></span></span>`;continue}
+      g+=`<button class="dc ${base?TIPOS[base.tipo].c:""}" data-d="${ds}" ${we?"data-we":""} ${fl?"data-fill":""} ${rg?"data-ring":""} ${da?"data-dash":""} ${ds===t?"data-hoy":""} aria-pressed="${ds===sel}" aria-label="${esc(lbl)}"><span class="n">${d}</span><span class="mk">${dots.map(e=>`<i class="${TIPOS[e.tipo].c}"></i>`).join("")}</span></button>`;
+    }
+    $("mGrid").innerHTML=g;
+    /* Detalle: día elegido o todo el mes */
+    if(sel&&mon(sel)===m){
+      const es=list.filter(e=>on(e,sel));
+      $("mDay").innerHTML=`<h4>${esc(D(sel).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"}))}</h4>`+(es.length?`<div class="list">${es.map(e=>row(e,false)).join("")}</div>`:`<div class="list"><div class="empty">Día normal de clases.</div></div>`);
+    }else{
+      const es=list.filter(e=>e.inicio<=`${m}-31`&&e.fin>=`${m}-01`);
+      $("mDay").innerHTML=`<h4>Fechas del mes</h4>`+(es.length?`<div class="list">${es.map(e=>row(e,false)).join("")}</div>`:`<div class="list"><div class="empty">Sin fechas este mes.</div></div>`);
+    }
+    $("cLegend").innerHTML=Object.values(TIPOS).filter(x=>x.n).map(x=>`<li class="${x.c}"><i aria-hidden="true"></i>${esc(x.n)}</li>`).join("");
+    $("cAll").setAttribute("aria-checked",!!state.calAll);
+    const hid=ev.filter(e=>!visible(e)).length;
+    $("cInfo").textContent=ev.length?`Ciclo escolar 2026-2027${hid?` · ${hid} ${hid===1?"fecha":"fechas"} de otros niveles ocultas`:""}.`:"Cargando el calendario escolar…";
+  }
+  async function load(){
+    if(busy)return;busy=true;
+    try{const r=await fetch("calendario.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const raw=await r.json();ev=norm(raw);ls.set(CK,JSON.stringify(raw))}catch(e){}
+    busy=false;if(state.view==="calendario")paint();
+  }
+  /* .ics: eventos de día completo; DTEND es el día siguiente al último */
+  const icsTx=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const icsD=s=>s.replace(/-/g,"");
+  function ics(){
+    const st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+    const es=ev.filter(visible).concat(mine().filter(e=>!e.fase_));
+    const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//checklist-ingreso//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Calendario escolar"];
+    es.forEach(e=>{L.push("BEGIN:VEVENT",`UID:${e.id}@checklist-ingreso`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${icsD(e.inicio)}`,`DTEND;VALUE=DATE:${icsD(add(e.fin,1))}`,`SUMMARY:${icsTx(e.titulo)}`);if(e.nota)L.push(`DESCRIPTION:${icsTx(e.nota)}`);L.push("TRANSP:TRANSPARENT","END:VEVENT")});
+    L.push("END:VCALENDAR");return L.join("\r\n")+"\r\n";
+  }
+  $("icsDl").onclick=()=>{
+    if(!ev.length){toast("El calendario aún no carga");return}
+    const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics());a.download="calendario-escolar.ics";document.body.appendChild(a);a.click();a.remove();
+  };
+  $("icsSub").onclick=()=>{location.href="webcal://"+location.host+location.pathname.replace(/[^/]*$/,"")+"calendario.ics"};
+  $("mPrev").onclick=()=>{const[y,m]=month().split("-").map(Number);state.calM=iso(new Date(y,m-2,1)).slice(0,7);sel="";save();paint()};
+  $("mNext").onclick=()=>{const[y,m]=month().split("-").map(Number);state.calM=iso(new Date(y,m,1)).slice(0,7);sel="";save();paint()};
+  $("mGrid").onclick=e=>{const b=e.target.closest(".dc[data-d]");if(!b)return;sel=sel===b.dataset.d?"":b.dataset.d;paint()};
+  $("cAll").onclick=()=>{state.calAll=!state.calAll;save();paint()};
+  $("v-calendario").addEventListener("click",e=>{const b=e.target.closest("[data-cph]");if(b)go("plan",b.dataset.cph)});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&state.view==="calendario")load()});
+  return{paint,load};
+})();
+
 /* ---------- Agregar tareas ---------- */
 function fillGroups(){
   const ph=DATA.find(p=>p.id===$("addPh").value)||DATA[0],keep=$("addGr").value;
@@ -1029,14 +1242,15 @@ function fillGroups(){
 function renderCustom(){
   if(!$("addPh").options.length){$("addPh").innerHTML=DATA.map((ph,i)=>`<option value="${ph.id}">${i+1} · ${SHORT[ph.id]}</option>`).join("");$("addPh").value=state.phase||DATA[0].id;fillGroups()}
   const list=customList();
-  $("customBox").innerHTML=list.length?`<div class="clist">${list.map(r=>{const ph=DATA.find(p=>p.id===r.p),g=ph.groups[Math.min(+r.g||0,ph.groups.length-1)];return `<div class="crow"><div class="tx">${esc(r.x)}<span>${DATA.indexOf(ph)+1} · ${SHORT[ph.id]} · ${esc(g.name)}</span></div><button data-del="${r.id}" aria-label="Quitar ${esc(r.x)}">Quitar</button></div>`}).join("")}</div>`:"";
+  $("customBox").innerHTML=list.length?`<div class="clist">${list.map(r=>{const ph=DATA.find(p=>p.id===r.p),g=ph.groups[Math.min(+r.g||0,ph.groups.length-1)];return `<div class="crow"><div class="tx">${esc(r.x)}<span>${DATA.indexOf(ph)+1} · ${SHORT[ph.id]} · ${esc(g.name)}${r.f?" · "+esc(fmt(r.f)):""}</span></div><button data-del="${r.id}" aria-label="Quitar ${esc(r.x)}">Quitar</button></div>`}).join("")}</div>`:"";
 }
 $("addPh").onchange=fillGroups;
 $("addGo").onclick=()=>{
   const x=$("addTx").value.trim();if(!x){toast("Escribe la tarea");$("addTx").focus();return}
   const id="c-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),now=Date.now();
   state.items[id]={d:0,t:now,c:now,x,n:$("addNt").value.trim(),p:$("addPh").value,g:+$("addGr").value||0};
-  save();Sync.changed();$("addTx").value="";$("addNt").value="";render();
+  if($("addFe").value)state.items[id].f=$("addFe").value;
+  save();Sync.changed();$("addTx").value="";$("addNt").value="";$("addFe").value="";render();
   toast("Tarea agregada en "+SHORT[$("addPh").value]);
 };
 $("customBox").onclick=e=>{
@@ -1076,8 +1290,9 @@ $("exp").onclick=async()=>{
 $("imp").onclick=()=>$("file").click();
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);let inc=o.items||{};if(o.done){inc={};for(const k in o.done)inc[k]={d:1,t:o.done[k]}}state.items=merge(state.items,inc);save();Sync.changed();render();toast("Respaldo importado")}catch(err){toast("Archivo no válido")}});e.target.value=""};
 
-go(["resumen","plan","novedades","buscar","ajustes"].includes(state.view)?state.view:"resumen");
+go(["resumen","plan","novedades","calendario","buscar","ajustes"].includes(state.view)?state.view:"resumen");
 Feed.badge();if(state.view!=="novedades")Feed.load();
+if(state.view!=="calendario")Cal.load();
 
 /* ---------- Migración única (8 dic 2026) ----------
    Tacha las preguntas que se quitaron de la lista. Corre una vez por teléfono y no vuelve a tocar nada. */
@@ -1101,7 +1316,7 @@ Feed.badge();if(state.view!=="novedades")Feed.load();
 /* ---------- Actualización automática ----------
    La app instalada en el iPhone guarda su propia copia; al abrir o volver a la app
    se compara con version.json (sin caché) y, si hay versión nueva, se recarga. */
-const BUILD="20261208223538";
+const BUILD="20261214190000";
 async function checkUpdate(){
   try{
     const r=await fetch("version.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)return;

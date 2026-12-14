@@ -45,7 +45,7 @@ El azul cae en la banda índigo que el skill pide evitar; aquí se usa porque es
 
 ## Craft layer
 
-- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Resumen, Plan, Novedades, Buscar, Ajustes); días restantes y avance total en el subtítulo de la barra superior dentro de la zona del pulgar, respetando las áreas seguras.
+- **Layout:** barra superior fija con riel de fases; contenido de una columna (máx. 640 px); barra de pestañas inferior (Resumen, Plan, Novedades, Fechas, Buscar, Ajustes); días restantes y avance total en el subtítulo de la barra superior dentro de la zona del pulgar, respetando las áreas seguras.
 - **Components:** filas de tarea como `role=checkbox` de 52 px mínimo; botones jerarquizados (primario ámbar, secundario superficie, terciario texto, destructivo rojo suave); hojas inferiores para confirmar y para la primera conexión; avisos breves.
 - **Motion:** check con escala y opacidad; entrada de vista con 6 px de desplazamiento; respeta `prefers-reduced-motion`.
 - **Icons:** trazo 1.8, extremos redondos, retícula de 24 px, `currentColor`.
@@ -63,6 +63,7 @@ Pasa: sin Inter, azul solo por marca, sin gradientes, sin bordes laterales de ac
 
 ## Changelog
 
+- 1.12.0: pestaña Fechas (calendario escolar). Lee `calendario.json` (formato en CALENDARIO.md): tarjeta con días para el ingreso y arranque del trimestre, "Lo que viene" con las próximas 4 fechas, mes de lunes a domingo con relleno para vacaciones y Family Conference, anillo para consejo técnico, borde punteado para suspensión y puntos para lo demás; tocar un día muestra sus fechas. Filtro por nivel (lo de Preparatoria oculto por defecto). Suscripción `webcal://` a `calendario.ics` (se regenera con `scripts/build_ics.py`) y descarga .ics con ingreso y tareas con fecha. Enlace con el checklist: la fecha de ingreso, el cierre de cada fase y las tareas agregadas con fecha (campo `f`) aparecen en el calendario y abren su fase. Barra de pestañas de 5 a 6.
 - 1.11.0: respuestas por pregunta. Cada pregunta (texto que empieza con ¿) tiene un lápiz en el Plan que abre una hoja para anotar lo que respondieron; guardar una respuesta marca la pregunta como lista. Las respuestas se sincronizan en el mismo registro de la tarea (campos `a` y `ad`, hasta 600 caracteres), se ven bajo la pregunta y en Resumen > Respuestas, agrupadas por sección, y también las encuentra Buscar. No cambia el servicio de Apps Script. Las respuestas viven en el teléfono y en el servicio privado, nunca en el repo público.
 - 1.10.0: 11 preguntas nuevas en la fase 1 (materiales, horario, botella, siesta, reposición, lavado de manos, tolerancia de salida, plataformas, Communication Book, reunión de seguimiento) y sección genérica "Salud y emergencias médicas" (sin datos de salud del niño: el repo es público). Migración única que tacha las 7 preguntas que se quitaron.
 - 1.9.0: animación de inicio de unos 2 s: el riel de cinco fases se llena de amarillo, aparece el título y la cuenta regresiva. Un toque la salta; no se muestra con movimiento reducido ni tras una actualización automática.

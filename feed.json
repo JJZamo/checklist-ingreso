@@ -1,6 +1,23 @@
 {
   "items": [
     {
+      "id": "n-20261214-01",
+      "fecha": "2026-12-14",
+      "etiqueta": "Calendario",
+      "titulo": "Calendario escolar 2026-2027 disponible en Fechas",
+      "resumen": "El calendario del ciclo ya está en la pestaña Fechas: vacaciones, consejos técnicos, suspensiones, inicio y fin de trimestre, Family Conference y graduaciones, junto con las fechas del checklist.",
+      "puntos": [
+        "El trimestre de enero arranca el jueves 7; las vacaciones de invierno terminan el 6 de enero.",
+        "Sin clases en enero-julio: 29 ene, 1 feb, 26 feb, 15 mar, 30 abr, 28 may y 25 jun; vacaciones del 22 de marzo al 2 de abril.",
+        "Family Conference del 2 al 5 de marzo.",
+        "El ciclo termina el 9 de julio."
+      ],
+      "pendientes": [
+        "Suscribirse al calendario desde Fechas en los dos teléfonos.",
+        "Confirmar si el programa complementario y las graduaciones aplican a Nursery."
+      ]
+    },
+    {
       "id": "n-20261211-02",
       "fecha": "2026-12-11",
       "etiqueta": "Aprendizaje",
