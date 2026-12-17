@@ -1,6 +1,29 @@
 {
   "items": [
     {
+      "id": "n-20261216-01",
+      "fecha": "2026-12-16",
+      "etiqueta": "Calendario",
+      "titulo": "Cierre de año: último día de clases el 18 de diciembre y recordatorio de reinscripción",
+      "resumen": "Boletín de fin de año de Preescolar. Confirma que el viernes 18 de diciembre hay clases, con jornada reducida, y recuerda que la reinscripción anticipada 2027-2028 cierra el 30 de diciembre.",
+      "puntos": [
+        "Viernes 18 dic: último día de clases. Sin uniforme, con ropa festiva y cómoda.",
+        "Jornada reducida y sin servicio extraescolar ese día.",
+        "Salida escalonada entre las 10:00 y las 10:55 a.m. El boletín no aclara qué grupo sale en cada horario.",
+        "Reinscripción anticipada 2027-2028: mismas condiciones que la nota del 9 de diciembre (precio congelado, apartado con 30% o 12 meses sin intereses). Fecha límite: 30 de diciembre.",
+        "Agradecimiento a las familias por el concierto navideño, la fiesta de invierno y la visita de Santa Claus y los Reyes Magos.",
+        "Tips para vacaciones: hacer preguntas en lugar de dar respuestas, dejar que resuelvan retos pequeños, usar cuentos y paseos para despertar curiosidad, involucrarlos en decisiones y ver los errores como aprendizaje.",
+        "Incluye enlaces de Drive al menú del servicio extraescolar de enero, a las fechas importantes del primer trimestre y al calendario del segundo trimestre de Parent University. El boletín no muestra las fechas."
+      ],
+      "pendientes": [
+        "Si aplica, confirmar con la escuela el horario de salida del grupo el 18 de diciembre.",
+        "Decidir antes del 30 de diciembre lo de la reinscripción anticipada (sigue pendiente confirmar si aplica a nuevo ingreso).",
+        "Abrir el calendario de Parent University del segundo trimestre y pasar sus fechas a la pestaña Fechas.",
+        "Revisar el menú de enero si se va a usar el servicio extraescolar."
+      ],
+      "fase": "f1"
+    },
+    {
       "id": "n-20261214-01",
       "fecha": "2026-12-14",
       "etiqueta": "Calendario",
